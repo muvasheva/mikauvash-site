@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mika Uvash Designs — Turnkey Furnishing &amp; Pricing</title>
+  <meta name="description" content="Interactive turnkey furnishing estimator &amp; full room-by-room specification for Dubai &amp; Ras Al Khaimah apartments (Studio to 3BR) across Economy, Smart Mix &amp; Luxury tiers." />
+  <link rel="canonical" href="https://mikauvash.com/pricing" />
+
+  <!-- Open Graph / WhatsApp / Telegram Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mika Uvash Designs" />
+  <meta property="og:url" content="https://mikauvash.com/pricing" />
+  <meta property="og:title" content="Mika Uvash Designs — Turnkey Furnishing &amp; Pricing" />
+  <meta property="og:description" content="Compare Economy, Smart Mix &amp; Luxury furnishing packages in Dubai &amp; RAK — interactive budget calculator, room-by-room specification &amp; project booking." />
+  <meta property="og:image" content="https://placehold.co/1200x630/F5EFE8/2C1E16.png?text=MIKA+UVASH+DESIGNS%0ATurnkey+Furnishing+%26+Pricing" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mika Uvash Designs — Turnkey Furnishing &amp; Pricing" />
+  <meta name="twitter:description" content="Compare Economy, Smart Mix &amp; Luxury furnishing packages in Dubai &amp; RAK — interactive budget calculator &amp; room-by-room specification." />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/F5EFE8/2C1E16.png?text=MIKA+UVASH+DESIGNS%0ATurnkey+Furnishing+%26+Pricing" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display with full Latin & Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&subset=latin,cyrillic&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            milk: {
+              steamed: '#FAF6F1',
+              oat: '#F5EFE8',
+              foam: '#FFFFFF',
+              latte: '#EFE6DA',
+              border: '#E6DDD1',
+            },
+            coffee: {
+              espresso: '#2C1E16',
+              roast: '#4A3124',
+              mocha: '#6E5041',
+              cinnamon: '#8C6D5D',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(44, 30, 22, 0.08)',
+            'card': '0 4px 20px -2px rgba(44, 30, 22, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF6F1;
+      color: #2C1E16;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EFE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C5B3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B9A38C;
+    }
+
+    @keyframes pricePulse {
+      0% { opacity: 0.45; transform: translateY(2px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .price-updated {
+      animation: pricePulse 0.25s ease-out forwards;
+    }
+
+    .tier-card-selected {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen selection:bg-[#C48332]/20 selection:text-[#2C1E16]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Top Brand Header (Fixed Approved Layout + Integrated Navigation, Currency & Language Switchers) -->
+    <header class="bg-[#F5EFE8] border border-[#E6DDD1] rounded-2xl p-5 sm:p-6 shadow-card">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+        <!-- Left Side: Brand Title + Partnership on Second Line -->
+        <div class="min-w-0">
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight text-[#2C1E16] leading-tight" data-i18n="brandTitle">
+            MIKA UVASH DESIGNS
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm tracking-[0.14em] uppercase text-[#6E5041] font-medium" data-i18n="brandSubtitle">
+            TURNKEY INTERIOR FURNISHING SERVICE
+          </p>
+        </div>
+
+        <!-- Right Side: Location Badge at Top-Right + Navigation & Switchers Below -->
+        <div class="flex flex-col items-start md:items-end gap-2.5 shrink-0">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#FAF6F1] border border-[#E6DDD1] text-[11px] font-bold uppercase tracking-[0.18em] text-[#6E5041]">
+            <span data-i18n="locationBadge">DUBAI • RAS AL KHAIMAH</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Site Section Navigation -->
+            <nav class="inline-flex items-center p-0.5 rounded-full bg-[#EFE6DA] border border-[#E6DDD1]" aria-label="Site sections">
+              <a
+                href="/portfolio"
+                class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide text-[#6E5041] hover:text-[#2C1E16] transition-colors"
+                data-i18n="navPortfolio"
+              >
+                Portfolio
+              </a>
+              <span
+                class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#2C1E16] text-white shadow-xs"
+                data-i18n="navPricing"
+              >
+                Pricing &amp; Packages
+              </span>
+            </nav>
+
+            <!-- Currency Switcher (AED / USD / RUB) -->
+            <div class="inline-flex items-center p-0.5 rounded-full bg-[#EFE6DA] border border-[#E6DDD1]" role="group" aria-label="Currency selector">
+              <button
+                type="button"
+                id="currAedBtn"
+                onclick="setCurrency('AED')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer bg-[#2C1E16] text-white shadow-xs"
+              >
+                AED
+              </button>
+              <button
+                type="button"
+                id="currUsdBtn"
+                onclick="setCurrency('USD')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer text-[#6E5041] hover:text-[#2C1E16]"
+              >
+                USD
+              </button>
+              <button
+                type="button"
+                id="currRubBtn"
+                onclick="setCurrency('RUB')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer text-[#6E5041] hover:text-[#2C1E16]"
+              >
+                RUB
+              </button>
+            </div>
+
+            <!-- Language Switcher (EN / RU) -->
+            <div class="inline-flex items-center p-0.5 rounded-full bg-[#EFE6DA] border border-[#E6DDD1]" role="group" aria-label="Language selector">
+              <button
+                type="button"
+                id="langEnBtn"
+                onclick="setLanguage('en')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer bg-[#2C1E16] text-white shadow-xs"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                id="langRuBtn"
+                onclick="setLanguage('ru')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer text-[#6E5041] hover:text-[#2C1E16]"
+              >
+                RU
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEP 01: Choose Your Apartment Type (Fixed Structure, 4 Clickable Cards) -->
+    <section class="mt-6 bg-[#F5EFE8] p-5 sm:p-6 rounded-2xl border border-[#E6DDD1] shadow-card">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D5D] block" data-i18n="step1Tag">
+            Step 01 • Layout &amp; Capacity
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] mt-0.5" data-i18n="chooseUnitTitle">
+            Choose your apartment type
+          </h2>
+        </div>
+        <p class="text-xs text-[#6E5041] font-medium" data-i18n="chooseUnitHint">
+          Click a layout card below to dynamically recalculate all 3 package budgets &amp; specifications.
+        </p>
+      </div>
+
+      <!-- 4 Clickable Apartment Cards (Pre-rendered in HTML & kept synced via JS) -->
+      <div id="step01Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <button type="button" onclick="selectUnit('studio')" data-unit="studio" class="unit-card text-left p-4 rounded-2xl border-2 border-[#2C1E16] bg-white shadow-soft transition-all cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif text-lg font-bold text-[#2C1E16]">Studio</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#2C1E16] text-white">✓ Selected</span>
+          </div>
+          <p class="text-xs text-[#6E5041] mt-1">Open-plan living &amp; sleeping</p>
+          <div class="mt-3 pt-2.5 border-t border-[#EFE6DA] flex items-center justify-between text-xs">
+            <span class="text-[#8C6D5D] font-medium">Budget range</span>
+            <span class="font-bold text-[#2C1E16]">31,600 – 59,050 AED</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="selectUnit('br1')" data-unit="br1" class="unit-card text-left p-4 rounded-2xl border border-[#E6DDD1] bg-[#FAF6F1] hover:bg-white hover:border-[#C48332] transition-all cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif text-lg font-bold text-[#2C1E16]">1 Bedroom</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFE6DA] text-[#6E5041]">Select</span>
+          </div>
+          <p class="text-xs text-[#6E5041] mt-1">1BR + Living/Dining</p>
+          <div class="mt-3 pt-2.5 border-t border-[#EFE6DA] flex items-center justify-between text-xs">
+            <span class="text-[#8C6D5D] font-medium">Budget range</span>
+            <span class="font-bold text-[#2C1E16]">38,950 – 77,600 AED</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="selectUnit('br2')" data-unit="br2" class="unit-card text-left p-4 rounded-2xl border border-[#E6DDD1] bg-[#FAF6F1] hover:bg-white hover:border-[#C48332] transition-all cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif text-lg font-bold text-[#2C1E16]">2 Bedroom</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFE6DA] text-[#6E5041]">Select</span>
+          </div>
+          <p class="text-xs text-[#6E5041] mt-1">2BR + Living/Dining</p>
+          <div class="mt-3 pt-2.5 border-t border-[#EFE6DA] flex items-center justify-between text-xs">
+            <span class="text-[#8C6D5D] font-medium">Budget range</span>
+            <span class="font-bold text-[#2C1E16]">51,950 – 101,800 AED</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="selectUnit('br3')" data-unit="br3" class="unit-card text-left p-4 rounded-2xl border border-[#E6DDD1] bg-[#FAF6F1] hover:bg-white hover:border-[#C48332] transition-all cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif text-lg font-bold text-[#2C1E16]">3 Bedroom</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFE6DA] text-[#6E5041]">Select</span>
+          </div>
+          <p class="text-xs text-[#6E5041] mt-1">3BR + Multifunctional + Maid's</p>
+          <div class="mt-3 pt-2.5 border-t border-[#EFE6DA] flex items-center justify-between text-xs">
+            <span class="text-[#8C6D5D] font-medium">Budget range</span>
+            <span class="font-bold text-[#2C1E16]">65,650 – 133,600 AED</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 02: Packages and Difference (3 Clickable Cards with Locked Portrait 3:4 Images) -->
+    <section class="mt-6 bg-[#F5EFE8] p-5 sm:p-6 rounded-2xl border border-[#E6DDD1] shadow-card">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D5D] block" data-i18n="step2Tag">
+            Step 02 • Visual Direction &amp; Investment Tiers
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] mt-0.5" data-i18n="step2Title">
+            Packages and difference
+          </h2>
+        </div>
+        <p class="text-xs text-[#6E5041] font-medium" data-i18n="step2Hint">
+          Click a package card below to highlight its full specification column &amp; budget breakdown.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Tier 1 Card: Economy -->
+        <article
+          id="tierCard-eco"
+          onclick="selectTier('eco')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTier('eco');}"
+          class="rounded-2xl bg-white border border-[#E6DDD1] shadow-card overflow-hidden flex flex-col cursor-pointer transition-all duration-200 opacity-85 hover:opacity-100 hover:border-[#B9A38C]"
+        >
+          <!-- Portrait 3:4 Image Frame -->
+          <div class="p-3.5 pb-0 bg-[#FAF6F1]">
+            <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#EFE6DA] border border-[#E6DDD1] group">
+              <img
+                id="tierImg-eco"
+                src="https://res.cloudinary.com/lyxf1nat/image/upload/f_auto,q_auto/Screenshot_2026-12-11_at_1.01.39_PM.png"
+                alt="Economy Furnishing Package"
+                referrerpolicy="no-referrer"
+                onerror="handleImageError(this, 'eco')"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <!-- Top-Right Selection Pill -->
+              <div class="absolute top-2.5 right-2.5">
+                <span id="tierSelectBadge-eco" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-[#6E5041] border border-[#E6DDD1] shadow-xs transition-all">
+                  Select Package
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Description & Dynamic Total -->
+          <div class="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-[#FAF6F1] to-white">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#E5D7C3] text-[#8C7254] text-[11px] font-bold uppercase tracking-wider" data-i18n="tier1Tag">
+                  Essential Tier • Fast ROI
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F6EFE4] text-[#8C7254] border border-[#D6C2A5]" id="ecoCountBadge">
+                  24 items
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-[#2C1E16]" data-i18n="tier1Name">Economy</h3>
+              <p class="text-xs sm:text-sm text-[#6E5041] leading-relaxed mt-2" data-i18n="tier1Desc">
+                Essential Tier with durable IKEA &amp; Amazon base selections engineered for fast rental ROI. Includes complete furniture, appliances, curtains, and turnkey installation.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[#EFE6DA] flex items-baseline justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#8C6D5D]" id="ecoUnitLabel">Studio Total</span>
+              <span class="text-xl sm:text-2xl font-extrabold text-[#8C7254] tabular-nums" id="ecoTotalPrice">31,600 AED</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tier 2 Card: Smart Mix (Default Selected) -->
+        <article
+          id="tierCard-smart"
+          onclick="selectTier('smart')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTier('smart');}"
+          class="rounded-2xl bg-white border-2 border-[#C48332] ring-4 ring-[#C48332]/20 shadow-soft tier-card-selected overflow-hidden flex flex-col relative cursor-pointer transition-all duration-200"
+        >
+          <!-- Portrait 3:4 Image Frame -->
+          <div class="p-3.5 pb-0 bg-[#FCF3E6]/60">
+            <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#EFE6DA] border border-[#E4BA82] group">
+              <img
+                id="tierImg-smart"
+                src="https://res.cloudinary.com/lyxf1nat/image/upload/f_auto,q_auto/Screenshot_2026-12-11_at_1.01.47_PM.png"
+                alt="Smart Mix Furnishing Package"
+                referrerpolicy="no-referrer"
+                onerror="handleImageError(this, 'smart')"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <!-- Top-Right Selection Pill -->
+              <div class="absolute top-2.5 right-2.5">
+                <span id="tierSelectBadge-smart" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#C48332] text-white shadow-sm transition-all">
+                  ✓ Selected Package
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Description & Dynamic Total -->
+          <div class="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-[#FCF3E6]/60 to-white">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#C48332] text-white text-[11px] font-bold uppercase tracking-wider" data-i18n="tier2Tag">
+                  Elevated Tier • Most Popular
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FCF3E6] text-[#9E631B] border border-[#D8A565]" id="smartCountBadge">
+                  25 items
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-[#2C1E16]" data-i18n="tier2Name">Smart Mix</h3>
+              <p class="text-xs sm:text-sm text-[#6E5041] leading-relaxed mt-2" data-i18n="tier2Desc">
+                Elevated Tier upgrading key touchpoints with living &amp; dining wall panels, statement chandeliers &amp; floor lamp, plus cozy throws, cushions, and diffuser styling.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[#EFE6DA] flex items-baseline justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#8C6D5D]" id="smartUnitLabel">Studio Total</span>
+              <span class="text-xl sm:text-2xl font-extrabold text-[#9E631B] tabular-nums" id="smartTotalPrice">44,250 AED</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tier 3 Card: Luxury -->
+        <article
+          id="tierCard-lux"
+          onclick="selectTier('lux')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTier('lux');}"
+          class="rounded-2xl bg-white border border-[#E6DDD1] shadow-card overflow-hidden flex flex-col cursor-pointer transition-all duration-200 opacity-85 hover:opacity-100 hover:border-[#8C6D5D]"
+        >
+          <!-- Portrait 3:4 Image Frame -->
+          <div class="p-3.5 pb-0 bg-[#EFE7E2]/55">
+            <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#EFE6DA] border border-[#C5B1A6] group">
+              <img
+                id="tierImg-lux"
+                src="https://res.cloudinary.com/lyxf1nat/image/upload/f_auto,q_auto/Screenshot_2026-12-11_at_1.01.53_PM"
+                alt="Luxury Furnishing Package"
+                referrerpolicy="no-referrer"
+                onerror="handleImageError(this, 'lux')"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <!-- Top-Right Selection Pill -->
+              <div class="absolute top-2.5 right-2.5">
+                <span id="tierSelectBadge-lux" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-[#6E5041] border border-[#E6DDD1] shadow-xs transition-all">
+                  Select Package
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Description & Dynamic Total -->
+          <div class="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-[#EFE7E2]/55 to-white">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#4A3124] text-white text-[11px] font-bold uppercase tracking-wider" data-i18n="tier3Tag">
+                  Signature Tier • Bespoke Flagship
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFE7E2] text-[#4A3124] border border-[#B9A499]" id="luxCountBadge">
+                  34 items
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-[#2C1E16]" data-i18n="tier3Name">Luxury</h3>
+              <p class="text-xs sm:text-sm text-[#6E5041] leading-relaxed mt-2" data-i18n="tier3Desc">
+                Signature Tier featuring designer wall panels/wallpapers in living &amp; bedrooms, hotel-grade bedding, curated decor, and complete move-in household setup.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[#EFE6DA] flex items-baseline justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#8C6D5D]" id="luxUnitLabel">Studio Total</span>
+              <span class="text-xl sm:text-2xl font-extrabold text-[#4A3124] tabular-nums" id="luxTotalPrice">59,050 AED</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STEP 03: Learn Specification (Main Comparison Matrix Table) -->
+    <section class="mt-6 bg-white rounded-2xl border border-[#E6DDD1] shadow-soft overflow-hidden">
+      <!-- Step 03 Section Header -->
+      <div class="px-5 pt-5 pb-4 bg-[#F5EFE8] border-b border-[#E6DDD1] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D5D] block" data-i18n="step3Tag">
+            Step 03 • Room-by-Room Breakdown
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] mt-0.5" data-i18n="step3Title">
+            Learn specification
+          </h2>
+        </div>
+        <p class="text-xs text-[#6E5041] font-medium" data-i18n="step3Hint">
+          Complete zone-by-zone furnishing list in exact database sequence with included items and pricing.
+        </p>
+      </div>
+
+      <!-- Active Selection Summary Bar + Show Prices Toggle on the Right -->
+      <div class="px-5 py-3.5 bg-[#FAF6F1] border-b border-[#E6DDD1] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold uppercase tracking-wider text-[#8C6D5D]" data-i18n="activeSummaryLabel">Active Selection:</span>
+          <span id="summaryUnitPill" class="px-3 py-1 rounded-full bg-[#EFE6DA] text-[#2C1E16] font-bold">Studio</span>
+          <span class="text-[#8C6D5D]">•</span>
+          <span id="summaryTierPill" class="px-3 py-1 rounded-full bg-[#C48332] text-white font-bold">Smart Mix</span>
+          <span class="text-[#8C6D5D] hidden sm:inline">•</span>
+          <span id="summaryTotalPrice" class="text-sm sm:text-base font-extrabold text-[#2C1E16] tabular-nums">44,250 AED</span>
+          <span id="currencyRateBadge" class="hidden px-2.5 py-0.5 rounded-full bg-[#EFE6DA]/80 border border-[#E6DDD1] text-[11px] font-medium text-[#6E5041]"></span>
+        </div>
+
+        <!-- Show Prices Switch (ON by default) -->
+        <button
+          type="button"
+          id="priceToggleBtn"
+          onclick="togglePrices()"
+          role="switch"
+          aria-checked="true"
+          class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white border border-[#E6DDD1] hover:border-[#C48332] transition-all shadow-2xs cursor-pointer select-none"
+        >
+          <span id="priceToggleLabel" class="text-xs font-semibold text-[#2C1E16]">Show Prices (AED)</span>
+          <span id="priceSwitchTrack" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-[#2C1E16] transition-colors duration-200">
+            <span id="priceSwitchThumb" class="inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-white shadow-xs transition-transform duration-200"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse table-fixed sm:table-auto sm:min-w-[780px]">
+          <thead>
+            <tr class="border-b border-[#E6DDD1]">
+              <th class="py-2.5 px-2 sm:py-4 sm:px-5 bg-[#F5EFE8] text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#6E5041] w-[37%] sm:w-[46%]">
+                <div class="flex flex-wrap items-center justify-between gap-1 sm:gap-2">
+                  <span data-i18n="colItemHeader">Specification by Zone</span>
+                  <span id="activeUnitBadge" class="px-1.5 sm:px-2.5 py-0.5 rounded-full bg-[#EFE6DA] text-[#2C1E16] text-[9px] sm:text-[11px] font-bold">
+                    Studio
+                  </span>
+                </div>
+              </th>
+              <th
+                id="th-eco"
+                onclick="selectTier('eco')"
+                class="py-2.5 px-1 sm:py-4 sm:px-4 bg-[#E5D7C3]/65 hover:bg-[#E5D7C3]/90 text-center w-[21%] sm:w-[18%] border-l border-[#D6C2A5] cursor-pointer transition-all select-none opacity-75"
+              >
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                  <span class="text-[11px] sm:text-sm font-bold text-[#8C7254] leading-tight" data-i18n="tier1Name">Economy</span>
+                  <span id="thBadge-eco" class="hidden px-1.5 sm:px-2 py-0.5 rounded-full bg-[#8C7254] text-white text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">Active</span>
+                </div>
+                <div class="hidden sm:block text-[11px] font-medium text-[#8C7254]/85" data-i18n="colSub1">Essential Tier</div>
+              </th>
+              <th
+                id="th-smart"
+                onclick="selectTier('smart')"
+                class="py-2.5 px-1 sm:py-4 sm:px-4 bg-[#C48332] text-center w-[21%] sm:w-[18%] border-l-2 border-r-2 border-[#9E631B] cursor-pointer transition-all select-none shadow-inner"
+              >
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                  <span class="text-[11px] sm:text-sm font-bold text-white leading-tight" data-i18n="tier2Name">Smart Mix</span>
+                  <span id="thBadge-smart" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-white text-[#9E631B] text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">Active</span>
+                </div>
+                <div class="hidden sm:block text-[11px] font-medium text-white/90" data-i18n="colSub2">Elevated Tier</div>
+              </th>
+              <th
+                id="th-lux"
+                onclick="selectTier('lux')"
+                class="py-2.5 px-1 sm:py-4 sm:px-4 bg-[#4A3124]/65 hover:bg-[#4A3124]/90 text-center w-[21%] sm:w-[18%] border-l border-[#362218] cursor-pointer transition-all select-none opacity-75"
+              >
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                  <span class="text-[11px] sm:text-sm font-bold text-white leading-tight" data-i18n="tier3Name">Luxury</span>
+                  <span id="thBadge-lux" class="hidden px-1.5 sm:px-2 py-0.5 rounded-full bg-[#E5D7C3] text-[#4A3124] text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">Active</span>
+                </div>
+                <div class="hidden sm:block text-[11px] font-medium text-[#E5D7C3]" data-i18n="colSub3">Signature Tier</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody" class="divide-y divide-[#EFE6DA] text-xs sm:text-sm">
+            <!-- Pre-populated Studio rows for instant visibility on initial page load -->
+            <tr class="bg-[#F5EFE8] border-t border-[#E6DDD1]">
+              <td colspan="4" class="py-2 px-2.5 sm:py-2.5 sm:px-5 font-bold text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#2C1E16]">
+                <div class="flex items-center gap-1.5 sm:gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#C48332]"></span><span>ENTRANCE</span></div>
+              </td>
+            </tr>
+            <tr class="bg-white">
+              <td class="py-2 px-2 sm:py-3 sm:px-5 sm:pl-8 text-[#2C1E16] font-medium text-[11px] sm:text-sm leading-snug break-words">Mirror, wall art (1 pc.)</td>
+              <td class="py-2 px-1 sm:py-2.5 sm:px-4 text-center align-middle border-l border-[#EFE6DA] opacity-70">
+                <div class="inline-flex flex-col items-center justify-center gap-0.5 sm:gap-1">
+                  <span class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#E5D7C3] text-[#8C7254] text-[10px] sm:text-xs">✓</span>
+                  <span class="text-[9px] sm:text-[11px] font-semibold text-[#6E5041] tabular-nums leading-tight">350 AED</span>
+                </div>
+              </td>
+              <td class="py-2 px-1 sm:py-2.5 sm:px-4 text-center align-middle bg-[#FCF3E6]/95 border-l-2 border-r-2 border-[#C48332]">
+                <div class="inline-flex flex-col items-center justify-center gap-0.5 sm:gap-1">
+                  <span class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C48332] text-white text-[10px] sm:text-xs">✓</span>
+                  <span class="text-[9px] sm:text-[11px] font-semibold text-[#6E5041] tabular-nums leading-tight">525 AED</span>
+                </div>
+              </td>
+              <td class="py-2 px-1 sm:py-2.5 sm:px-4 text-center align-middle border-l border-[#EFE6DA] opacity-70">
+                <div class="inline-flex flex-col items-center justify-center gap-0.5 sm:gap-1">
+                  <span class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#4A3124] text-white text-[10px] sm:text-xs">✓</span>
+                  <span class="text-[9px] sm:text-[11px] font-semibold text-[#6E5041] tabular-nums leading-tight">800 AED</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot id="matrixFooter" class="bg-[#F5EFE8] border-t-2 border-[#E6DDD1]">
+            <tr>
+              <td class="py-2.5 px-2 sm:py-4 sm:px-5">
+                <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#8C6D5D]">Studio</div>
+                <div class="font-serif text-xs sm:text-lg font-bold text-[#2C1E16] leading-tight">Total Turnkey Investment</div>
+              </td>
+              <td class="py-2.5 px-1 sm:py-4 sm:px-4 text-center bg-[#E5D7C3]/35 border-l border-[#E6DDD1] opacity-70">
+                <div class="text-[11px] sm:text-lg font-extrabold text-[#8C7254] tabular-nums leading-tight">31,600 AED</div>
+                <div class="text-[9px] sm:text-[11px] font-medium text-[#6E5041]">24 items</div>
+              </td>
+              <td class="py-2.5 px-1 sm:py-4 sm:px-4 text-center bg-[#FCF3E6] border-l-2 border-r-2 border-b-2 border-[#C48332]">
+                <div class="text-[11px] sm:text-lg font-extrabold text-[#9E631B] tabular-nums leading-tight">44,250 AED</div>
+                <div class="text-[9px] sm:text-[11px] font-medium text-[#9E631B]">25 items</div>
+              </td>
+              <td class="py-2.5 px-1 sm:py-4 sm:px-4 text-center bg-[#EFE7E2]/45 border-l border-[#E6DDD1] opacity-70">
+                <div class="text-[11px] sm:text-lg font-extrabold text-[#4A3124] tabular-nums leading-tight">59,050 AED</div>
+                <div class="text-[9px] sm:text-[11px] font-medium text-[#4A3124]">34 items</div>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 04: Timelines, Availability & Terms of Work -->
+    <section class="mt-6 bg-[#F5EFE8] p-5 sm:p-6 rounded-2xl border border-[#E6DDD1] shadow-card">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D5D] block" data-i18n="step4Tag">
+            Step 04 • Schedule, Booking &amp; Governance
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] mt-0.5" data-i18n="step4Title">
+            Timelines, Availability &amp; Terms
+          </h2>
+        </div>
+        <p class="text-xs text-[#6E5041] font-medium" data-i18n="step4Hint">
+          Select a preferred project start window and review our turnkey execution terms.
+        </p>
+      </div>
+
+      <!-- Two-Column Responsive Layout: Left (Standard Timelines) + Right (Availability & Booking) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Left Card: Standard Turnkey Timelines (Auto-Synced with Step 01 & Step 02) -->
+        <div class="bg-white rounded-2xl border border-[#E6DDD1] p-5 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#EFE6DA] text-[#2C1E16] text-[11px] font-bold uppercase tracking-wider" data-i18n="timelinesBadge">
+                Execution Schedule
+              </span>
+              <span class="text-[11px] font-semibold text-[#8C6D5D]" data-i18n="timelinesAutoSyncHint">
+                Auto-synced with Step 01 &amp; 02
+              </span>
+            </div>
+
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2C1E16]" data-i18n="timelinesHeading">
+              Standard Turnkey Timelines
+            </h3>
+            <p class="text-xs text-[#6E5041] mt-1" data-i18n="timelinesSub">
+              Measured from official key handover, utility activation, and procurement clearance.
+            </p>
+
+            <!-- Single Active Configuration Schedule Card (Only Selected Layout & Package Shown) -->
+            <div class="mt-4 p-4 sm:p-5 rounded-xl bg-gradient-to-br from-[#FCF3E6] via-[#FAF6F1] to-[#EFE6DA]/80 border-2 border-[#C48332] shadow-2xs">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9E631B]" data-i18n="selectedScheduleLabel">
+                    Your Selected Configuration Schedule
+                  </div>
+                  <div id="activeTimelineTitle" class="font-serif text-lg sm:text-xl font-bold text-[#2C1E16] mt-0.5">
+                    Studio • Smart Mix
+                  </div>
+                  <p id="activeTimelineTierNote" class="text-xs text-[#6E5041] mt-1" data-i18n="tlSingleNote">
+                    Turnkey design, procurement, installation &amp; final styling
+                  </p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span id="activeTimelineDurationBadge" class="inline-block px-4 py-2 rounded-full bg-[#C48332] text-white text-sm sm:text-base font-extrabold tracking-wide shadow-xs">
+                    2–4 weeks
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Off-Plan Advantage Callout -->
+          <div class="mt-4 pt-3.5 border-t border-[#EFE6DA] flex items-start gap-2.5 text-xs text-[#6E5041]">
+            <span class="w-5 h-5 rounded-full bg-[#C48332]/15 text-[#9E631B] flex items-center justify-center shrink-0 mt-0.5 font-bold">✦</span>
+            <p data-i18n="offplanNote">
+              <strong class="text-[#2C1E16]">Off-Plan Advantage:</strong> Space planning, technical matching, and budget reservation can begin 30–60 days before key handover so installation starts on Day 1.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Card: Project Start Availability & Slot Booking (With Expandable Apr–Dec 2027 Accordion) -->
+        <div class="bg-white rounded-2xl border border-[#E6DDD1] p-5 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#EFE6DA] text-[#2C1E16] text-[11px] font-bold uppercase tracking-wider" data-i18n="availBadge">
+                Production Calendar
+              </span>
+              <span class="text-[11px] font-semibold text-[#8C6D5D]" data-i18n="availSelectHint">
+                Click a month to select
+              </span>
+            </div>
+
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2C1E16]" data-i18n="availHeading">
+              Project Start Availability
+            </h3>
+            <p class="text-xs text-[#6E5041] mt-1" data-i18n="availSub">
+              We limit monthly project intake to ensure strict on-site supervision and turnkey quality.
+            </p>
+
+            <!-- Primary 2 Months (February & March 2027) -->
+            <div id="bookingSlotsGrid" class="mt-4 space-y-2.5"></div>
+
+            <!-- Interactive Button + Expandable Drawer for Following Months (April – December 2027) -->
+            <div class="mt-3">
+              <button
+                type="button"
+                id="otherMonthsToggleBtn"
+                onclick="toggleOtherMonths2027()"
+                aria-expanded="false"
+                class="w-full py-2.5 px-4 rounded-xl border border-[#D8A565] bg-[#FAF6F1] hover:bg-[#EFE6DA] text-[#2C1E16] font-bold text-xs transition-all flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-[#EFE6DA] text-[#9E631B] flex items-center justify-center text-xs font-extrabold shrink-0" id="otherMonthsPlusIcon">+</span>
+                  <span data-i18n="otherMonthsToggleTitle">Book following months</span>
+                </span>
+                <span class="flex items-center gap-2 shrink-0">
+                  <span id="otherMonthsSelectedHint" class="hidden px-2.5 py-0.5 rounded-full bg-[#2C1E16] text-white text-[10px] font-bold"></span>
+                  <span class="text-[11px] font-semibold text-[#8C6D5D]" data-i18n="otherMonthsRangeHint">Apr – Dec 2027</span>
+                  <svg id="otherMonthsChevron" class="w-4 h-4 text-[#6E5041] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </button>
+
+              <!-- Collapsible Grid of April – December 2027 -->
+              <div id="otherMonthsDrawer" class="hidden mt-2 p-3 rounded-xl border border-[#E6DDD1] bg-[#FAF6F1]/80">
+                <div id="otherMonthsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Common CTA Button Below Both Cards -->
+      <div class="mt-6 flex flex-col items-center">
+        <button
+          type="button"
+          id="openBookingBtn"
+          onclick="toggleBookingDrawer()"
+          aria-expanded="false"
+          class="w-full sm:w-auto sm:min-w-[340px] py-3.5 px-8 rounded-full bg-[#2C1E16] hover:bg-[#4A3124] text-white font-bold text-sm sm:text-base tracking-wide transition-all shadow-soft flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <span class="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-2xs">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+            </svg>
+          </span>
+          <span data-i18n="sendRequestCtaBtn">Send your request</span>
+          <span class="px-2 py-0.5 rounded-full bg-white/10 text-[#E5D7C3] text-[10px] font-bold uppercase tracking-wider">WhatsApp</span>
+          <svg id="bookingDrawerChevron" class="w-4 h-4 text-[#E5D7C3] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Centered Interactive Request Panel (Auto-Assembled Summary + Custom Notes + Direct WhatsApp +971585273427) -->
+        <div id="bookingDrawer" class="hidden w-full max-w-2xl mt-4 p-5 sm:p-6 rounded-2xl bg-white border-2 border-[#D8A565] shadow-soft space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#EFE6DA]">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                </svg>
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#9E631B]" data-i18n="bookingSummaryTitle">
+                Your Selected Configuration &amp; Request
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-[#EEF5E6] text-[#3F6212] border border-[#C6D8B0] text-[10px] font-bold tracking-wide">
+                WhatsApp • +971 58 527 3427
+              </span>
+            </div>
+            <button type="button" onclick="toggleBookingDrawer(false)" aria-label="Close request panel" class="w-7 h-7 rounded-full bg-[#FAF6F1] hover:bg-[#EFE6DA] text-xs font-bold text-[#6E5041] hover:text-[#2C1E16] flex items-center justify-center cursor-pointer transition-colors">
+              ✕
+            </button>
+          </div>
+
+          <!-- Auto-Assembled Configuration Summary -->
+          <div id="bookingSummaryDetails" class="text-xs sm:text-sm text-[#2C1E16] bg-[#FAF6F1] p-3.5 sm:p-4 rounded-xl border border-[#E6DDD1] space-y-1.5 leading-relaxed"></div>
+
+          <!-- Additional Client Details Input (Name, City, Building Name) -->
+          <div class="space-y-1.5">
+            <label for="clientNotesInput" class="block text-xs font-bold uppercase tracking-wider text-[#4A3124]" data-i18n="clientNotesLabel">
+              Additional Information (Your Name, City &amp; Building Name)
+            </label>
+            <textarea
+              id="clientNotesInput"
+              rows="3"
+              oninput="updateBookingSummaryContent()"
+              placeholder="e.g. Alex, Dubai (Dubai Marina) — Marina Gate Tower 1, handover in Feb 2027"
+              class="w-full rounded-xl bg-[#FAF6F1] border border-[#D5C5B3] focus:border-[#C48332] focus:bg-white focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-[#2C1E16] placeholder:text-[#8C6D5D]/80 transition-colors resize-y"
+            ></textarea>
+            <p class="text-[11px] text-[#8C6D5D]" data-i18n="clientNotesHint">
+              These details will be automatically included in your WhatsApp message.
+            </p>
+          </div>
+
+          <!-- Action Buttons: Direct WhatsApp (+971585273427) + Secondary Copy Summary -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <a
+              id="whatsappShareLink"
+              href="https://wa.me/971585273427?text="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-2 text-center"
+            >
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+              </svg>
+              <span data-i18n="whatsappBtn">Send via WhatsApp</span>
+              <span class="text-white/90">↗</span>
+            </a>
+            <button
+              type="button"
+              id="copyInquiryBtn"
+              onclick="copyBookingInquiry()"
+              class="sm:w-auto py-3 px-4 rounded-xl bg-[#FAF6F1] hover:bg-[#EFE6DA] text-[#2C1E16] border border-[#D5C5B3] font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4 text-[#9E631B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyInquiryLabel" data-i18n="copyInquiryBtn">Copy Summary</span>
+            </button>
+          </div>
+          <p id="copyFeedbackMsg" class="hidden text-[11px] font-semibold text-[#3F6212] text-center"></p>
+        </div>
+      </div>
+
+      <!-- Terms of Work & Sample Agreement Card -->
+      <div class="mt-5 bg-white rounded-2xl border border-[#E6DDD1] p-5 sm:p-6 shadow-2xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFE6DA] text-[#2C1E16] text-[11px] font-bold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C48332]"></span>
+              <span data-i18n="termsBadge">Terms of Work &amp; Governance</span>
+            </div>
+
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2C1E16]" data-i18n="termsTitle">
+              Transparent 4-Stage Turnkey Process &amp; Payment Structure
+            </h3>
+
+            <!-- 4 Compact Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#6E5041] pt-1">
+              <div class="flex items-start gap-2 bg-[#FAF6F1] p-2.5 rounded-xl border border-[#EFE6DA]">
+                <span class="font-bold text-[#9E631B] shrink-0">01.</span>
+                <span data-i18n="termPoint1"><strong class="text-[#2C1E16]">4-Stage Execution:</strong> Briefing &amp; site audit → Space planning &amp; itemized budget → Sourcing → Installation, styling &amp; deep cleaning.</span>
+              </div>
+              <div class="flex items-start gap-2 bg-[#FAF6F1] p-2.5 rounded-xl border border-[#EFE6DA]">
+                <span class="font-bold text-[#9E631B] shrink-0">02.</span>
+                <span data-i18n="termPoint2"><strong class="text-[#2C1E16]">Design &amp; Management Fee:</strong> 50% advance retainer to lock your start date, 50% upon final snagging and key handover.</span>
+              </div>
+              <div class="flex items-start gap-2 bg-[#FAF6F1] p-2.5 rounded-xl border border-[#EFE6DA]">
+                <span class="font-bold text-[#9E631B] shrink-0">03.</span>
+                <span data-i18n="termPoint3"><strong class="text-[#2C1E16]">Procurement Budget:</strong> 100% prepayment prior to vendor orders, backed by original receipts and full financial reconciliation.</span>
+              </div>
+              <div class="flex items-start gap-2 bg-[#FAF6F1] p-2.5 rounded-xl border border-[#EFE6DA]">
+                <span class="font-bold text-[#9E631B] shrink-0">04.</span>
+                <span data-i18n="termPoint4"><strong class="text-[#2C1E16]">Scope Clarity:</strong> Focuses on turnkey furnishing &amp; styling (excludes CGI 3D renders, structural civil works, and municipal permits).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- External Google Doc Link Button -->
+          <div class="shrink-0 flex flex-col items-stretch sm:items-start lg:items-end gap-2">
+            <a
+              href="https://docs.google.com/document/d/1GNvIyiwi7nRO5Jh-sxLbgDzdqs210quNnHrvw98S2gQ/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-[#4A3124] hover:bg-[#2C1E16] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-sm"
+            >
+              <svg class="w-4 h-4 text-[#E5D7C3] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span data-i18n="termsDocBtn">Read Detailed Terms of Work &amp; Sample Agreement</span>
+              <span class="text-[#E5D7C3]">↗</span>
+            </a>
+            <span class="text-[11px] text-[#8C6D5D] lg:text-right" data-i18n="termsDocHint">
+              Opens official Google Document in a new tab
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 05: Completed Projects Preview + CTA to Full Portfolio (/portfolio) -->
+    <section class="mt-6 bg-[#F5EFE8] p-5 sm:p-6 rounded-2xl border border-[#E6DDD1] shadow-card">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D5D] block" data-i18n="step5Tag">
+            Real Projects • Dubai &amp; Ras Al Khaimah
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] mt-0.5" data-i18n="step5Title">
+            Completed turnkey projects
+          </h2>
+        </div>
+        <a
+          href="/portfolio"
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-[#9E631B] hover:text-[#2C1E16] transition-colors shrink-0"
+          data-i18n="viewAllProjectsTop"
+        >
+          <span>Open full gallery (69+ photos) →</span>
+        </a>
+      </div>
+
+      <!-- 8 Curated Real Project Cards (Auto-synced from Google Sheet CSV) -->
+      <div id="portfolioPreviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Prominent Centered CTA Button to Full Portfolio -->
+      <div class="mt-6 flex justify-center">
+        <a
+          href="/portfolio"
+          class="w-full sm:w-auto sm:min-w-[340px] py-3.5 px-8 rounded-full bg-[#2C1E16] hover:bg-[#4A3124] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-soft flex items-center justify-center gap-2.5 text-center"
+        >
+          <span data-i18n="viewAllProjectsBtn">View all completed projects</span>
+          <span class="text-[#E5D7C3]">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bottom Key Takeaways -->
+    <footer class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#6E5041]">
+      <div class="flex items-start gap-2.5 bg-[#F5EFE8]/80 p-3.5 rounded-xl border border-[#E6DDD1]">
+        <span class="w-5 h-5 rounded-full bg-[#E5D7C3] text-[#8C7254] font-bold flex items-center justify-center shrink-0 text-[11px]">01</span>
+        <p data-i18n="note1"><strong class="text-[#2C1E16]">Base Scope Included:</strong> All tiers include full kitchen &amp; laundry appliances, beds, sofas, dining sets, delivery, and installation.</p>
+      </div>
+      <div class="flex items-start gap-2.5 bg-[#F5EFE8]/80 p-3.5 rounded-xl border border-[#E6DDD1]">
+        <span class="w-5 h-5 rounded-full bg-[#C48332] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">02</span>
+        <p data-i18n="note2"><strong class="text-[#2C1E16]">Smart Mix Advantage:</strong> Upgrades key visual touchpoints (living/dining wall panels, chandeliers &amp; floor lamp, cozy textiles) without bespoke luxury pricing.</p>
+      </div>
+      <div class="flex items-start gap-2.5 bg-[#F5EFE8]/80 p-3.5 rounded-xl border border-[#E6DDD1]">
+        <span class="w-5 h-5 rounded-full bg-[#4A3124] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">03</span>
+        <p data-i18n="note3"><strong class="text-[#2C1E16]">Luxury Signature Ready:</strong> Adds bedroom wall paneling/wallpaper, hotel-grade bedding, complete household kit, and maid's room furnishing (3BR).</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT CLOUDINARY LOOKBOOK IMAGES & LIVE PORTFOLIO PREVIEW SYNC
+    // =========================================================================
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQhKfyOyl7xgqFiEvynRK42ovUX1zB4MpG9-DjAfotz1rz5pvptqZvhWJFXKCBX8yqCnZQA_kZxvDD3/pub?gid=2131600611&single=true&output=csv";
+
+    const DEFAULT_PORTFOLIO_PREVIEW_ITEMS = [
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993646/IMG_6084.jpg", project: "Dubai Creek Harbour", layout: "br1", tier: "lux" },
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993635/IMG_6066.jpg", project: "Business Bay Residence", layout: "br2", tier: "smart" },
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993632/IMG_6053.jpg", project: "JVC Rental Apartment", layout: "studio", tier: "eco" },
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993626/IMG_6026.jpg", project: "Dubai Hills Estate", layout: "br2", tier: "lux" },
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993615/IMG_7123.jpg", project: "Dubai Marina • Tower 1", layout: "br1", tier: "smart" },
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993609/IMG_7105.jpg", project: "Al Marjan Island • RAK", layout: "br1", tier: "eco" },
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993606/IMG_7083.jpg", project: "Downtown Dubai • 3BR", layout: "br3", tier: "lux" },
+      { url: "https://res.cloudinary.com/lyxf1nat/image/upload/v1796993598/IMG_1001.jpg", project: "Sobha Hartland Studio", layout: "studio", tier: "smart" }
+    ];
+
+    let PORTFOLIO_PREVIEW_ITEMS = [...DEFAULT_PORTFOLIO_PREVIEW_ITEMS];
+
+    function optimizeCloudinaryPreviewUrl(rawUrl) {
+      if (!rawUrl || !rawUrl.includes('res.cloudinary.com')) return rawUrl;
+      return rawUrl.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_800/');
+    }
+
+    const DEFAULT_TIER_PHOTOS = {
+      eco: "https://res.cloudinary.com/lyxf1nat/image/upload/f_auto,q_auto/Screenshot_2026-12-11_at_1.01.39_PM.png",
+      smart: "https://res.cloudinary.com/lyxf1nat/image/upload/f_auto,q_auto/Screenshot_2026-12-11_at_1.01.47_PM.png",
+      lux: "https://res.cloudinary.com/lyxf1nat/image/upload/f_auto,q_auto/Screenshot_2026-12-11_at_1.01.53_PM"
+    };
+
+    const FALLBACK_TIER_PHOTOS = {
+      eco: "https://placehold.co/600x800/E5D7C3/8C7254?text=Economy+Package",
+      smart: "https://placehold.co/600x800/C48332/FFFFFF?text=Smart+Mix+Package",
+      lux: "https://placehold.co/600x800/4A3124/FFFFFF?text=Luxury+Package"
+    };
+
+    function handleImageError(imgEl, tierKey) {
+      if (!imgEl) return;
+      if (tierKey === 'lux' && !imgEl.dataset.triedPng) {
+        imgEl.dataset.triedPng = '1';
+        imgEl.src = "https://res.cloudinary.com/lyxf1nat/image/upload/f_auto,q_auto/Screenshot_2026-12-11_at_1.01.53_PM.png";
+        return;
+      }
+      if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = '1';
+        imgEl.src = FALLBACK_TIER_PHOTOS[tierKey] || FALLBACK_TIER_PHOTOS.eco;
+      }
+    }
+
+    // =========================================================================
+    // 2. COMPLETE VERIFIED DATABASE FROM GOOGLE SHEET "Apartment Budget" -> DATA
+    //    Strict sheet order (Rows 2 to 85)
+    // =========================================================================
+    const FURNISHING_DATA = [
+      // --- ENTRANCE (Rows 2–3) ---
+      { roomKey: "ENTRANCE", roomEn: "ENTRANCE", roomRu: "ПРИХОЖАЯ", nameEn: "Shoe cabinet, bench (1 pc.)", nameRu: "Обувница, пуфик (1 шт.)", eco: 400, smart: 600, lux: 1000, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "ENTRANCE", roomEn: "ENTRANCE", roomRu: "ПРИХОЖАЯ", nameEn: "Mirror, wall art (1 pc.)", nameRu: "Зеркало, картина (1 шт.)", eco: 350, smart: 525, lux: 800, units: { studio: true, br1: true, br2: true, br3: true } },
+
+      // --- APLIANCES (Rows 5–9) ---
+      { roomKey: "APLIANCES", roomEn: "APPLIANCES", roomRu: "БЫТОВАЯ ТЕХНИКА", nameEn: "Fridge (1 pc.)", nameRu: "Холодильник (1 шт.)", eco: 1500, smart: 2250, lux: 2500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APLIANCES", roomEn: "APPLIANCES", roomRu: "БЫТОВАЯ ТЕХНИКА", nameEn: "Cooker gas / electric (1 pc.)", nameRu: "Духовка газовая / электрическая (1 шт.)", eco: 1200, smart: 1800, lux: 1800, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APLIANCES", roomEn: "APPLIANCES", roomRu: "БЫТОВАЯ ТЕХНИКА", nameEn: "Dishwasher (1 pc.)", nameRu: "Посудомойка (1 шт.)", eco: 1500, smart: 2250, lux: 2500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APLIANCES", roomEn: "APPLIANCES", roomRu: "БЫТОВАЯ ТЕХНИКА", nameEn: "Washing machine (1 pc.)", nameRu: "Стиральная машинка с сушкой 2-в-1 (1 шт.)", eco: 1500, smart: 2250, lux: 3000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APLIANCES", roomEn: "APPLIANCES", roomRu: "БЫТОВАЯ ТЕХНИКА", nameEn: "Small appliances: Microwave, kettle, coffee machine (1 pc.)", nameRu: "Микроволновка, чайник, кофемашина (1 шт.)", eco: 900, smart: 1350, lux: 1500, units: { studio: true, br1: true, br2: true, br3: true } },
+
+      // --- DINING AREA (Rows 10–17) ---
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Dining table and chairs (3–4 seatings)", nameRu: "Обеденный стол и стулья (3 посадочных места)", eco: 1450, smart: 2175, lux: 2500, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Dining table and chairs (4 seatings)", nameRu: "Обеденный стол и стулья (4 посадочных места)", eco: 1800, smart: 2700, lux: 3000, units: { studio: false, br1: true, br2: false, br3: false } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Dining table and chairs (6 seatings)", nameRu: "Обеденный стол и стулья (6 посадочных мест)", eco: 2400, smart: 3600, lux: 4000, units: { studio: false, br1: false, br2: true, br3: false } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Dining table and chairs (8 seatings)", nameRu: "Обеденный стол и стулья (8 посадочных мест)", eco: 3000, smart: 4500, lux: 6000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Wall art, mirror (1 pc.)", nameRu: "Картина, зеркало (1 шт.)", eco: 500, smart: null, lux: null, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Wall panels, Wallpapers (1 pc.)", nameRu: "Настенные панели, обои (1 шт.)", eco: null, smart: 1500, lux: 1500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Side board (1 pc.)", nameRu: "Тумба / Буфет (1 шт.)", eco: 700, smart: 1050, lux: 4000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", roomRu: "ОБЕДЕННАЯ ЗОНА", nameEn: "Light source: chandelier, spot light (1 pc.)", nameRu: "Источник света: люстра, споты (1 шт.)", eco: 300, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+
+      // --- LIVING AREA (Rows 18–31) ---
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "TV unit, Smart TV 55–65 inch (1 pc.)", nameRu: "ТВ тумба и телевизор Smart TV 55–65 дюймов (1 шт.)", eco: 2000, smart: 3000, lux: 4000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Wall panels, Wallpapers (1 pc.)", nameRu: "Настенные панели, обои (1 шт.)", eco: null, smart: 1500, lux: 1500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Sofa 2 seater or armchair (1 pc.)", nameRu: "Диван 2-х местный или кресло (1 шт.)", eco: 1500, smart: 2000, lux: 2000, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Sofa 3–4 seater (1 pc.)", nameRu: "Диван 3–4 местный (1 шт.)", eco: 2500, smart: 3750, lux: 4500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Armchair (1 pc.)", nameRu: "Кресло (1 шт.)", eco: 800, smart: 1200, lux: 1500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Coffee table, side table (1 pc.)", nameRu: "Журнальный столик (1 шт.)", eco: 500, smart: 1200, lux: 3500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Rug (1 pc.)", nameRu: "Ковер (1 шт.)", eco: 600, smart: 900, lux: 1400, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Wall art, mirror, wall decoration (1 pc.)", nameRu: "Картина, зеркало, настенный декор (1 шт.)", eco: 300, smart: 450, lux: 700, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Light source: chandelier, spot light (1 pc.)", nameRu: "Источник света: люстра, споты (1 шт.)", eco: 300, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Floor Lamp (1 pc.)", nameRu: "Напольный торшер (1 шт.)", eco: 300, smart: 450, lux: 750, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Curtains and sheers (1 pc.)", nameRu: "Шторы и тюль (1 шт.)", eco: 1900, smart: 2400, lux: 2900, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Olive tree and pot (1 pc.)", nameRu: "Оливка в горшке (1 шт.)", eco: 500, smart: 750, lux: 1200, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", roomRu: "ГОСТИНАЯ", nameEn: "Balcony chairs and table set (1 set)", nameRu: "Набор балконной мебели (1 компл.)", eco: 1000, smart: 1500, lux: 2000, units: { studio: true, br1: true, br2: true, br3: true } },
+
+      // --- MASTER BEDROOM (Rows 32–43) ---
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Bed with mattress (queen size 160 cm)", nameRu: "Кровать с матрасом (шириной 160 см)", eco: 2000, smart: 3000, lux: 3500, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Bed with mattress (king size 180 cm)", nameRu: "Кровать с матрасом (шириной 180 см)", eco: 2500, smart: 3750, lux: 4000, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Bed cover and pillows (1 pc.)", nameRu: "Покрывало и подушки (1 шт.)", eco: 400, smart: 500, lux: 600, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Bedside table and lamps (2 pc.)", nameRu: "Прикроватные тумбы и лампы (2 шт.)", eco: 1300, smart: 1950, lux: 2400, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Dresser with mirror (1 pc.)", nameRu: "Комод с зеркалом (1 шт.)", eco: 2000, smart: 3000, lux: 3500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Dressing chair or pouf (1 pc.)", nameRu: "Пуф / банкетка (1 шт.)", eco: 400, smart: 600, lux: 800, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Rug (runners) (1 pc.)", nameRu: "Ковер (1 шт.)", eco: 400, smart: 600, lux: 1200, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Light source: chandelier, spot light (1 pc.)", nameRu: "Источник света: люстра, споты (1 шт.)", eco: 300, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Chandelier (1 pc.)", nameRu: "Люстра (1 шт.)", eco: 700, smart: 1050, lux: 1000, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Wall Artwork (1 pc.)", nameRu: "Картина (1 шт.)", eco: 500, smart: 750, lux: 750, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Wall panels, Wallpapers (1 pc.)", nameRu: "Настенные панели, обои (1 шт.)", eco: null, smart: null, lux: 1500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", roomRu: "МАСТЕР-СПАЛЬНЯ", nameEn: "Outdoor chairs and table set (balcony 1)", nameRu: "Набор балконной мебели (балкон 1)", eco: 1000, smart: 1500, lux: 2000, units: { studio: false, br1: false, br2: true, br3: true } },
+
+      // --- GUEST BEDROOM (Rows 44–53) ---
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Bed (bed or 2 pc. 90 cm connected) with mattress", nameRu: "Кровать (цельная или 2 шт. по 90 см соединенные) с матрасом", eco: 2000, smart: 3000, lux: 4100, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Bed cover and pillows (1 pc.)", nameRu: "Покрывало и подушки (1 шт.)", eco: 400, smart: 500, lux: 600, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Bedside table and lamps (2 pc.)", nameRu: "Прикроватные тумбы и лампы (2 шт.)", eco: 1300, smart: 1950, lux: 2400, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Dresser with mirror (1 pc.)", nameRu: "Комод с зеркалом (1 шт.)", eco: 2000, smart: 3000, lux: 3500, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Dressing chair / pouf (1 pc.)", nameRu: "Пуф (1 шт.)", eco: 400, smart: 600, lux: 800, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Rug (runners) (1 pc.)", nameRu: "Ковер (1 шт.)", eco: 400, smart: 600, lux: 1200, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Curtains and sheers (1 pc.)", nameRu: "Шторы и тюль (1 шт.)", eco: 1900, smart: 2400, lux: 2900, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Light source: chandelier, spot light (1 pc.)", nameRu: "Источник света: люстра, споты (1 шт.)", eco: 300, smart: 500, lux: 1000, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Artwork / wall painting / mirror (1 pc.)", nameRu: "Картина / настенный декор (1 шт.)", eco: 300, smart: 500, lux: null, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", roomRu: "ГОСТЕВАЯ СПАЛЬНЯ", nameEn: "Wall panels, Wallpapers (1 pc.)", nameRu: "Настенные панели, обои (1 шт.)", eco: null, smart: null, lux: 1500, units: { studio: false, br1: false, br2: true, br3: true } },
+
+      // --- MULTIFUNCTIONAL ROOM (Rows 55–66) ---
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Sofa-Bed (1 pc.)", nameRu: "Диван-кровать (1 шт.)", eco: 2300, smart: 3450, lux: 3000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Bed cover and pillows (1 pc.)", nameRu: "Покрывало и подушки (1 шт.)", eco: 400, smart: 500, lux: 600, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Side table (1 pc.)", nameRu: "Боковой столик (1 шт.)", eco: 500, smart: 750, lux: 800, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Floor lamp (1 pc.)", nameRu: "Напольная лампа (1 шт.)", eco: 400, smart: 600, lux: 700, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Desk / console (1 pc.)", nameRu: "Рабочий стол / консоль (1 шт.)", eco: 1000, smart: 1500, lux: 2500, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Working chair (1 pc.)", nameRu: "Рабочий стул (1 шт.)", eco: 500, smart: 750, lux: 900, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Rug (runners) (1 pc.)", nameRu: "Ковер (1 шт.)", eco: 400, smart: 600, lux: 1200, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Curtains and sheers (1 pc.)", nameRu: "Шторы и тюль (1 шт.)", eco: 1900, smart: 2400, lux: 2900, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Light source: chandelier, spot light (1 pc.)", nameRu: "Источник света: люстра, споты (1 шт.)", eco: 300, smart: 500, lux: 1000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Artwork / wall painting (1 pc.)", nameRu: "Картина / настенный декор (1 шт.)", eco: 500, smart: 750, lux: 600, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Smart TV 55 inch (1 pc.)", nameRu: "Smart TV 55 дюймов (1 шт.)", eco: 1000, smart: 1200, lux: 1500, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", roomRu: "МНОГОФУНКЦИОНАЛЬНАЯ КОМНАТА", nameEn: "Balcony chairs and table set (balcony 2)", nameRu: "Набор балконной мебели 2 (1 компл.)", eco: 1500, smart: 2250, lux: 2000, units: { studio: false, br1: false, br2: false, br3: true } },
+
+      // --- HOUSEHOLD ITEMS (Rows 67–75) ---
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "For Sleep (Blankets, pillows, bedlinens (8 single sets)) (2 set)", nameRu: "Для сна: одеяла, подушки, постельное белье (2 компл.)", eco: null, smart: null, lux: 1500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Hangers, laundry baskets (1 set)", nameRu: "Вешалки, корзинки для белья (1 компл.)", eco: null, smart: null, lux: 150, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Bathroom set (Towels, bath mats, soap dispensers, garbage bin) (3 set)", nameRu: "Полотенца, напольные коврики, мусорные ведра (3 компл.)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Laundry set (Iron board, Iron, Drying rack) (1 set)", nameRu: "Утюг и доска для глажки, сушилка (1 компл.)", eco: null, smart: null, lux: 500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Cleaning set (Vacuum cleaner, brush, mops) (1 set)", nameRu: "Пылесос, швабра, веник, ведро (1 компл.)", eco: null, smart: null, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Dining essentials (Kitchen service, cutlery, glasses) (1 set)", nameRu: "Посудный набор, стаканы, приборы (1 компл.)", eco: null, smart: null, lux: 500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Cooking essentials (Chopping boards, knives, pans, utensils) (1 set)", nameRu: "Сковородки набор, доски, ножи, терки (1 компл.)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Place mats, tissue holder, vase (1 set)", nameRu: "Салфетницы, декор салфетки, вазы (1 компл.)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", roomRu: "ХОЗЯЙСТВЕННЫЕ ТОВАРЫ", nameEn: "Book aesthetic, vase, artificial plant (1 set)", nameRu: "Книги, вазы, искусственные растения (1 компл.)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+
+      // --- LAUNDRY ROOM (Row 76) ---
+      { roomKey: "LAUNDRY ROOM", roomEn: "LAUNDRY ROOM", roomRu: "ПОСТИРОЧНАЯ", nameEn: "Shelves (2 pc.)", nameRu: "Полки (2 шт.)", eco: 400, smart: 600, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+
+      // --- MAID's ROOM (Rows 77–78) ---
+      { roomKey: "MAID's ROOM", roomEn: "MAID'S ROOM", roomRu: "КОМНАТА ПЕРСОНАЛА", nameEn: "Armchair / bed foldable (1 pc.)", nameRu: "Раскладное кресло (1 шт.)", eco: null, smart: null, lux: 900, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MAID's ROOM", roomEn: "MAID'S ROOM", roomRu: "КОМНАТА ПЕРСОНАЛА", nameEn: "Shelves / storage (1 pc.)", nameRu: "Полки / шкаф для хранения (1 шт.)", eco: null, smart: null, lux: 900, units: { studio: false, br1: false, br2: false, br3: true } },
+
+      // --- SERVICES (Rows 79–85) ---
+      { roomKey: "SERVICES", roomEn: "SERVICES", roomRu: "УСЛУГИ И РЕАЛИЗАЦИЯ", nameEn: "Cleaning (1 pc.)", nameRu: "Уборка (1 шт.)", eco: 400, smart: 600, lux: 900, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", roomRu: "УСЛУГИ И РЕАЛИЗАЦИЯ", nameEn: "Design services and execution (studio)", nameRu: "Услуги дизайна и комплектации (студия)", eco: 6000, smart: 7000, lux: 8000, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", roomRu: "УСЛУГИ И РЕАЛИЗАЦИЯ", nameEn: "Design services (1 bdr)", nameRu: "Услуги дизайна и комплектации (1 спальня)", eco: 7000, smart: 9000, lux: 12000, units: { studio: false, br1: true, br2: false, br3: false } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", roomRu: "УСЛУГИ И РЕАЛИЗАЦИЯ", nameEn: "Design services (2 bdr)", nameRu: "Услуги дизайна и комплектации (2 спальни)", eco: 10000, smart: 12000, lux: 15000, units: { studio: false, br1: false, br2: true, br3: false } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", roomRu: "УСЛУГИ И РЕАЛИЗАЦИЯ", nameEn: "Design services (3 bdr)", nameRu: "Услуги дизайна и комплектации (3 спальни)", eco: 12000, smart: 13000, lux: 20000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", roomRu: "УСЛУГИ И РЕАЛИЗАЦИЯ", nameEn: "Contractors works, Handyman (1 pc.)", nameRu: "Услуги рабочих: установка техники, люстр, декора (1 шт.)", eco: 1000, smart: 1500, lux: 3000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", roomRu: "УСЛУГИ И РЕАЛИЗАЦИЯ", nameEn: "Delivery and expenses (1 pc.)", nameRu: "Доставки и расходные материалы (1 шт.)", eco: 300, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } }
+    ];
+
+    // =========================================================================
+    // 3. UNIT DEFINITIONS & I18N DICTIONARY
+    // =========================================================================
+    const UNITS_META = [
+      { id: 'studio', nameEn: 'Studio', nameRu: 'Студия', descEn: 'Open-plan living & sleeping', descRu: 'Открытая планировка' },
+      { id: 'br1', nameEn: '1 Bedroom', nameRu: '1 Спальня', descEn: '1BR + Living/Dining', descRu: '1 спальня + гостиная' },
+      { id: 'br2', nameEn: '2 Bedroom', nameRu: '2 Спальни', descEn: '2BR + Living/Dining', descRu: '2 спальни + гостиная' },
+      { id: 'br3', nameEn: '3 Bedroom', nameRu: '3 Спальни', descEn: "3BR + Multifunctional + Maid's", descRu: '3 спальни + кабинет + персонал' }
+    ];
+
+    const I18N = {
+      en: {
+        brandTitle: "MIKA UVASH DESIGNS",
+        brandSubtitle: "TURNKEY INTERIOR FURNISHING SERVICE",
+        locationBadge: "DUBAI • RAS AL KHAIMAH",
+        navPortfolio: "Portfolio",
+        navPricing: "Pricing & Packages",
+        step1Tag: "Step 01 • Layout & Capacity",
+        chooseUnitTitle: "Choose your apartment type",
+        chooseUnitHint: "Click a layout card below to dynamically recalculate all 3 package budgets & specifications.",
+        step2Tag: "Step 02 • Visual Direction & Investment Tiers",
+        step2Title: "Packages and difference",
+        step2Hint: "Click a package card below to highlight its full specification column & budget breakdown.",
+        tier1Tag: "Essential Tier • Fast ROI",
+        tier1Name: "Economy",
+        tier1Desc: "Essential Tier with durable IKEA & Amazon base selections engineered for fast rental ROI. Includes complete furniture, appliances, curtains, and turnkey installation.",
+        tier2Tag: "Elevated Tier • Most Popular",
+        tier2Name: "Smart Mix",
+        tier2Desc: "Elevated Tier upgrading key touchpoints with living & dining wall panels, statement chandeliers & floor lamp, plus cozy throws, cushions, and diffuser styling.",
+        tier3Tag: "Signature Tier • Bespoke Flagship",
+        tier3Name: "Luxury",
+        tier3Desc: "Signature Tier featuring designer wall panels/wallpapers in living & bedrooms, hotel-grade bedding, curated decor, and complete move-in household setup.",
+        step3Tag: "Step 03 • Room-by-Room Breakdown",
+        step3Title: "Learn specification",
+        step3Hint: "Complete zone-by-zone furnishing list in exact database sequence with included items and pricing.",
+        activeSummaryLabel: "Active Selection:",
+        colItemHeader: "Specification by Zone",
+        colSub1: "Essential Tier",
+        colSub2: "Elevated Tier",
+        colSub3: "Signature Tier",
+        step4Tag: "Step 04 • Schedule, Booking & Governance",
+        step4Title: "Timelines, Availability & Terms",
+        step4Hint: "Select a preferred project start window and review our turnkey execution terms.",
+        timelinesBadge: "Execution Schedule",
+        timelinesAutoSyncHint: "Auto-synced with Step 01 & 02",
+        timelinesHeading: "Standard Turnkey Timelines",
+        timelinesSub: "Measured from official key handover, utility activation, and procurement clearance.",
+        selectedScheduleLabel: "Your Selected Configuration Schedule",
+        tlSingleNote: "Turnkey design, procurement, installation & final styling",
+        offplanNote: "<strong>Off-Plan Advantage:</strong> Space planning, technical matching, and budget reservation can begin 30–60 days before key handover so installation starts on Day 1.",
+        availBadge: "Production Calendar",
+        availSelectHint: "Click a month to select",
+        availHeading: "Project Start Availability",
+        availSub: "We limit monthly project intake to ensure strict on-site supervision and turnkey quality.",
+        otherMonthsToggleTitle: "Book following months",
+        otherMonthsRangeHint: "Apr – Dec 2027",
+        sendRequestCtaBtn: "Send your request",
+        bookingSummaryTitle: "Your Selected Configuration & Request",
+        clientNotesLabel: "Additional Information (Your Name, City & Building Name)",
+        clientNotesHint: "These details will be automatically included in your WhatsApp message.",
+        whatsappBtn: "Send via WhatsApp",
+        copyInquiryBtn: "Copy Summary",
+        termsBadge: "Terms of Work & Governance",
+        termsTitle: "Transparent 4-Stage Turnkey Process & Payment Structure",
+        termPoint1: "<strong>4-Stage Execution:</strong> Briefing & site audit → Space planning & itemized budget → Sourcing → Installation, styling & deep cleaning.",
+        termPoint2: "<strong>Design & Management Fee:</strong> 50% advance retainer to lock your start date, 50% upon final snagging and key handover.",
+        termPoint3: "<strong>Procurement Budget:</strong> 100% prepayment prior to vendor orders, backed by original receipts and full financial reconciliation.",
+        termPoint4: "<strong>Scope Clarity:</strong> Focuses on turnkey furnishing & styling (excludes CGI 3D renders, structural civil works, and municipal permits).",
+        termsDocBtn: "Read Detailed Terms of Work & Sample Agreement",
+        termsDocHint: "Opens official Google Document in a new tab",
+        step5Tag: "Real Projects • Dubai & Ras Al Khaimah",
+        step5Title: "Completed turnkey projects",
+        viewAllProjectsTop: "Open full gallery (69+ photos) →",
+        viewAllProjectsBtn: "View all completed projects",
+        note1: "<strong>Base Scope Included:</strong> All tiers include full kitchen & laundry appliances, beds, sofas, dining sets, delivery, and installation.",
+        note2: "<strong>Smart Mix Advantage:</strong> Upgrades key visual touchpoints (living/dining wall panels, chandeliers & floor lamp, cozy textiles) without bespoke luxury pricing.",
+        note3: "<strong>Luxury Signature Ready:</strong> Adds bedroom wall paneling/wallpaper, hotel-grade bedding, complete household kit, and maid's room furnishing (3BR).",
+        selectBtn: "Select",
+        selectedBtn: "✓ Selected",
+        selectPkgBtn: "Select Package",
+        selectedPkgBtn: "✓ Selected Package",
+        budgetRange: "Budget range",
+        totalSuffix: "Total",
+        itemsSuffix: "items",
+        showPricesPrefix: "Show Prices",
+        totalTurnkeyTitle: "Total Turnkey Investment",
+        activeColTag: "Active",
+        copiedSuccess: "✓ Summary copied to clipboard!",
+        notesPlaceholder: "e.g. Alex, Dubai (Dubai Marina) — Marina Gate Tower 1, handover in Feb 2027"
+      },
+      ru: {
+        brandTitle: "MIKA UVASH DESIGNS",
+        brandSubtitle: "УСЛУГА КОМПЛЕКТАЦИИ И МЕБЛИРОВКИ ПОД КЛЮЧ",
+        locationBadge: "ДУБАЙ • РАС-ЭЛЬ-ХАЙМА",
+        navPortfolio: "Портфолио",
+        navPricing: "Цены и пакеты",
+        step1Tag: "Шаг 01 • Планировка и формат",
+        chooseUnitTitle: "Выберите тип квартиры",
+        chooseUnitHint: "Нажмите на карточку планировки, чтобы мгновенно пересчитать бюджеты и спецификацию для всех 3 пакетов.",
+        step2Tag: "Шаг 02 • Визуальная концепция и тарифы",
+        step2Title: "Пакеты и их отличия",
+        step2Hint: "Выберите карточку пакета ниже, чтобы выделить его столбец в спецификации и расчёте бюджета.",
+        tier1Tag: "Базовый тариф • Быстрая окупаемость",
+        tier1Name: "Economy",
+        tier1Desc: "Базовый тариф с надёжной мебелью IKEA и Amazon для быстрой сдачи в аренду и высокой окупаемости (ROI). Включает всю мебель, технику, шторы и установку под ключ.",
+        tier2Tag: "Оптимальный тариф • Выбор клиентов",
+        tier2Name: "Smart Mix",
+        tier2Desc: "Улучшенный тариф с акцентными стеновыми панелями/обоями в гостиной и столовой, дизайнерскими люстрами, торшером, текстилем и стайлингом.",
+        tier3Tag: "Премиальный тариф • Флагманский уровень",
+        tier3Name: "Luxury",
+        tier3Desc: "Премиальный тариф с дизайнерскими панелями/обоями в гостиной и спальнях, отельным постельным бельём, полным набором посуды и бытовых принадлежностей.",
+        step3Tag: "Шаг 03 • Покомнатная спецификация",
+        step3Title: "Изучить спецификацию",
+        step3Hint: "Полный перечень позиций по зонам в точном порядке базы данных с указанием состава и стоимости.",
+        activeSummaryLabel: "Выбранная конфигурация:",
+        colItemHeader: "Спецификация по зонам",
+        colSub1: "Базовый тариф",
+        colSub2: "Оптимальный тариф",
+        colSub3: "Премиальный тариф",
+        step4Tag: "Шаг 04 • Сроки, календарь и условия работы",
+        step4Title: "Сроки, свободные слоты и условия",
+        step4Hint: "Выберите удобный месяц старта проекта и ознакомьтесь с условиями работы под ключ.",
+        timelinesBadge: "График реализации",
+        timelinesAutoSyncHint: "Синхронизировано с Шагом 01 и 02",
+        timelinesHeading: "Стандартные сроки под ключ",
+        timelinesSub: "Отсчитываются с момента получения ключей, подключения коммуникаций и внесения предоплаты.",
+        selectedScheduleLabel: "Срок для выбранной конфигурации",
+        tlSingleNote: "Дизайн, закупка, доставка, сборка и финальный стайлинг под ключ",
+        offplanNote: "<strong>Преимущество для Off-Plan:</strong> Планировку, подбор позиций и бронь бюджета можно начать за 30–60 дней до получения ключей, чтобы выйти на монтаж в День 1.",
+        availBadge: "Календарь проектов",
+        availSelectHint: "Нажмите на месяц для выбора",
+        availHeading: "Свободные окна для старта",
+        availSub: "Мы ограничиваем количество проектов в месяц для личного контроля качества и сроков.",
+        otherMonthsToggleTitle: "Забронировать следующие месяцы",
+        otherMonthsRangeHint: "Апр – Дек 2027",
+        sendRequestCtaBtn: "Отправить заявку",
+        bookingSummaryTitle: "Ваша конфигурация и заявка",
+        clientNotesLabel: "Дополнительная информация (Ваше имя, город и название здания)",
+        clientNotesHint: "Эти данные автоматически добавятся в текст вашего сообщения в WhatsApp.",
+        whatsappBtn: "Отправить в WhatsApp",
+        copyInquiryBtn: "Скопировать заявку",
+        termsBadge: "Условия работы и договор",
+        termsTitle: "Прозрачный процесс в 4 этапа и схема оплаты",
+        termPoint1: "<strong>4 этапа работы:</strong> Брифинг и замеры → Планировка и детальный бюджет → Закупка → Сборка, стайлинг и финальный клининг.",
+        termPoint2: "<strong>Дизайн и сопровождение:</strong> 50% аванс для бронирования даты старта и 50% после приёмки и передачи ключей.",
+        termPoint3: "<strong>Бюджет закупки:</strong> 100% предоплата перед заказом у поставщиков с предоставлением всех чеков и отчёта.",
+        termPoint4: "<strong>Границы работ:</strong> Комплектация и меблировка под ключ (без фотореалистичных 3D-рендеров, перепланировок и согласований).",
+        termsDocBtn: "Подробные условия работы и шаблон соглашения",
+        termsDocHint: "Откроет официальный Google Документ в новой вкладке",
+        step5Tag: "Реальные проекты • Дубай и Рас-эль-Хайма",
+        step5Title: "Реализованные проекты под ключ",
+        viewAllProjectsTop: "Открыть всю галерею (69+ фото) →",
+        viewAllProjectsBtn: "Посмотреть все реализованные проекты",
+        note1: "<strong>Базовый состав включён:</strong> Все тарифы включают кухонную и бытовую технику, кровати, диваны, обеденные группы, доставку и сборку.",
+        note2: "<strong>Преимущество Smart Mix:</strong> Усиливает ключевые визуальные зоны (стеновые панели, люстры, торшер и текстиль) без переплаты за полный люкс.",
+        note3: "<strong>Готовность Luxury:</strong> Включает отделку стен в спальнях, полный комплект постельного белья и посуды, а также комнату персонала (3BR).",
+        selectBtn: "Выбрать",
+        selectedBtn: "✓ Выбрано",
+        selectPkgBtn: "Выбрать пакет",
+        selectedPkgBtn: "✓ Выбранный пакет",
+        budgetRange: "Диапазон бюджета",
+        totalSuffix: "Итого",
+        itemsSuffix: "поз.",
+        showPricesPrefix: "Показать цены",
+        totalTurnkeyTitle: "Итоговый бюджет под ключ",
+        activeColTag: "Активен",
+        copiedSuccess: "✓ Заявка скопирована в буфер обмена!",
+        notesPlaceholder: "Например: Алексей, Дубай (Dubai Marina) — Marina Gate Tower 1, ключи в феврале 2027"
+      }
+    };
+
+    // =========================================================================
+    // 4. CURRENCY RATES, TIMELINES & 2027 PRODUCTION CALENDAR SLOTS
+    // =========================================================================
+    const CURRENCY_CONFIG = {
+      AED: { rate: 1, symbol: 'AED', position: 'suffix' },
+      USD: { rate: 1 / 3.6725, symbol: '$', position: 'prefix' },
+      RUB: { rate: 26.5, symbol: '₽', position: 'suffix' }
+    };
+
+    const TIMELINES_BY_UNIT = {
+      studio: { en: '2–4 weeks', ru: '2–4 недели' },
+      br1: { en: '3–4 weeks', ru: '3–4 недели' },
+      br2: { en: '3–4 weeks', ru: '3–4 недели' },
+      br3: { en: '4–5 weeks', ru: '4–5 недель' }
+    };
+
+    const PRIMARY_SLOTS_2027 = [
+      {
+        id: 'feb-2027',
+        monthEn: 'February 2027',
+        monthRu: 'Февраль 2027',
+        statusEn: '1 slot available',
+        statusRu: '1 место свободно',
+        limited: true
+      },
+      {
+        id: 'mar-2027',
+        monthEn: 'March 2027',
+        monthRu: 'Март 2027',
+        statusEn: 'Open — all slots available',
+        statusRu: 'Все места свободны',
+        limited: false
+      }
+    ];
+
+    const FOLLOWING_SLOTS_2027 = [
+      { id: 'apr-2027', monthEn: 'April 2027', monthRu: 'Апрель 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'may-2027', monthEn: 'May 2027', monthRu: 'Май 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'jun-2027', monthEn: 'June 2027', monthRu: 'Июнь 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'jul-2027', monthEn: 'July 2027', monthRu: 'Июль 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'aug-2027', monthEn: 'August 2027', monthRu: 'Август 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'sep-2027', monthEn: 'September 2027', monthRu: 'Сентябрь 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'oct-2027', monthEn: 'October 2027', monthRu: 'Октябрь 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'nov-2027', monthEn: 'November 2027', monthRu: 'Ноябрь 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' },
+      { id: 'dec-2027', monthEn: 'December 2027', monthRu: 'Декабрь 2027', statusEn: 'All slots open', statusRu: 'Все места свободны' }
+    ];
+
+    // =========================================================================
+    // 5. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      lang: 'en',
+      currency: 'AED',
+      unit: 'studio',
+      tier: 'smart',
+      showPrices: true,
+      selectedSlotId: 'feb-2027',
+      otherMonthsOpen: false,
+      bookingDrawerOpen: false
+    };
+
+    // =========================================================================
+    // 6. FORMATTING & CALCULATION HELPERS
+    // =========================================================================
+    function convertRoundedUnitPrice(aedAmount) {
+      if (aedAmount == null || isNaN(aedAmount)) return null;
+      const cfg = CURRENCY_CONFIG[state.currency] || CURRENCY_CONFIG.AED;
+      return Math.round(aedAmount * cfg.rate);
+    }
+
+    function formatConvertedValue(wholeAmount) {
+      if (wholeAmount == null || isNaN(wholeAmount)) return '—';
+      const cfg = CURRENCY_CONFIG[state.currency] || CURRENCY_CONFIG.AED;
+      const formattedNum = Math.round(wholeAmount).toLocaleString('en-US');
+      return cfg.position === 'prefix'
+        ? `${cfg.symbol}${formattedNum}`
+        : `${formattedNum} ${cfg.symbol}`;
+    }
+
+    function formatMoney(aedAmount) {
+      if (aedAmount == null || isNaN(aedAmount)) return '—';
+      return formatConvertedValue(convertRoundedUnitPrice(aedAmount));
+    }
+
+    function computeUnitStats(unitKey) {
+      const totals = { eco: 0, smart: 0, lux: 0 };
+      const counts = { eco: 0, smart: 0, lux: 0 };
+
+      FURNISHING_DATA.forEach(item => {
+        if (!item.units[unitKey]) return;
+        if (typeof item.eco === 'number') {
+          totals.eco += convertRoundedUnitPrice(item.eco);
+          counts.eco += 1;
+        }
+        if (typeof item.smart === 'number') {
+          totals.smart += convertRoundedUnitPrice(item.smart);
+          counts.smart += 1;
+        }
+        if (typeof item.lux === 'number') {
+          totals.lux += convertRoundedUnitPrice(item.lux);
+          counts.lux += 1;
+        }
+      });
+
+      return { totals, counts };
+    }
+
+    function getUnitDisplayName(unitKey) {
+      const found = UNITS_META.find(u => u.id === unitKey) || UNITS_META[0];
+      return state.lang === 'ru' ? found.nameRu : found.nameEn;
+    }
+
+    function getTierDisplayName(tierKey) {
+      const dict = I18N[state.lang];
+      if (tierKey === 'eco') return dict.tier1Name;
+      if (tierKey === 'lux') return dict.tier3Name;
+      return dict.tier2Name;
+    }
+
+    function getSelectedSlotObj() {
+      return [...PRIMARY_SLOTS_2027, ...FOLLOWING_SLOTS_2027].find(s => s.id === state.selectedSlotId) || PRIMARY_SLOTS_2027[0];
+    }
+
+    // =========================================================================
+    // 7. RENDER FUNCTIONS
+    // =========================================================================
+    function renderStep01Cards() {
+      const grid = document.getElementById('step01Grid');
+      if (!grid) return;
+      const dict = I18N[state.lang];
+
+      grid.innerHTML = UNITS_META.map(u => {
+        const isSelected = state.unit === u.id;
+        const { totals } = computeUnitStats(u.id);
+        const title = state.lang === 'ru' ? u.nameRu : u.nameEn;
+        const desc = state.lang === 'ru' ? u.descRu : u.descEn;
+        const rangeStr = `${formatConvertedValue(totals.eco)} – ${formatConvertedValue(totals.lux)}`;
+
+        const cardClasses = isSelected
+          ? 'unit-card text-left p-4 rounded-2xl border-2 border-[#2C1E16] bg-white shadow-soft transition-all cursor-pointer'
+          : 'unit-card text-left p-4 rounded-2xl border border-[#E6DDD1] bg-[#FAF6F1] hover:bg-white hover:border-[#C48332] transition-all cursor-pointer';
+
+        const pillClasses = isSelected
+          ? 'px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#2C1E16] text-white'
+          : 'px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFE6DA] text-[#6E5041]';
+
+        return `
+          <button type="button" onclick="selectUnit('${u.id}')" data-unit="${u.id}" class="${cardClasses}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-serif text-lg font-bold text-[#2C1E16]">${title}</span>
+              <span class="${pillClasses}">${isSelected ? dict.selectedBtn : dict.selectBtn}</span>
+            </div>
+            <p class="text-xs text-[#6E5041] mt-1">${desc}</p>
+            <div class="mt-3 pt-2.5 border-t border-[#EFE6DA] flex items-center justify-between gap-2 text-xs">
+              <span class="text-[#8C6D5D] font-medium">${dict.budgetRange}</span>
+              <span class="font-bold text-[#2C1E16] tabular-nums">${rangeStr}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStep02Cards() {
+      const dict = I18N[state.lang];
+      const unitName = getUnitDisplayName(state.unit);
+      const { totals, counts } = computeUnitStats(state.unit);
+
+      // Update item count badges & total prices
+      const ecoCountEl = document.getElementById('ecoCountBadge');
+      const smartCountEl = document.getElementById('smartCountBadge');
+      const luxCountEl = document.getElementById('luxCountBadge');
+      if (ecoCountEl) ecoCountEl.textContent = `${counts.eco} ${dict.itemsSuffix}`;
+      if (smartCountEl) smartCountEl.textContent = `${counts.smart} ${dict.itemsSuffix}`;
+      if (luxCountEl) luxCountEl.textContent = `${counts.lux} ${dict.itemsSuffix}`;
+
+      const ecoUnitEl = document.getElementById('ecoUnitLabel');
+      const smartUnitEl = document.getElementById('smartUnitLabel');
+      const luxUnitEl = document.getElementById('luxUnitLabel');
+      if (ecoUnitEl) ecoUnitEl.textContent = `${unitName} ${dict.totalSuffix}`;
+      if (smartUnitEl) smartUnitEl.textContent = `${unitName} ${dict.totalSuffix}`;
+      if (luxUnitEl) luxUnitEl.textContent = `${unitName} ${dict.totalSuffix}`;
+
+      const priceMap = {
+        eco: { el: document.getElementById('ecoTotalPrice'), val: totals.eco },
+        smart: { el: document.getElementById('smartTotalPrice'), val: totals.smart },
+        lux: { el: document.getElementById('luxTotalPrice'), val: totals.lux }
+      };
+
+      Object.values(priceMap).forEach(({ el, val }) => {
+        if (!el) return;
+        el.textContent = formatConvertedValue(val);
+        el.classList.remove('price-updated');
+        void el.offsetWidth;
+        el.classList.add('price-updated');
+      });
+
+      // Highlight active tier card
+      const tierCardStyles = {
+        eco: {
+          selected: 'rounded-2xl bg-white border-2 border-[#8C7254] ring-4 ring-[#8C7254]/20 shadow-soft tier-card-selected overflow-hidden flex flex-col relative cursor-pointer transition-all duration-200',
+          unselected: 'rounded-2xl bg-white border border-[#E6DDD1] shadow-card overflow-hidden flex flex-col cursor-pointer transition-all duration-200 opacity-85 hover:opacity-100 hover:border-[#B9A38C]',
+          badgeSelected: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#8C7254] text-white shadow-sm transition-all',
+          badgeUnselected: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-[#6E5041] border border-[#E6DDD1] shadow-xs transition-all'
+        },
+        smart: {
+          selected: 'rounded-2xl bg-white border-2 border-[#C48332] ring-4 ring-[#C48332]/20 shadow-soft tier-card-selected overflow-hidden flex flex-col relative cursor-pointer transition-all duration-200',
+          unselected: 'rounded-2xl bg-white border border-[#E6DDD1] shadow-card overflow-hidden flex flex-col cursor-pointer transition-all duration-200 opacity-85 hover:opacity-100 hover:border-[#C48332]',
+          badgeSelected: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#C48332] text-white shadow-sm transition-all',
+          badgeUnselected: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-[#6E5041] border border-[#E6DDD1] shadow-xs transition-all'
+        },
+        lux: {
+          selected: 'rounded-2xl bg-white border-2 border-[#4A3124] ring-4 ring-[#4A3124]/20 shadow-soft tier-card-selected overflow-hidden flex flex-col relative cursor-pointer transition-all duration-200',
+          unselected: 'rounded-2xl bg-white border border-[#E6DDD1] shadow-card overflow-hidden flex flex-col cursor-pointer transition-all duration-200 opacity-85 hover:opacity-100 hover:border-[#8C6D5D]',
+          badgeSelected: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#4A3124] text-white shadow-sm transition-all',
+          badgeUnselected: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-[#6E5041] border border-[#E6DDD1] shadow-xs transition-all'
+        }
+      };
+
+      ['eco', 'smart', 'lux'].forEach(tKey => {
+        const card = document.getElementById(`tierCard-${tKey}`);
+        const badge = document.getElementById(`tierSelectBadge-${tKey}`);
+        const isSel = state.tier === tKey;
+        if (card) card.className = isSel ? tierCardStyles[tKey].selected : tierCardStyles[tKey].unselected;
+        if (badge) {
+          badge.className = isSel ? tierCardStyles[tKey].badgeSelected : tierCardStyles[tKey].badgeUnselected;
+          badge.textContent = isSel ? dict.selectedPkgBtn : dict.selectPkgBtn;
+        }
+      });
+    }
+
+    function renderStep03Table() {
+      const dict = I18N[state.lang];
+      const unitName = getUnitDisplayName(state.unit);
+      const tierName = getTierDisplayName(state.tier);
+      const { totals, counts } = computeUnitStats(state.unit);
+
+      // Update Active Selection summary bar
+      const summaryUnitPill = document.getElementById('summaryUnitPill');
+      const summaryTierPill = document.getElementById('summaryTierPill');
+      const summaryTotalPrice = document.getElementById('summaryTotalPrice');
+      const activeUnitBadge = document.getElementById('activeUnitBadge');
+      const rateBadge = document.getElementById('currencyRateBadge');
+
+      if (summaryUnitPill) summaryUnitPill.textContent = unitName;
+      if (activeUnitBadge) activeUnitBadge.textContent = unitName;
+
+      if (summaryTierPill) {
+        summaryTierPill.textContent = tierName;
+        const pillColors = {
+          eco: 'px-3 py-1 rounded-full bg-[#8C7254] text-white font-bold',
+          smart: 'px-3 py-1 rounded-full bg-[#C48332] text-white font-bold',
+          lux: 'px-3 py-1 rounded-full bg-[#4A3124] text-white font-bold'
+        };
+        summaryTierPill.className = pillColors[state.tier];
+      }
+
+      if (summaryTotalPrice) {
+        summaryTotalPrice.textContent = formatConvertedValue(totals[state.tier]);
+      }
+
+      if (rateBadge) {
+        if (state.currency === 'USD') {
+          rateBadge.textContent = '1 USD = 3.6725 AED';
+          rateBadge.classList.remove('hidden');
+        } else if (state.currency === 'RUB') {
+          rateBadge.textContent = '1 AED ≈ 26.5 RUB';
+          rateBadge.classList.remove('hidden');
+        } else {
+          rateBadge.classList.add('hidden');
+        }
+      }
+
+      // Update Show Prices toggle appearance
+      const priceToggleBtn = document.getElementById('priceToggleBtn');
+      const priceToggleLabel = document.getElementById('priceToggleLabel');
+      const priceSwitchTrack = document.getElementById('priceSwitchTrack');
+      const priceSwitchThumb = document.getElementById('priceSwitchThumb');
+
+      if (priceToggleBtn) priceToggleBtn.setAttribute('aria-checked', String(state.showPrices));
+      if (priceToggleLabel) priceToggleLabel.textContent = `${dict.showPricesPrefix} (${state.currency})`;
+      if (priceSwitchTrack) {
+        priceSwitchTrack.className = state.showPrices
+          ? 'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-[#2C1E16] transition-colors duration-200'
+          : 'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-[#D5C5B3] transition-colors duration-200';
+      }
+      if (priceSwitchThumb) {
+        priceSwitchThumb.className = state.showPrices
+          ? 'inline-block h-3.5 w-3.5 translate-x-4.5 rounded-full bg-white shadow-xs transition-transform duration-200'
+          : 'inline-block h-3.5 w-3.5 translate-x-1 rounded-full bg-white shadow-xs transition-transform duration-200';
+      }
+
+      // Update Table Column Headers
+      const thConfigs = {
+        eco: {
+          active: 'py-2.5 px-1 sm:py-4 sm:px-4 bg-[#8C7254] text-center w-[21%] sm:w-[18%] border-l-2 border-r-2 border-[#6D563C] cursor-pointer transition-all select-none shadow-inner',
+          inactive: 'py-2.5 px-1 sm:py-4 sm:px-4 bg-[#E5D7C3]/65 hover:bg-[#E5D7C3]/90 text-center w-[21%] sm:w-[18%] border-l border-[#D6C2A5] cursor-pointer transition-all select-none opacity-75'
+        },
+        smart: {
+          active: 'py-2.5 px-1 sm:py-4 sm:px-4 bg-[#C48332] text-center w-[21%] sm:w-[18%] border-l-2 border-r-2 border-[#9E631B] cursor-pointer transition-all select-none shadow-inner',
+          inactive: 'py-2.5 px-1 sm:py-4 sm:px-4 bg-[#FCF3E6] hover:bg-[#F7E5C8] text-center w-[21%] sm:w-[18%] border-l border-[#E4BA82] cursor-pointer transition-all select-none opacity-75'
+        },
+        lux: {
+          active: 'py-2.5 px-1 sm:py-4 sm:px-4 bg-[#4A3124] text-center w-[21%] sm:w-[18%] border-l-2 border-r-2 border-[#2C1E16] cursor-pointer transition-all select-none shadow-inner',
+          inactive: 'py-2.5 px-1 sm:py-4 sm:px-4 bg-[#4A3124]/65 hover:bg-[#4A3124]/90 text-center w-[21%] sm:w-[18%] border-l border-[#362218] cursor-pointer transition-all select-none opacity-75'
+        }
+      };
+
+      ['eco', 'smart', 'lux'].forEach(tKey => {
+        const th = document.getElementById(`th-${tKey}`);
+        const thBadge = document.getElementById(`thBadge-${tKey}`);
+        const isSel = state.tier === tKey;
+        if (th) {
+          th.className = isSel ? thConfigs[tKey].active : thConfigs[tKey].inactive;
+          const titleSpan = th.querySelector('span[data-i18n]');
+          const subDiv = th.querySelector('div[data-i18n]');
+          if (tKey === 'eco') {
+            if (titleSpan) titleSpan.className = isSel ? 'text-[11px] sm:text-sm font-bold text-white leading-tight' : 'text-[11px] sm:text-sm font-bold text-[#8C7254] leading-tight';
+            if (subDiv) subDiv.className = isSel ? 'hidden sm:block text-[11px] font-medium text-white/90' : 'hidden sm:block text-[11px] font-medium text-[#8C7254]/85';
+          } else if (tKey === 'smart') {
+            if (titleSpan) titleSpan.className = isSel ? 'text-[11px] sm:text-sm font-bold text-white leading-tight' : 'text-[11px] sm:text-sm font-bold text-[#9E631B] leading-tight';
+            if (subDiv) subDiv.className = isSel ? 'hidden sm:block text-[11px] font-medium text-white/90' : 'hidden sm:block text-[11px] font-medium text-[#9E631B]/85';
+          }
+        }
+        if (thBadge) {
+          thBadge.textContent = dict.activeColTag;
+          if (isSel) thBadge.classList.remove('hidden');
+          else thBadge.classList.add('hidden');
+        }
+      });
+
+      // Build tbody rows grouped strictly by consecutive zone names
+      const tbody = document.getElementById('matrixBody');
+      if (tbody) {
+        let rowsHtml = '';
+        let lastRoomKey = null;
+
+        FURNISHING_DATA.forEach(item => {
+          if (!item.units[state.unit]) return;
+
+          if (item.roomKey !== lastRoomKey) {
+            lastRoomKey = item.roomKey;
+            const zoneLabel = state.lang === 'ru' ? item.roomRu : item.roomEn;
+            rowsHtml += `
+              <tr class="bg-[#F5EFE8] border-t border-[#E6DDD1]">
+                <td colspan="4" class="py-2 px-2.5 sm:py-2.5 sm:px-5 font-bold text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#2C1E16]">
+                  <div class="flex items-center gap-1.5 sm:gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#C48332]"></span>
+                    <span>${zoneLabel}</span>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }
+
+          const itemName = state.lang === 'ru' ? item.nameRu : item.nameEn;
+
+          const renderCell = (tKey, amount, checkBgClass, activeCellBgClass, activeBorderClass) => {
+            const isSel = state.tier === tKey;
+            const cellClass = isSel
+              ? `py-2 px-1 sm:py-2.5 sm:px-4 text-center align-middle ${activeCellBgClass} border-l-2 border-r-2 ${activeBorderClass}`
+              : 'py-2 px-1 sm:py-2.5 sm:px-4 text-center align-middle border-l border-[#EFE6DA] opacity-70';
+
+            if (typeof amount !== 'number') {
+              return `<td class="${cellClass}"><span class="text-[11px] sm:text-xs text-[#B9A38C]">—</span></td>`;
+            }
+
+            const priceHtml = state.showPrices
+              ? `<span class="text-[9px] sm:text-[11px] font-semibold text-[#6E5041] tabular-nums leading-tight break-words">${formatMoney(amount)}</span>`
+              : '';
+
+            return `
+              <td class="${cellClass}">
+                <div class="inline-flex flex-col items-center justify-center gap-0.5 sm:gap-1 max-w-full">
+                  <span class="inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full ${checkBgClass} text-[10px] sm:text-xs font-bold shrink-0">✓</span>
+                  ${priceHtml}
+                </div>
+              </td>
+            `;
+          };
+
+          rowsHtml += `
+            <tr class="bg-white hover:bg-[#FAF6F1]/70 transition-colors">
+              <td class="py-2 px-2 sm:py-3 sm:px-5 sm:pl-8 text-[#2C1E16] font-medium text-[11px] sm:text-sm leading-snug break-words">${itemName}</td>
+              ${renderCell('eco', item.eco, 'bg-[#E5D7C3] text-[#8C7254]', 'bg-[#F6EFE4]/90', 'border-[#8C7254]')}
+              ${renderCell('smart', item.smart, 'bg-[#C48332] text-white', 'bg-[#FCF3E6]/95', 'border-[#C48332]')}
+              ${renderCell('lux', item.lux, 'bg-[#4A3124] text-white', 'bg-[#EFE7E2]/90', 'border-[#4A3124]')}
+            </tr>
+          `;
+        });
+
+        tbody.innerHTML = rowsHtml;
+      }
+
+      // Render Footer Totals
+      const tfoot = document.getElementById('matrixFooter');
+      if (tfoot) {
+        const footerCell = (tKey, val, count, activeClass, inactiveClass, textClass) => {
+          const isSel = state.tier === tKey;
+          return `
+            <td class="py-2.5 px-1 sm:py-4 sm:px-4 text-center ${isSel ? activeClass : inactiveClass}">
+              <div class="text-[11px] sm:text-lg font-extrabold ${textClass} tabular-nums leading-tight break-words">${formatMoney(val)}</div>
+              <div class="text-[9px] sm:text-[11px] font-medium ${textClass}/85">${count} ${dict.itemsSuffix}</div>
+            </td>
+          `;
+        };
+
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-2.5 px-2 sm:py-4 sm:px-5">
+              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#8C6D5D]">${unitName}</div>
+              <div class="font-serif text-xs sm:text-lg font-bold text-[#2C1E16] leading-tight">${dict.totalTurnkeyTitle}</div>
+            </td>
+            ${footerCell(
+              'eco',
+              totals.eco,
+              counts.eco,
+              'bg-[#F6EFE4] border-l-2 border-r-2 border-b-2 border-[#8C7254]',
+              'bg-[#E5D7C3]/35 border-l border-[#E6DDD1] opacity-70',
+              'text-[#8C7254]'
+            )}
+            ${footerCell(
+              'smart',
+              totals.smart,
+              counts.smart,
+              'bg-[#FCF3E6] border-l-2 border-r-2 border-b-2 border-[#C48332]',
+              'bg-[#FCF3E6]/45 border-l border-[#E6DDD1] opacity-70',
+              'text-[#9E631B]'
+            )}
+            ${footerCell(
+              'lux',
+              totals.lux,
+              counts.lux,
+              'bg-[#EFE7E2] border-l-2 border-r-2 border-b-2 border-[#4A3124]',
+              'bg-[#EFE7E2]/45 border-l border-[#E6DDD1] opacity-70',
+              'text-[#4A3124]'
+            )}
+          </tr>
+        `;
+      }
+    }
+
+    function renderStep04Section() {
+      const unitName = getUnitDisplayName(state.unit);
+      const tierName = getTierDisplayName(state.tier);
+      const tlObj = TIMELINES_BY_UNIT[state.unit] || TIMELINES_BY_UNIT.studio;
+      const durationText = state.lang === 'ru' ? tlObj.ru : tlObj.en;
+
+      const titleEl = document.getElementById('activeTimelineTitle');
+      const badgeEl = document.getElementById('activeTimelineDurationBadge');
+      if (titleEl) titleEl.textContent = `${unitName} • ${tierName}`;
+      if (badgeEl) badgeEl.textContent = durationText;
+
+      // Render Primary 2 Slots (February & March 2027)
+      const primaryContainer = document.getElementById('bookingSlotsGrid');
+      if (primaryContainer) {
+        primaryContainer.innerHTML = PRIMARY_SLOTS_2027.map(slot => {
+          const isSel = state.selectedSlotId === slot.id;
+          const mLabel = state.lang === 'ru' ? slot.monthRu : slot.monthEn;
+          const sLabel = state.lang === 'ru' ? slot.statusRu : slot.statusEn;
+
+          const rowClass = isSel
+            ? 'w-full p-3.5 rounded-xl border-2 border-[#2C1E16] bg-[#FAF6F1] flex items-center justify-between gap-3 cursor-pointer transition-all shadow-2xs'
+            : 'w-full p-3.5 rounded-xl border border-[#E6DDD1] bg-white hover:bg-[#FAF6F1] hover:border-[#C48332] flex items-center justify-between gap-3 cursor-pointer transition-all';
+
+          const statusPillClass = slot.limited
+            ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FCF3E6] text-[#9E631B] border border-[#E4BA82]'
+            : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EEF5E6] text-[#3F6212] border border-[#C6D8B0]';
+
+          return `
+            <button type="button" onclick="selectBookingSlot('${slot.id}')" class="${rowClass}">
+              <div class="flex items-center gap-2.5 text-left">
+                <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? 'border-[#2C1E16] bg-[#2C1E16]' : 'border-[#B9A38C]'}">
+                  ${isSel ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                </span>
+                <span class="font-bold text-sm text-[#2C1E16]">${mLabel}</span>
+              </div>
+              <span class="${statusPillClass}">${sLabel}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render Following Months (April - December 2027)
+      const otherGrid = document.getElementById('otherMonthsGrid');
+      const otherHintBadge = document.getElementById('otherMonthsSelectedHint');
+      const selectedInFollowing = FOLLOWING_SLOTS_2027.find(s => s.id === state.selectedSlotId);
+
+      if (otherHintBadge) {
+        if (selectedInFollowing) {
+          otherHintBadge.textContent = state.lang === 'ru' ? selectedInFollowing.monthRu : selectedInFollowing.monthEn;
+          otherHintBadge.classList.remove('hidden');
+        } else {
+          otherHintBadge.classList.add('hidden');
+        }
+      }
+
+      if (otherGrid) {
+        otherGrid.innerHTML = FOLLOWING_SLOTS_2027.map(slot => {
+          const isSel = state.selectedSlotId === slot.id;
+          const mLabel = state.lang === 'ru' ? slot.monthRu : slot.monthEn;
+          const sLabel = state.lang === 'ru' ? slot.statusRu : slot.statusEn;
+
+          const btnClass = isSel
+            ? 'p-2.5 px-3 rounded-lg border-2 border-[#2C1E16] bg-white text-left flex items-center justify-between gap-2 cursor-pointer transition-all shadow-2xs'
+            : 'p-2.5 px-3 rounded-lg border border-[#E6DDD1] bg-white/80 hover:bg-white hover:border-[#C48332] text-left flex items-center justify-between gap-2 cursor-pointer transition-all';
+
+          return `
+            <button type="button" onclick="selectBookingSlot('${slot.id}')" class="${btnClass}">
+              <span class="text-xs font-bold text-[#2C1E16]">${mLabel}</span>
+              <span class="text-[10px] font-semibold text-[#3F6212] bg-[#EEF5E6] px-2 py-0.5 rounded-full">${sLabel}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      updateBookingSummaryContent();
+    }
+
+    function renderPortfolioPreviewSection() {
+      const grid = document.getElementById('portfolioPreviewGrid');
+      if (!grid) return;
+
+      const layoutLabels = {
+        studio: state.lang === 'ru' ? 'Студия' : 'Studio',
+        br1: state.lang === 'ru' ? '1 Спальня' : '1 Bedroom',
+        br2: state.lang === 'ru' ? '2 Спальни' : '2 Bedroom',
+        br3: state.lang === 'ru' ? '3 Спальни' : '3 Bedroom'
+      };
+
+      const tierInfo = {
+        eco: { label: 'Economy', cls: 'bg-[#E5D7C3] text-[#8C7254]' },
+        smart: { label: 'Smart Mix', cls: 'bg-[#C48332] text-white' },
+        lux: { label: 'Luxury', cls: 'bg-[#4A3124] text-white' }
+      };
+
+      grid.innerHTML = PORTFOLIO_PREVIEW_ITEMS.slice(0, 8).map(item => {
+        const t = tierInfo[item.tier] || tierInfo.smart;
+        const lText = layoutLabels[item.layout] || layoutLabels.br1;
+        const optUrl = optimizeCloudinaryPreviewUrl(item.url);
+
+        return `
+          <a
+            href="/portfolio"
+            class="group rounded-2xl bg-white border border-[#E6DDD1] hover:border-[#C48332] hover:shadow-soft overflow-hidden flex flex-col transition-all duration-200"
+          >
+            <div class="relative aspect-[4/5] w-full bg-[#EFE6DA] overflow-hidden">
+              <img
+                src="${optUrl}"
+                alt="${item.project}"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='${item.url}';}"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-xs ${t.cls}">
+                  ${t.label}
+                </span>
+              </div>
+            </div>
+            <div class="px-3.5 py-3 bg-white flex items-center justify-between gap-2">
+              <h3 class="font-serif text-sm font-bold text-[#2C1E16] truncate group-hover:text-[#9E631B] transition-colors">
+                ${item.project}
+              </h3>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#FAF6F1] border border-[#E6DDD1] text-[10px] font-bold uppercase tracking-wider text-[#4A3124]">
+                ${lText}
+              </span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function parseCsvLineSimple(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current);
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current);
+      return result;
+    }
+
+    async function syncPortfolioPreviewFromSheet() {
+      if (!GOOGLE_SHEET_CSV_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+        const text = await res.text();
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        if (lines.length < 2) return;
+
+        const headers = parseCsvLineSimple(lines[0]).map(h => h.trim());
+        const liveItems = [];
+        const seenProjects = new Set();
+
+        for (let i = 1; i < lines.length; i++) {
+          const vals = parseCsvLineSimple(lines[i]);
+          const row = {};
+          headers.forEach((h, idx) => { row[h] = (vals[idx] || '').trim(); });
+          if (row.url && row.url.startsWith('http') && (row.mediaType || 'photo').toLowerCase() === 'photo') {
+            const projKey = (row.project || '').toLowerCase();
+            // Pick diverse projects first so the 8 preview cards show variety across your portfolio
+            if (!seenProjects.has(projKey) || liveItems.length < 8) {
+              seenProjects.add(projKey);
+              liveItems.push({
+                url: row.url,
+                project: row.project || 'Dubai Residence',
+                layout: (row.layout || 'br1').toLowerCase(),
+                tier: (row.tier || 'smart').toLowerCase()
+              });
+            }
+          }
+        }
+
+        if (liveItems.length >= 4) {
+          PORTFOLIO_PREVIEW_ITEMS = liveItems.slice(0, 8);
+          renderPortfolioPreviewSection();
+        }
+      } catch (e) {
+        console.warn('Using bundled portfolio preview items:', e);
+      }
+    }
+
+    function buildInquiryPlainText() {
+      const unitName = getUnitDisplayName(state.unit);
+      const tierName = getTierDisplayName(state.tier);
+      const { totals } = computeUnitStats(state.unit);
+      const totalFormatted = formatConvertedValue(totals[state.tier]);
+      const tlObj = TIMELINES_BY_UNIT[state.unit] || TIMELINES_BY_UNIT.studio;
+      const durationText = state.lang === 'ru' ? tlObj.ru : tlObj.en;
+      const slot = getSelectedSlotObj();
+      const slotLabel = state.lang === 'ru' ? slot.monthRu : slot.monthEn;
+      const notesEl = document.getElementById('clientNotesInput');
+      const clientNotes = notesEl ? notesEl.value.trim() : '';
+
+      if (state.lang === 'ru') {
+        let msg = `Здравствуйте, Mika Uvash Designs!\nХочу забронировать комплектацию и меблировку под ключ:\n` +
+          `• Тип квартиры: ${unitName}\n` +
+          `• Выбранный пакет: ${tierName}\n` +
+          `• Ориентировочный бюджет: ${totalFormatted}\n` +
+          `• Стандартный срок: ${durationText}\n` +
+          `• Желаемый старт проекта: ${slotLabel}`;
+        if (clientNotes) {
+          msg += `\n• Данные клиента / объекта: ${clientNotes}`;
+        }
+        return msg;
+      }
+
+      let msg = `Hello Mika Uvash Designs!\nI would like to reserve a turnkey furnishing slot:\n` +
+        `• Apartment Type: ${unitName}\n` +
+        `• Selected Package: ${tierName}\n` +
+        `• Estimated Budget: ${totalFormatted}\n` +
+        `• Standard Timeline: ${durationText}\n` +
+        `• Preferred Start Month: ${slotLabel}`;
+      if (clientNotes) {
+        msg += `\n• Client & Property Details: ${clientNotes}`;
+      }
+      return msg;
+    }
+
+    function updateBookingSummaryContent() {
+      const summaryEl = document.getElementById('bookingSummaryDetails');
+      const waLink = document.getElementById('whatsappShareLink');
+      const unitName = getUnitDisplayName(state.unit);
+      const tierName = getTierDisplayName(state.tier);
+      const { totals } = computeUnitStats(state.unit);
+      const totalFormatted = formatConvertedValue(totals[state.tier]);
+      const tlObj = TIMELINES_BY_UNIT[state.unit] || TIMELINES_BY_UNIT.studio;
+      const durationText = state.lang === 'ru' ? tlObj.ru : tlObj.en;
+      const slot = getSelectedSlotObj();
+      const slotLabel = state.lang === 'ru' ? slot.monthRu : slot.monthEn;
+
+      if (summaryEl) {
+        if (state.lang === 'ru') {
+          summaryEl.innerHTML = `
+            <div><span class="text-[#8C6D5D] font-semibold">Планировка:</span> <strong class="text-[#2C1E16]">${unitName}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Пакет:</span> <strong class="text-[#9E631B]">${tierName}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Бюджет:</span> <strong class="text-[#2C1E16]">${totalFormatted}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Срок реализации:</span> <strong class="text-[#2C1E16]">${durationText}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Месяц старта:</span> <strong class="text-[#2C1E16]">${slotLabel}</strong></div>
+          `;
+        } else {
+          summaryEl.innerHTML = `
+            <div><span class="text-[#8C6D5D] font-semibold">Apartment Layout:</span> <strong class="text-[#2C1E16]">${unitName}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Selected Package:</span> <strong class="text-[#9E631B]">${tierName}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Estimated Budget:</span> <strong class="text-[#2C1E16]">${totalFormatted}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Execution Timeline:</span> <strong class="text-[#2C1E16]">${durationText}</strong></div>
+            <div><span class="text-[#8C6D5D] font-semibold">Preferred Start Window:</span> <strong class="text-[#2C1E16]">${slotLabel}</strong></div>
+          `;
+        }
+      }
+
+      if (waLink) {
+        const encodedText = encodeURIComponent(buildInquiryPlainText());
+        waLink.href = `https://wa.me/971585273427?text=${encodedText}`;
+      }
+    }
+
+    function applyStaticTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const notesInput = document.getElementById('clientNotesInput');
+      if (notesInput && dict.notesPlaceholder) {
+        notesInput.placeholder = dict.notesPlaceholder;
+      }
+
+      // Sync language toggle pills
+      const enBtn = document.getElementById('langEnBtn');
+      const ruBtn = document.getElementById('langRuBtn');
+      const activePill = 'px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer bg-[#2C1E16] text-white shadow-xs';
+      const inactivePill = 'px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer text-[#6E5041] hover:text-[#2C1E16]';
+      if (enBtn) enBtn.className = state.lang === 'en' ? activePill : inactivePill;
+      if (ruBtn) ruBtn.className = state.lang === 'ru' ? activePill : inactivePill;
+
+      // Sync currency toggle pills
+      ['AED', 'USD', 'RUB'].forEach(curr => {
+        const btn = document.getElementById(`curr${curr.charAt(0) + curr.slice(1).toLowerCase()}Btn`);
+        if (btn) btn.className = state.currency === curr ? activePill : inactivePill;
+      });
+    }
+
+    function renderAll() {
+      applyStaticTranslations();
+      renderStep01Cards();
+      renderStep02Cards();
+      renderStep03Table();
+      renderStep04Section();
+      renderPortfolioPreviewSection();
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE EVENT HANDLERS
+    // =========================================================================
+    function setLanguage(lang) {
+      if (lang !== 'en' && lang !== 'ru') return;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      renderAll();
+    }
+
+    function setCurrency(curr) {
+      if (!CURRENCY_CONFIG[curr]) return;
+      state.currency = curr;
+      renderAll();
+    }
+
+    function selectUnit(unitKey) {
+      if (!UNITS_META.some(u => u.id === unitKey)) return;
+      state.unit = unitKey;
+      renderAll();
+    }
+
+    function selectTier(tierKey) {
+      if (!['eco', 'smart', 'lux'].includes(tierKey)) return;
+      state.tier = tierKey;
+      renderAll();
+    }
+
+    function togglePrices() {
+      state.showPrices = !state.showPrices;
+      renderStep03Table();
+    }
+
+    function selectBookingSlot(slotId) {
+      state.selectedSlotId = slotId;
+      renderStep04Section();
+    }
+
+    function toggleOtherMonths2027() {
+      state.otherMonthsOpen = !state.otherMonthsOpen;
+      const drawer = document.getElementById('otherMonthsDrawer');
+      const btn = document.getElementById('otherMonthsToggleBtn');
+      const chevron = document.getElementById('otherMonthsChevron');
+      const plusIcon = document.getElementById('otherMonthsPlusIcon');
+
+      if (drawer) drawer.classList.toggle('hidden', !state.otherMonthsOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(state.otherMonthsOpen));
+      if (chevron) chevron.style.transform = state.otherMonthsOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (plusIcon) plusIcon.textContent = state.otherMonthsOpen ? '−' : '+';
+    }
+
+    function toggleBookingDrawer(forceState) {
+      state.bookingDrawerOpen = typeof forceState === 'boolean' ? forceState : !state.bookingDrawerOpen;
+      const drawer = document.getElementById('bookingDrawer');
+      const btn = document.getElementById('openBookingBtn');
+      const chevron = document.getElementById('bookingDrawerChevron');
+
+      if (drawer) drawer.classList.toggle('hidden', !state.bookingDrawerOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(state.bookingDrawerOpen));
+      if (chevron) chevron.style.transform = state.bookingDrawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+
+      if (state.bookingDrawerOpen) {
+        updateBookingSummaryContent();
+        if (drawer) {
+          setTimeout(() => {
+            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 60);
+        }
+      }
+    }
+
+    function copyBookingInquiry() {
+      const text = buildInquiryPlainText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copyFeedbackMsg');
+        if (feedback) {
+          feedback.textContent = I18N[state.lang].copiedSuccess;
+          feedback.classList.remove('hidden');
+          setTimeout(() => feedback.classList.add('hidden'), 2800);
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON PAGE LOAD
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      syncPortfolioPreviewFromSheet();
+    });
+  </script>
+</body>
+</html>

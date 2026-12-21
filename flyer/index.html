@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mika Uvash Designs × WIN Estates — A5 Promotional Flyer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            milk: {
+              steamed: '#FAF6F1',
+              oat: '#F5EFE8',
+              foam: '#FFFFFF',
+              latte: '#EFE6DA',
+              border: '#E6DDD1',
+            },
+            coffee: {
+              espresso: '#2C1E16',
+              roast: '#4A3124',
+              mocha: '#6E5041',
+              cinnamon: '#8C6D5D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Screen Styling */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E8DFD5;
+      color: #2C1E16;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Exact A5 Portrait Sheet Dimensions (148mm x 210mm) */
+    .a5-sheet {
+      width: 148mm;
+      height: 210mm;
+      min-width: 148mm;
+      max-width: 148mm;
+      min-height: 210mm;
+      max-height: 210mm;
+      background-color: #FAF6F1;
+      color: #2C1E16;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 50px -12px rgba(44, 30, 22, 0.25);
+      border: 1px solid #DFD3C3;
+    }
+
+    [data-shared-component="footer"] {
+      position: absolute;
+      left: 4.5mm;
+      right: 4.5mm;
+      bottom: 4.5mm;
+      margin: 0;
+      z-index: 10;
+    }
+
+    /* Interactive Edit Mode Visual Indicators */
+    body.edit-mode-active [data-editable="true"] {
+      outline: 1.5px dashed rgba(196, 131, 50, 0.75);
+      outline-offset: 1px;
+      border-radius: 3px;
+      cursor: text;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+    }
+    body.edit-mode-active [data-editable="true"]:hover,
+    body.edit-mode-active [data-editable="true"]:focus {
+      background-color: rgba(196, 131, 50, 0.12);
+      outline: 1.5px solid #C48332;
+    }
+
+    body.edit-mode-active .tick-cell {
+      cursor: pointer;
+      outline: 1px dashed rgba(196, 131, 50, 0.55);
+      outline-offset: -1px;
+    }
+    body.edit-mode-active .tick-cell:hover {
+      background-color: rgba(196, 131, 50, 0.18) !important;
+    }
+
+    /* Print Media Rules — Exact A5 2-Page PDF Export */
+    @page {
+      size: 148mm 210mm;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 148mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Hide everything inside body except the flyer workspace wrapper (<main>) */
+      body > *:not(main) {
+        display: none !important;
+      }
+
+      main, #flyerWorkspace, .page-wrapper {
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        border: none !important;
+        display: block !important;
+        width: 148mm !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
+
+      /* Hide any toolbar/labels/buttons outside flyers */
+      .no-print, button, header.toolbar {
+        display: none !important;
+      }
+
+      /* Exact A5 page sizing for both flyer pages */
+      .a5-sheet, #a5PageFront, #a5PageBack {
+        width: 148mm !important;
+        height: 210mm !important;
+        min-height: 210mm !important;
+        max-height: 210mm !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      #a5PageFront {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      #a5PageBack {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      /* Strip edit mode outlines in print */
+      [data-editable="true"],
+      .tick-cell {
+        outline: none !important;
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+
+  <!-- MAIN WORKSPACE: SIDE-BY-SIDE A5 SHEETS -->
+  <main class="flex-1 py-6 px-4 overflow-x-auto">
+    <div id="flyerWorkspace" class="max-w-[1220px] mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8">
+
+      <!-- =================================================================== -->
+      <!-- PAGE 1: FRONT SIDE (A5: 148mm x 210mm — Investor Overview & Prices) -->
+      <!-- =================================================================== -->
+      <div class="page-wrapper flex flex-col items-center">
+        <div class="no-print mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#6E5041]">
+          <span class="w-2 h-2 rounded-full bg-[#C48332]"></span>
+          <span>Page 1 • Front (Overview, Packages &amp; Pricing)</span>
+        </div>
+
+        <article id="a5PageFront" class="a5-sheet pt-[3.5mm] px-[4.5mm] pb-[24mm] flex flex-col gap-[1.6mm]">
+          <!-- 1. SHARED HEADER COMPONENT -->
+          <div data-shared-component="header" class="shrink-0"></div>
+
+          <div class="flex-1 flex flex-col justify-between min-h-0">
+            <!-- 2. HERO BANNER: INVESTOR VALUE PROPOSITION -->
+            <div class="shrink-0">
+              <div class="bg-gradient-to-br from-[#2C1E16] via-[#3A271D] to-[#4A3124] text-[#FAF6F1] rounded-xl px-4 py-2.5 relative overflow-hidden">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <h1 class="font-serif text-[18.5px] uppercase tracking-wide font-bold text-white leading-tight" data-editable="true">
+                      APARTMENT FURNISHING
+                    </h1>
+                  </div>
+                  <div class="flex flex-col items-stretch text-center gap-1 shrink-0">
+                    <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#C48332] text-white text-[8px] font-bold uppercase tracking-[0.13em]" data-editable="true">
+                      FOR PROPERTY INVESTORS
+                    </span>
+                    <span class="text-[8.2px] font-semibold tracking-wide text-[#E4BA82]" data-editable="true">
+                      We did 126+ handovers in 5 yrs
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[8.8px] text-[#4A3124] leading-[1.3] mt-1" data-editable="true">
+                Complete move-in &amp; rental-ready apartment setup from key handover to final styling.
+              </p>
+            </div>
+
+          <!-- 3. TWO STYLE OPTIONS (Lookbook Cards — Expanded to Fill Mid-Page) -->
+          <div class="flex flex-col shrink-0">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#8C6D5D] whitespace-nowrap" data-editable="true">
+                CHOOSE YOUR STYLE
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 shrink-0">
+              <!-- Style 1: Minimalist Economy -->
+              <div class="rounded-lg bg-white border border-[#E6DDD1] flex flex-col">
+                <div class="h-[52mm] w-full bg-[#EFE6DA] overflow-hidden rounded-t-[7px] relative shrink-0">
+                  <img
+                    src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797666018/Screenshot_2026-12-19_at_11.37.36_AM.png"
+                    alt="Minimalist Economy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.src='https://placehold.co/300x200/E5D7C3/8C7254?text=Minimalist+Economy'"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#E5D7C3]/95 text-[#6E5041] text-[7.2px] font-bold uppercase tracking-wider">
+                    Fast ROI
+                  </span>
+                </div>
+                <div class="px-2.5 py-2 shrink-0 bg-[#FAF6F1]/70 rounded-b-[7px]">
+                  <div class="font-serif text-[12px] font-bold text-[#2C1E16] leading-tight" data-editable="true">Minimalist Economy</div>
+                  <p class="text-[8.4px] text-[#4A3124] leading-[1.3] mt-1" data-editable="true">
+                    Light neutral tones, warm wood, and clean minimalist styling.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Style 2: Statement Interior -->
+              <div class="rounded-lg bg-white border-[1.5px] border-[#C48332] flex flex-col">
+                <div class="h-[52mm] w-full bg-[#EFE6DA] overflow-hidden rounded-t-[7px] relative shrink-0">
+                  <img
+                    src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797666475/Gemini_Generated_Image.jpg"
+                    alt="Statement Interior"
+                    referrerpolicy="no-referrer"
+                    onerror="this.src='https://placehold.co/300x200/C48332/FFFFFF?text=Statement+Interior'"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#C48332] text-white text-[7.2px] font-bold uppercase tracking-wider">
+                    Most Popular
+                  </span>
+                </div>
+                <div class="px-2.5 py-2 shrink-0 bg-[#FCF3E6]/70 rounded-b-[7px]">
+                  <div class="font-serif text-[12px] font-bold text-[#9E631B] leading-tight" data-editable="true">Luxury Touch</div>
+                  <p class="text-[8.4px] text-[#4A3124] leading-[1.3] mt-1" data-editable="true">
+                    Same functional layout elevated with color accents, more wall panels, chandeliers, and richer details.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. TURNKEY BUDGET & TIMELINE SUMMARY TABLE (AED) -->
+          <div class="bg-white rounded-xl border border-[#E6DDD1] overflow-hidden shrink-0">
+            <div class="px-3 py-1.5 bg-[#F5EFE8] border-b border-[#E6DDD1] flex items-center justify-between">
+              <span class="text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#8C6D5D] whitespace-nowrap" data-editable="true">
+                ESTIMATED BUDGETS
+              </span>
+            </div>
+
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#E6DDD1] text-[8.5px] uppercase tracking-wider">
+                  <th class="py-1.5 px-2.5 font-bold text-[#6E5041] bg-[#FAF6F1]">Apartment Layout</th>
+                  <th class="py-1.5 px-1.5 text-center font-bold text-[#8C7254] bg-[#F6EFE4]">Economy</th>
+                  <th class="py-1.5 px-1.5 text-center font-bold text-white bg-[#C48332]">Smart Mix <span class="text-[6.8px] font-semibold opacity-95">★ Popular</span></th>
+                  <th class="py-1.5 px-1.5 text-center font-bold text-[#8C7254] bg-[#F6EFE4]">Luxury</th>
+                </tr>
+              </thead>
+              <tbody id="frontBudgetBody" class="divide-y divide-[#EFE6DA] text-[10px] tabular-nums">
+                <tr>
+                  <td class="py-1.5 px-2.5">
+                    <span class="font-bold text-[#2C1E16]" data-editable="true">Studio</span>
+                    <span class="text-[8px] text-[#8C6D5D] ml-1" data-editable="true">(2–4 wks)</span>
+                  </td>
+                  <td id="frontTotal-studio-eco" class="py-1.5 px-1.5 text-center font-bold text-[#6E5041]" data-editable="true">32,000 AED</td>
+                  <td id="frontTotal-studio-smart" class="py-1.5 px-1.5 text-center font-extrabold text-[#9E631B] bg-[#FCF3E6]/70" data-editable="true">37,000 AED</td>
+                  <td id="frontTotal-studio-lux" class="py-1.5 px-1.5 text-center font-bold text-[#4A3124]" data-editable="true">42,000 AED</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2.5">
+                    <span class="font-bold text-[#2C1E16]" data-editable="true">1 Bedroom</span>
+                    <span class="text-[8px] text-[#8C6D5D] ml-1" data-editable="true">(3–4 wks)</span>
+                  </td>
+                  <td id="frontTotal-br1-eco" class="py-1.5 px-1.5 text-center font-bold text-[#6E5041]" data-editable="true">42,000 AED</td>
+                  <td id="frontTotal-br1-smart" class="py-1.5 px-1.5 text-center font-extrabold text-[#9E631B] bg-[#FCF3E6]/70" data-editable="true">57,000 AED</td>
+                  <td id="frontTotal-br1-lux" class="py-1.5 px-1.5 text-center font-bold text-[#4A3124]" data-editable="true">75,000 AED</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2.5">
+                    <span class="font-bold text-[#2C1E16]" data-editable="true">2 Bedroom</span>
+                    <span class="text-[8px] text-[#8C6D5D] ml-1" data-editable="true">(3–4 wks)</span>
+                  </td>
+                  <td id="frontTotal-br2-eco" class="py-1.5 px-1.5 text-center font-bold text-[#6E5041]" data-editable="true">52,000 AED</td>
+                  <td id="frontTotal-br2-smart" class="py-1.5 px-1.5 text-center font-extrabold text-[#9E631B] bg-[#FCF3E6]/70" data-editable="true">76,000 AED</td>
+                  <td id="frontTotal-br2-lux" class="py-1.5 px-1.5 text-center font-bold text-[#4A3124]" data-editable="true">107,000 AED</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2.5">
+                    <span class="font-bold text-[#2C1E16]" data-editable="true">3 Bedroom + Maid's</span>
+                    <span class="text-[8px] text-[#8C6D5D] ml-1" data-editable="true">(4–5 wks)</span>
+                  </td>
+                  <td id="frontTotal-br3-eco" class="py-1.5 px-1.5 text-center font-bold text-[#6E5041]" data-editable="true">65,000 AED</td>
+                  <td id="frontTotal-br3-smart" class="py-1.5 px-1.5 text-center font-extrabold text-[#9E631B] bg-[#FCF3E6]/70" data-editable="true">87,000 AED</td>
+                  <td id="frontTotal-br3-lux" class="py-1.5 px-1.5 text-center font-bold text-[#4A3124]" data-editable="true">125,000 AED</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="px-3 py-1 bg-[#FAF6F1] border-t border-[#E6DDD1] text-[8px] text-[#4A3124] leading-tight" data-editable="true">
+              Includes: furniture selection by interior designer, project management services, installation for furniture, appliances and decoration.<br>Flip the flyer over to compare difference of each package →
+            </div>
+          </div>
+
+          <!-- 5. 4-STAGE TURNKEY EXECUTION & MANAGEMENT -->
+          <div class="bg-[#F5EFE8] border border-[#E6DDD1] rounded-xl px-3 py-1.5 shrink-0">
+            <div class="text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#8C6D5D] whitespace-nowrap mb-1.5" data-editable="true">
+              EXECUTION &amp; MANAGEMENT
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-[8.2px] leading-tight">
+              <div class="bg-white rounded-lg px-1 py-1.5 border border-[#EFE6DA]">
+                <span class="font-extrabold text-[#C48332] block text-[9px] leading-none mb-0.5"><span class="text-[11px]">1.</span> Audit</span>
+                <span class="text-[#4A3124]" data-editable="true">Briefing, site check &amp; floorplan</span>
+              </div>
+              <div class="bg-white rounded-lg px-1 py-1.5 border border-[#EFE6DA]">
+                <span class="font-extrabold text-[#C48332] block text-[9px] leading-none mb-0.5"><span class="text-[11px]">2.</span> Budget</span>
+                <span class="text-[#4A3124]" data-editable="true">Itemized spec &amp; fixed quote</span>
+              </div>
+              <div class="bg-white rounded-lg px-1 py-1.5 border border-[#EFE6DA]">
+                <span class="font-extrabold text-[#C48332] block text-[9px] leading-none mb-0.5"><span class="text-[11px]">3.</span> Sourcing</span>
+                <span class="text-[#4A3124]" data-editable="true">Vendor orders &amp; receipt audit</span>
+              </div>
+              <div class="bg-white rounded-lg px-1 py-1.5 border border-[#EFE6DA]">
+                <span class="font-extrabold text-[#C48332] block text-[9px] leading-none mb-0.5"><span class="text-[11px]">4.</span> Handover</span>
+                <span class="text-[#4A3124]" data-editable="true">Assembly, styling &amp; deep clean</span>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- 6. SHARED FOOTER CONTACT BAR COMPONENT -->
+          <div data-shared-component="footer" class="shrink-0"></div>
+        </article>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PAGE 2: BACK SIDE (A5: 148mm x 210mm — Comparison Matrix & Ticks)   -->
+      <!-- =================================================================== -->
+      <div class="page-wrapper flex flex-col items-center">
+        <div class="no-print mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#6E5041]">
+          <span class="w-2 h-2 rounded-full bg-[#4A3124]"></span>
+          <span>Page 2 • Back (Room-by-Room Included Matrix)</span>
+        </div>
+
+        <article id="a5PageBack" class="a5-sheet pt-[3.5mm] px-[4.5mm] pb-[24mm] flex flex-col gap-[1.6mm]">
+          <!-- 1. SHARED HEADER COMPONENT -->
+          <div data-shared-component="header" class="shrink-0"></div>
+
+          <!-- 2. SPECIFICATION MATRIX WITH INTERACTIVE TICKS (Fits 100% of A5 Print Height Without Scrollbars) -->
+          <div class="flex-1 min-h-0 bg-white rounded-xl border border-[#E6DDD1] overflow-hidden flex flex-col">
+            <div class="px-3 py-1.5 bg-[#2C1E16] rounded-t-[11px] flex items-center justify-between shrink-0">
+              <h2 class="font-serif text-[12px] font-bold text-white leading-tight" data-editable="true">
+                What’s Included in Each Package
+              </h2>
+              <span class="text-[7.5px] font-bold uppercase tracking-[0.13em] text-[#E4BA82]" data-editable="true">
+                Turnkey Scope Breakdown
+              </span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#E6DDD1] text-[7.8px] uppercase tracking-wider">
+                  <th class="py-1 px-2 bg-[#F5EFE8] font-bold text-[#6E5041] w-[55%]" data-editable="true">
+                    Zone &amp; Included Specification
+                  </th>
+                  <th class="py-1 px-1 bg-[#E5D7C3] text-center font-bold text-[#6E5041] w-[15%]">
+                    Economy
+                  </th>
+                  <th class="py-1 px-1 bg-[#C48332] text-center font-bold text-white w-[15%]">
+                    Smart Mix
+                  </th>
+                  <th class="py-1 px-1 bg-[#4A3124] text-center font-bold text-white w-[15%]">
+                    Luxury
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="backMatrixBody" class="divide-y divide-[#EFE6DA] text-[7.9px] leading-[1.22]">
+                <!-- Dynamically rendered compact consolidated print matrix -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 3. SHARED FOOTER CONTACT BAR COMPONENT -->
+          <div data-shared-component="footer" class="shrink-0"></div>
+        </article>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Bundled specification & pricing rows
+    const DEFAULT_FURNISHING_DATA = [
+      { roomKey: "ENTRANCE", roomEn: "ENTRANCE", nameEn: "Shoe cabinet, bench (1 pc.)", eco: 500, smart: 750, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "ENTRANCE", roomEn: "ENTRANCE", nameEn: "Mirror, wall art (1 pc.)", eco: 350, smart: 400, lux: 800, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APPLIANCES", roomEn: "APPLIANCES", nameEn: "Fridge (1 pc.)", eco: 1800, smart: 2000, lux: 2500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APPLIANCES", roomEn: "APPLIANCES", nameEn: "Cooker gas/electric (1 pc.)", eco: 1500, smart: 1500, lux: 1800, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APPLIANCES", roomEn: "APPLIANCES", nameEn: "Dishwasher (1 pc.)", eco: null, smart: 1500, lux: 2500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APPLIANCES", roomEn: "APPLIANCES", nameEn: "Washing machine (with dryer) (1 pc.)", eco: 1600, smart: 2000, lux: 3000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "APPLIANCES", roomEn: "APPLIANCES", nameEn: "Small appliances: Microwave, kettle, coffee machine (1 pc.)", eco: 1000, smart: 1300, lux: 1500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Dining table and chairs (3-4 seatings) (1 pc.)", eco: 1900, smart: 2100, lux: 2500, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Dining table and chairs (4 seatings) (1 pc.)", eco: 1800, smart: 2700, lux: 3000, units: { studio: false, br1: true, br2: false, br3: false } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Dining table and chairs (6 seatings) (1 pc.)", eco: 2400, smart: 3600, lux: 4000, units: { studio: false, br1: false, br2: true, br3: false } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Dining table and chairs (8 seatings) (1 pc.)", eco: 3000, smart: 4500, lux: 6000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Wall art, mirror (1 pc.)", eco: 500, smart: 500, lux: null, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Wall panels, Wallpapers (1 pc.)", eco: null, smart: null, lux: 2000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Side board (1 pc.)", eco: 700, smart: 1050, lux: 4000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "DINING AREA", roomEn: "DINING AREA", nameEn: "Light source: chandelier, spot light (1 pc.)", eco: 400, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "TV unit, Smart TV 55-65 inch (1 pc.)", eco: 2300, smart: 3450, lux: 4000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Wall panels, Wallpapers (1 pc.)", eco: null, smart: 1500, lux: 2000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Sofa 2 seater or armchair (1 pc.)", eco: 1000, smart: 1000, lux: 2000, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Sofa 3-4 seater (1 pc.)", eco: 2500, smart: 3700, lux: 4500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Armchair (1 pc.)", eco: 800, smart: 1200, lux: 1500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Coffee table, side table (1 pc.)", eco: 500, smart: 1200, lux: 3500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Rug (1 pc.)", eco: 700, smart: 1050, lux: 1400, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Wall art, mirror, wall decoration (1 pc.)", eco: 300, smart: 300, lux: 700, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Light source: chandelier, spot light (1 pc.)", eco: 400, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Floor Lamp (1 pc.)", eco: 350, smart: 525, lux: 750, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Curtains and sheers (1 pc.)", eco: 2100, smart: 2400, lux: 2900, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Olive tree and pot (1 pc.)", eco: 500, smart: 750, lux: 1200, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LIVING AREA", roomEn: "LIVING AREA", nameEn: "Balcony chairs and table set (1 set)", eco: 1300, smart: 1950, lux: 2000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Bed with mattress (queen size 160 cm) (1 pc.)", eco: 2500, smart: 3000, lux: 3500, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Bed with mattress (king size 180 cm) (1 pc.)", eco: 2500, smart: 2500, lux: 4000, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Bed cover and pillows (1 pc.)", eco: 400, smart: 500, lux: 600, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Bedside table and lamps (2 pc.)", eco: 1300, smart: 1300, lux: 2400, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Dresser with mirror (1 pc.)", eco: 2000, smart: 2000, lux: 3500, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Dressing chair or pouf (1 pc.)", eco: 400, smart: 400, lux: 800, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Rug (runners) (1 pc.)", eco: 400, smart: 600, lux: 1200, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Light source: chandelier, spot light (1 pc.)", eco: 400, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Chandelier (1 pc.)", eco: 700, smart: 700, lux: 1000, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Wall Artwork (1 pc.)", eco: 500, smart: 500, lux: 750, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Wall panels, Wallpapers (1 pc.)", eco: null, smart: 1500, lux: 2000, units: { studio: false, br1: true, br2: true, br3: true } },
+      { roomKey: "MASTER BEDROOM", roomEn: "MASTER BEDROOM", nameEn: "Outdoor chairs and table set (balcony 1) (1 set)", eco: 1000, smart: 1000, lux: 2000, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Bed (bed or 2pc 90cm connected) with mattress (1 pc.)", eco: 2000, smart: 3000, lux: 4100, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Bed cover and pillows (1 pc.)", eco: 400, smart: 500, lux: 600, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Bedside table and lamps (2 pc.)", eco: 1300, smart: 1950, lux: 2400, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Dresser with mirror (1 pc.)", eco: 2000, smart: 3000, lux: 3500, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Dressing chair/pouf (1 pc.)", eco: 400, smart: 600, lux: 800, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Rug (runners) (1 pc.)", eco: 400, smart: 600, lux: 1200, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Curtains and sheers (1 pc.)", eco: 1900, smart: 2400, lux: 2900, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Light source: chandelier, spot light (1 pc.)", eco: 300, smart: 500, lux: 1000, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Artwork / wall painting / mirror (1 pc.)", eco: 300, smart: 500, lux: null, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "GUEST BEDROOM", roomEn: "GUEST BEDROOM", nameEn: "Wall panels, Wallpapers (1 pc.)", eco: null, smart: null, lux: 2000, units: { studio: false, br1: false, br2: true, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Sofa-Bed (1 pc.)", eco: 2300, smart: 3450, lux: 3000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Bed cover and pillows (1 pc.)", eco: 400, smart: 500, lux: 600, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Side table (1 pc.)", eco: 500, smart: 750, lux: 800, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Floor lamp (1 pc.)", eco: 400, smart: 600, lux: 700, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Desk/console (1 pc.)", eco: 1000, smart: 1500, lux: 2500, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Working chair (1 pc.)", eco: 500, smart: 750, lux: 900, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Rug (runners) (1 pc.)", eco: 400, smart: 600, lux: 1200, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Curtains and sheers (1 pc.)", eco: 1900, smart: 2400, lux: 2900, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Light source: chandelier, spot light (1 pc.)", eco: 300, smart: 500, lux: 1000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Artwork / wall painting (1 pc.)", eco: 500, smart: 750, lux: 600, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Smart TV 55 inch (1 pc.)", eco: 1000, smart: 1200, lux: 1500, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MULTIFUNCTIONAL ROOM", roomEn: "MULTIFUNCTIONAL ROOM", nameEn: "Balcony chairs and table set (balcony 2) (1 set)", eco: 1500, smart: 2250, lux: 2000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "For Sleep (Blankets, pillows, bedlinens (8 single sets)) (2 set)", eco: null, smart: null, lux: 1500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Hangers, laundry baskets (1 set)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Bathroom set (Towels, bath mats, soap dispensers, garbage bin) (3 set)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Laundry set (Iron board, Iron, Drying rack) (1 set)", eco: null, smart: null, lux: 500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Cleaning set (Vacuum cleaner, brush, mops) (1 set)", eco: null, smart: null, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Dining essentials (Kitchen service, cutlery, glasses) (1 set)", eco: null, smart: null, lux: 500, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Cooking essentials (Chopping boards, knives, pans, utensils) (1 set)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Place mats, tissue holder, vase (1 set)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "HOUSEHOLD ITEMS", roomEn: "HOUSEHOLD ITEMS", nameEn: "Book aesthetic, vase, artificial plant (1 set)", eco: null, smart: null, lux: 300, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "LAUNDRY ROOM", roomEn: "LAUNDRY ROOM", nameEn: "Shelves (2 pc.)", eco: 400, smart: 600, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "MAID's ROOM", roomEn: "MAID'S ROOM", nameEn: "Armchair/bed foldable (1 pc.)", eco: null, smart: null, lux: 900, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "MAID's ROOM", roomEn: "MAID'S ROOM", nameEn: "Shelves / storage (1 pc.)", eco: null, smart: null, lux: 900, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", nameEn: "Cleaning (1 pc.)", eco: 400, smart: 600, lux: 900, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", nameEn: "Design services and execution (studio) (1 pc.)", eco: 6500, smart: 7000, lux: 8000, units: { studio: true, br1: false, br2: false, br3: false } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", nameEn: "Design services (1 bdr) (1 pc.)", eco: 8000, smart: 10000, lux: 12000, units: { studio: false, br1: true, br2: false, br3: false } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", nameEn: "Design services (2 bdr) (1 pc.)", eco: 12000, smart: 14000, lux: 16000, units: { studio: false, br1: false, br2: true, br3: false } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", nameEn: "Design services (3 bdr) (1 pc.)", eco: 16000, smart: 17000, lux: 18000, units: { studio: false, br1: false, br2: false, br3: true } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", nameEn: "Contractors works, Handyman (1 pc.)", eco: 1000, smart: 1500, lux: 3000, units: { studio: true, br1: true, br2: true, br3: true } },
+      { roomKey: "SERVICES", roomEn: "SERVICES", nameEn: "Delivery and expences (1 pc.)", eco: 300, smart: 500, lux: 1000, units: { studio: true, br1: true, br2: true, br3: true } }
+    ];
+
+    let FURNISHING_DATA = JSON.parse(JSON.stringify(DEFAULT_FURNISHING_DATA));
+
+    // Store initial HTML snapshots for instant Reset
+    let initialFrontHTML = '';
+    let initialBackHTML = '';
+    let isEditMode = false;
+    let isSideBySide = true;
+
+    const STATIC_FRONT_TOTALS = {
+      studio: { eco: 32000, smart: 37000, lux: 42000 },
+      br1: { eco: 42000, smart: 57000, lux: 75000 },
+      br2: { eco: 52000, smart: 76000, lux: 107000 },
+      br3: { eco: 65000, smart: 87000, lux: 125000 }
+    };
+
+    function formatAed(val) {
+      if (val == null || isNaN(val)) return '—';
+      return `${Math.round(val).toLocaleString('en-US')} AED`;
+    }
+
+    function renderFrontTotals() {
+      ['studio', 'br1', 'br2', 'br3'].forEach(layout => {
+        const row = STATIC_FRONT_TOTALS[layout];
+        if (!row) return;
+        ['eco', 'smart', 'lux'].forEach(tier => {
+          const cell = document.getElementById(`frontTotal-${layout}-${tier}`);
+          if (cell && typeof row[tier] === 'number') {
+            cell.textContent = formatAed(row[tier]);
+          }
+        });
+      });
+    }
+
+    // Consolidated A5 print matrix groups so every row prints at a crisp, readable >= 8.2px font size without clipping
+    const A5_BACK_MATRIX_GROUPS = [
+      {
+        zone: "MATERIAL & BRAND TIER",
+        rows: [
+          {
+            label: "Furniture brands / quality tier",
+            values: {
+              eco: `<span class="block text-[7.2px] leading-[1.15]">Economy furniture lines in local furniture stores</span>`,
+              smart: `<span class="block text-[7.2px] leading-[1.15]">Higher-end furniture lines in local furniture stores</span><span class="block text-[7.5px] font-medium text-[#9E631B] leading-tight mt-0.5">+ 5000–12000 AED</span>`,
+              lux: `<span class="block text-[7.2px] leading-[1.15]">Premium imported high-end Chinese &amp; European furniture</span><span class="block text-[7.5px] font-medium text-[#6E5041] leading-tight mt-0.5">+ 15000–35000 AED</span>`
+            }
+          },
+          {
+            label: "Appliances brands",
+            values: {
+              eco: `<span class="block leading-tight">Terim, Teka</span>`,
+              smart: `<span class="block leading-tight">Teka, Bosch</span><span class="block text-[7.5px] font-medium text-[#9E631B] leading-tight mt-0.5">+ 3200 AED</span>`,
+              lux: `<span class="block leading-tight">Bosch</span><span class="block text-[7.5px] font-medium text-[#6E5041] leading-tight mt-0.5">+ 6200 AED</span>`
+            }
+          },
+          {
+            label: "Feature wall panels / wallpaper / moldings",
+            highlight: true,
+            values: {
+              eco: "—",
+              smart: `<span class="block leading-tight">Living room only</span><span class="block text-[7.5px] font-medium text-[#9E631B] leading-tight mt-0.5">+ 3000 AED</span>`,
+              lux: `<span class="block leading-tight">Living &amp; all bedrooms</span><span class="block text-[7.5px] font-medium text-[#6E5041] leading-tight mt-0.5">+ 6000 AED</span>`
+            }
+          }
+        ]
+      },
+      {
+        zone: "ENTRANCE & KITCHEN APPLIANCES",
+        rows: [
+          { label: "Entrance mirror, wall art, shoe cabinet & bench (1BR+)", match: ["Shoe cabinet", "Mirror, wall art"] },
+          { label: "Fridge, gas/electric cooker, washing machine & dryer", match: ["Fridge", "Cooker", "Washing machine"] },
+          { label: "Small appliances (microwave, kettle, coffee machine)", match: ["Small appliances"] },
+          { label: "Built-in / freestanding dishwasher", match: ["Dishwasher"] }
+        ]
+      },
+      {
+        zone: "LIVING & DINING AREA",
+        rows: [
+          { label: "Dining table & chairs (3 to 8 seatings by layout)", match: ["Dining table"] },
+          { label: "Sofa (2–4 seater), armchair (1BR+) & coffee/side tables", match: ["Sofa 2 seater", "Sofa 3-4 seater"] },
+          { label: "Smart TV 55–65\", TV unit, area rug & olive tree", match: ["TV unit", "Rug", "Olive tree"] },
+          { label: "Blackout curtains & sheers + balcony table & chairs set", match: ["Curtains and sheers", "Balcony chairs"] },
+          { label: "Designer chandeliers, floor lamp & wall artwork", match: ["Floor Lamp", "Wall art, mirror, wall decoration"] }
+        ]
+      },
+      {
+        zone: "BEDROOMS (MASTER, GUEST & 3BR STUDY)",
+        rows: [
+          { label: "Queen/King beds with mattresses, nightstands & lamps", match: ["Bed with mattress", "Bed with matress", "Bed (bed or 2pc"] },
+          { label: "Dresser with mirror, dressing pouf, rugs & curtains", match: ["Dresser with mirror"] },
+          { label: "Bed covers, decorative pillows, chandeliers & wall art", match: ["Bed cover and pillows"] },
+          { label: "3BR multifunctional study/guest room & maid's room", match: ["Sofa-Bed", "Armchair/bed foldable"] }
+        ]
+      },
+      {
+        zone: "HOUSEHOLD KIT & TURNKEY SERVICES",
+        rows: [
+          { label: "Laundry shelving, full setup, handyman & deep clean", match: ["Shelves (2 pc.)", "Cleaning", "Contractors works", "Design services"] },
+          { label: "Hotel bedding, towels, cookware, tableware & vacuum kit", match: ["For Sleep", "Bathroom set", "Cleaning set", "Dining essentials"], luxNote: "+ 4500 AED" }
+        ]
+      }
+    ];
+
+    function checkTierIncludedInSheet(matchPatterns, tierKey) {
+      return FURNISHING_DATA.some(item => {
+        if (typeof item[tierKey] !== 'number') return false;
+        const compositeKey = `${item.roomKey}|${item.nameEn}`;
+        return matchPatterns.some(pat => compositeKey.toLowerCase().includes(pat.toLowerCase()));
+      });
+    }
+
+    function renderBackMatrix() {
+      const tbody = document.getElementById('backMatrixBody');
+      if (!tbody) return;
+
+      let html = '';
+
+      A5_BACK_MATRIX_GROUPS.forEach(group => {
+        html += `
+          <tr class="bg-[#F5EFE8]">
+            <td colspan="4" class="py-[4px] px-2 font-bold text-[7.2px] uppercase tracking-[0.13em] text-[#2C1E16]">
+              ${group.zone}
+            </td>
+          </tr>
+        `;
+
+        group.rows.forEach(row => {
+          if (row.values) {
+            const rowBg = row.highlight ? 'bg-[#FBF5EC]' : 'bg-white';
+            const labelCls = row.highlight ? 'text-[#2C1E16] font-bold' : 'text-[#2C1E16] font-semibold';
+            const smartCellBg = row.highlight ? 'bg-[#FCF3E6]/90' : 'bg-[#FCF3E6]/75';
+            html += `
+              <tr class="${rowBg}">
+                <td class="py-[4.5px] px-2 ${labelCls}" data-editable="true">${row.label}</td>
+                <td class="py-[4.5px] px-1 text-center align-middle text-[7.5px] font-semibold text-[#6E5041]" data-editable="true">${row.values.eco}</td>
+                <td class="py-[4.5px] px-1 text-center align-middle text-[7.5px] font-bold text-[#9E631B] ${smartCellBg}" data-editable="true">${row.values.smart}</td>
+                <td class="py-[4.5px] px-1 text-center align-middle text-[7.5px] font-bold text-[#4A3124]" data-editable="true">${row.values.lux}</td>
+              </tr>
+            `;
+            return;
+          }
+
+          const ecoHas = checkTierIncludedInSheet(row.match, 'eco');
+          const smartHas = checkTierIncludedInSheet(row.match, 'smart');
+          const luxHas = checkTierIncludedInSheet(row.match, 'lux');
+
+          const buildTickCell = (included, bgClass, colorClass, note = '') => {
+            const sym = included ? '✓' : '—';
+            const cls = included ? `font-extrabold text-[9.5px] ${colorClass} leading-none` : 'text-[#B9A38C] font-semibold text-[9px] leading-none';
+            const sub = (included && note) ? `<span class="block text-[6.6px] font-semibold text-[#6E5041] leading-none mt-0.5">${note}</span>` : '';
+            return `
+              <td class="tick-cell py-[6.2px] px-1 text-center align-middle ${bgClass}" onclick="cycleTick(this)">
+                <span class="${cls}">${sym}</span>${sub}
+              </td>
+            `;
+          };
+
+          html += `
+            <tr class="bg-white">
+              <td class="py-[6.2px] px-2 text-[#2C1E16] font-medium" data-editable="true">${row.label}</td>
+              ${buildTickCell(ecoHas, '', 'text-[#8C7254]')}
+              ${buildTickCell(smartHas, 'bg-[#FCF3E6]/75', 'text-[#9E631B]')}
+              ${buildTickCell(luxHas, '', 'text-[#4A3124]', row.luxNote || '')}
+            </tr>
+          `;
+        });
+      });
+
+      tbody.innerHTML = html;
+
+      if (isEditMode) {
+        tbody.querySelectorAll('[data-editable="true"]').forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+        });
+      }
+    }
+
+    function renderFlyerData() {
+      renderFrontTotals();
+      renderBackMatrix();
+    }
+
+    function captureSnapshots() {
+      const frontEl = document.getElementById('a5PageFront');
+      const backEl = document.getElementById('a5PageBack');
+      if (frontEl) initialFrontHTML = frontEl.innerHTML;
+      if (backEl) initialBackHTML = backEl.innerHTML;
+    }
+
+    // Toggle inline editing for all flyer text, prices, and checkmarks
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('editModeBtn');
+      const label = document.getElementById('editModeLabel');
+      const banner = document.getElementById('editHelperBanner');
+
+      document.body.classList.toggle('edit-mode-active', isEditMode);
+
+      document.querySelectorAll('[data-editable="true"]').forEach(el => {
+        if (isEditMode) {
+          el.setAttribute('contenteditable', 'true');
+        } else {
+          el.removeAttribute('contenteditable');
+        }
+      });
+
+      if (label) {
+        label.textContent = isEditMode ? 'Edit Text Mode: ON' : 'Edit Text Mode: OFF';
+      }
+      if (btn) {
+        btn.className = isEditMode
+          ? 'px-3.5 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer flex items-center gap-1.5 bg-[#C48332] text-white border border-[#E4BA82] shadow-xs'
+          : 'px-3.5 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer flex items-center gap-1.5 bg-[#4A3124] hover:bg-[#5E4030] text-[#FAF6F1] border border-[#6E5041]';
+      }
+      if (banner) {
+        banner.classList.toggle('hidden', !isEditMode);
+      }
+    }
+
+    // Cycle checkmark status (✓ / —) when Edit Mode is active
+    function cycleTick(cellEl) {
+      if (!isEditMode || !cellEl) return;
+      const span = cellEl.querySelector('span');
+      if (!span) return;
+
+      const isCurrentlyChecked = span.textContent.trim() === '✓';
+      if (isCurrentlyChecked) {
+        span.textContent = '—';
+        span.className = 'text-[#B9A38C] leading-none';
+      } else {
+        span.textContent = '✓';
+        span.className = 'font-bold text-[#9E631B] leading-none';
+      }
+    }
+
+    // Switch preview between Side-by-Side and Stacked layout
+    function toggleLayoutView() {
+      isSideBySide = !isSideBySide;
+      const workspace = document.getElementById('flyerWorkspace');
+      const label = document.getElementById('layoutToggleLabel');
+
+      if (workspace) {
+        workspace.className = isSideBySide
+          ? 'max-w-[1220px] mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8'
+          : 'max-w-[1220px] mx-auto flex flex-col items-center justify-center gap-8';
+      }
+      if (label) {
+        label.textContent = isSideBySide ? 'View: Side-by-Side' : 'View: Stacked';
+      }
+    }
+
+    // Restore initial snapshot
+    function resetFlyerDefaults() {
+      const frontEl = document.getElementById('a5PageFront');
+      const backEl = document.getElementById('a5PageBack');
+
+      if (frontEl && initialFrontHTML) frontEl.innerHTML = initialFrontHTML;
+      if (backEl && initialBackHTML) backEl.innerHTML = initialBackHTML;
+
+      FURNISHING_DATA = JSON.parse(JSON.stringify(DEFAULT_FURNISHING_DATA));
+      renderFlyerData();
+
+      if (isEditMode) {
+        document.querySelectorAll('[data-editable="true"]').forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+        });
+      }
+    }
+
+    // Export / Print exact 2-page A5 PDF
+    function exportA5Pdf() {
+      if (isEditMode) {
+        toggleEditMode();
+      }
+      window.print();
+    }
+
+    const SHARED_COMPONENTS = {
+      header: `
+        <div class="px-1 py-1.5 flex items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-2 min-w-0 shrink-0">
+            <div class="w-9 h-9 flex items-center justify-center shrink-0">
+              <img src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797844664/Gemini_Generated_Image_9a3a25edc25cd57d.png" alt="WIN Estates" referrerpolicy="no-referrer" class="w-7 h-7 object-contain" style="filter: brightness(0) saturate(100%) invert(11%) sepia(24%) saturate(1050%) hue-rotate(340deg) brightness(92%) contrast(90%);" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-serif text-[13px] font-bold tracking-[0.05em] text-[#2C1E16] leading-none" data-editable="true" data-shared-field="header-brand">
+                WIN ESTATES
+              </div>
+              <div class="text-[8px] uppercase tracking-[0.11em] text-[#8C6D5D] font-bold mt-0.5" data-editable="true" data-shared-field="header-subbrand">
+                MANAGEMENT SERVICES
+              </div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-[#F5EFE8] border border-[#E6DDD1] text-[7.2px] font-bold uppercase tracking-[0.14em] text-[#4A3124]" data-editable="true" data-shared-field="header-location">
+              DUBAI • RAS AL KHAIMAH
+            </div>
+          </div>
+        </div>
+      `,
+      footer: `
+        <div class="h-[17.5mm] bg-[#2C1E16] text-white rounded-xl py-2 px-3.5 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-3.5">
+            <div class="flex flex-col items-center gap-1 shrink-0">
+              <div class="w-10 h-10 bg-white p-1 rounded-lg">
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/971525181907"
+                  alt="WhatsApp QR"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="flex items-center gap-1">
+                <svg class="w-2.5 h-2.5 text-[#E4BA82]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1.01-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.24.6.82 2.08.89 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.23.57.35.08.13.08.73-.16 1.41z" />
+                </svg>
+                <span class="text-[7.5px] font-semibold tracking-[0.14em] uppercase text-[#E4BA82] leading-none">WhatsApp</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-[7.5px] font-semibold tracking-[0.14em] uppercase text-[#E4BA82]" data-editable="true" data-shared-field="footer-eyebrow">
+                CONTACT WITH US
+              </div>
+              <div class="font-serif text-[14.5px] font-bold tracking-wide text-white leading-tight mt-0.5" data-editable="true" data-shared-field="footer-phone">
+                +971 52 518 1907
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="text-right max-w-[115px]">
+              <div class="text-[11px] font-medium text-white leading-snug" data-editable="true" data-shared-field="footer-portfolio-text">
+                Scan to view completed projects
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-1 shrink-0">
+              <div class="w-10 h-10 bg-white p-1 rounded-lg">
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://mikauvash.com"
+                  alt="Portfolio QR"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <span class="text-[7.5px] font-semibold tracking-[0.14em] uppercase text-[#E4BA82] leading-none">Portfolio</span>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    let sharedSyncBound = false;
+    function mountSharedComponents() {
+      document.querySelectorAll('[data-shared-component]').forEach(slot => {
+        const key = slot.getAttribute('data-shared-component');
+        if (SHARED_COMPONENTS[key]) {
+          slot.innerHTML = SHARED_COMPONENTS[key];
+        }
+      });
+
+      if (!sharedSyncBound) {
+        sharedSyncBound = true;
+        document.addEventListener('input', e => {
+          const target = e.target;
+          if (!target || !target.hasAttribute('data-shared-field')) return;
+          const field = target.getAttribute('data-shared-field');
+          document.querySelectorAll(`[data-shared-field="${field}"]`).forEach(peer => {
+            if (peer !== target) {
+              peer.innerHTML = target.innerHTML;
+            }
+          });
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      mountSharedComponents();
+      renderFlyerData();
+      captureSnapshots();
+    });
+  </script>
+</body>
+</html>
