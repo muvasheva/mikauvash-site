@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bay Residence — Full Floor Turnkey Furnishing | Smart Mix</title>
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --card: #FFFFFF;
+      --ink: #2B241E;
+      --muted: #7C6E60;
+      --accent: #5C4A3D;
+      --accent-soft: #EDE6DD;
+      --border: #E4DCD1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 40px; width: auto; border: none; display: block; }
+    .brand h1 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .header-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; background: var(--accent-soft); color: var(--accent);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .section-head .lead { margin-bottom: 0; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cur-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .cur-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; background: var(--accent-soft); color: var(--accent);
+      padding: 5px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .hero p.sub { color: var(--muted); max-width: 680px; margin-bottom: 20px; font-size: 15px; }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px;
+    }
+    /* Rotating champagne-gold border for active KPI filter button */
+    .kpi {
+      position: relative;
+      background: var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow: hidden;
+      z-index: 1;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240%;
+      height: 240%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      transform-origin: center;
+      background-image: linear-gradient(
+        0deg,
+        rgba(232, 207, 166, 0) 0%,
+        #FFFFFF 38%,
+        #E8CFA6 50%,
+        #C8A97E 62%,
+        rgba(200, 169, 126, 0) 100%
+      );
+      opacity: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .kpi::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      background: #FFFDF9;
+      border-radius: 10.5px;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .kpi[data-plan] { cursor: pointer; }
+    .kpi[data-plan]:hover { background: #C8A97E; }
+    .kpi.active {
+      background: rgba(200, 169, 126, 0.35);
+      box-shadow: 0 4px 18px rgba(200, 169, 126, 0.28);
+    }
+    .kpi.active::before {
+      opacity: 1;
+      animation: kpiGoldRotate 4.5s linear infinite;
+    }
+    @keyframes kpiGoldRotate {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+    .kpi .label, .kpi .val { position: relative; z-index: 1; }
+    .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .kpi .val { font-size: 22px; font-weight: 700; margin-top: 2px; color: var(--ink); }
+    @media (max-width: 600px) {
+      .kpis,
+      .kpi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 6px !important;
+      }
+
+      .kpi {
+        padding: 8px 4px !important;
+        min-width: 0 !important;
+        border-radius: 8px !important;
+        text-align: center;
+      }
+
+      .kpi::after {
+        inset: 1.5px;
+        border-radius: 6.5px;
+      }
+
+      .kpi .val,
+      .kpi .kpi-value,
+      .kpi .kpi-num,
+      .kpi strong {
+        font-size: 16px !important;
+        line-height: 1.1 !important;
+      }
+
+      .kpi .label,
+      .kpi .kpi-label,
+      .kpi span,
+      .kpi p {
+        font-size: 9.5px !important;
+        line-height: 1.2 !important;
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+
+    .plan-stage {
+      position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .plan-stage img.plan-base {
+      width: 100%; height: auto; display: block;
+    }
+    .plan-stage img.plan-overlay {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity 0.6s ease; pointer-events: none; z-index: 1;
+    }
+    .floor-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 253, 249, 0) 48%,
+        rgba(247, 244, 239, 0.72) 82%,
+        rgba(247, 244, 239, 0.96) 100%
+      );
+      transition: opacity 0.6s ease;
+    }
+    .plan-stage.show-all .floor-vignette { opacity: 1; }
+    .plan-stage svg.plan-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; transition: opacity 0.6s ease; pointer-events: none; z-index: 3;
+    }
+    .plan-stage.show-all #planAllSvg,
+    .plan-stage.show-studio #planStudioImg,
+    .plan-stage.show-studio #planStudioSvg,
+    .plan-stage.show-1br #plan1brImg,
+    .plan-stage.show-1br #plan1brSvg,
+    .plan-stage.show-2br #plan2brImg,
+    .plan-stage.show-2br #plan2brSvg { opacity: 1; }
+    .unit-glow-track,
+    .unit-glow-trail,
+    .unit-glow-core {
+      fill: none;
+      vector-effect: non-scaling-stroke;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .unit-glow-track {
+      stroke: rgba(232, 207, 166, 0.3); stroke-width: 1;
+    }
+    .unit-glow-trail {
+      stroke-width: 7; opacity: 0.45;
+      filter: blur(4px);
+    }
+    .unit-glow-core {
+      stroke-width: 2; opacity: 1;
+    }
+    #planAllSvg .unit-glow-trail, #planAllSvg .unit-glow-core { stroke: url(#goldBeamAll); }
+    #planStudioSvg .unit-glow-trail, #planStudioSvg .unit-glow-core { stroke: url(#goldBeamStudio); }
+    #plan1brSvg .unit-glow-trail, #plan1brSvg .unit-glow-core { stroke: url(#goldBeam1br); }
+    #plan2brSvg .unit-glow-trail, #plan2brSvg .unit-glow-core { stroke: url(#goldBeam2br); }
+
+    .placeholder {
+      background: var(--accent-soft); border: 1.5px dashed #C7B9A8; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--muted); font-size: 13px; padding: 18px; min-height: 220px;
+    }
+
+    section {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; margin-bottom: 24px;
+    }
+    section h3 {
+      font-size: 18px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em;
+    }
+    section .lead { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+    .concept-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .concept-box img {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+      border-radius: 8px; margin-bottom: 14px;
+    }
+    .concept-box h4 { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .concept-box p { font-size: 13.5px; color: var(--ink); }
+
+    .unit-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; background: #FDFCFB;
+    }
+    .unit-card:last-child { margin-bottom: 0; }
+    .unit-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .unit-head h4 { font-size: 16px; font-weight: 700; }
+    .unit-head span { font-size: 13px; color: var(--accent); font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+      background: var(--bg); font-weight: 700;
+    }
+    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    tr.zone-row td {
+      background: var(--accent-soft); color: var(--accent); font-weight: 700;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 7px 12px;
+    }
+    tr.grand-total-row td {
+      background: var(--bg); color: var(--ink); font-weight: 700; font-size: 14px;
+    }
+    tr.discount-row td {
+      background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px;
+    }
+    tr.total-row td {
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; border-bottom: none;
+    }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+    footer {
+      text-align: center; font-size: 12px; color: var(--muted); padding-top: 12px;
+    }
+    .scope-controls-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .scope-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .scope-tab {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .scope-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .scope-table { font-size: 12.5px; }
+    .scope-table th, .scope-table td { padding: 6px 8px; }
+    .scope-table tr.zone-row td { padding: 5px 8px; }
+    .scope-table th.col-item { width: 30%; }
+    .scope-table th.col-qty { width: 8%; text-align: center; }
+    .scope-table td.col-qty { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .scope-table th.col-tqty { width: 12%; text-align: right; }
+    .scope-table th.col-unit { width: 15%; text-align: right; }
+    .scope-table th.col-amt { width: 19%; text-align: right; }
+    .scope-table.single-mode th.col-item { width: 54%; }
+    .scope-table.single-mode th.col-tqty { width: 18%; text-align: center; }
+    .scope-table.single-mode td.col-tqty { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .scope-table.single-mode th.col-amt { width: 28%; text-align: right; }
+    .scope-table tfoot tr.scope-total-row td {
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; border-bottom: none;
+    }
+    .scope-table .lbl-m { display: none; }
+    .scope-table .sub-h {
+      display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.02em;
+      text-transform: none; color: var(--muted); margin-top: 1px;
+    }
+    @media (max-width: 600px) {
+      table .currency-unit {
+        display: none !important;
+      }
+      .budget-summary { padding: 16px 10px; }
+      .budget-summary table {
+        table-layout: fixed;
+        width: 100%;
+        font-size: 11px;
+      }
+      .budget-summary th,
+      .budget-summary td {
+        padding: 6px 4px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+      }
+      .budget-summary th:nth-child(1),
+      .budget-summary td:nth-child(1) {
+        width: 38%;
+      }
+      .budget-summary th:nth-child(2),
+      .budget-summary td:nth-child(2) {
+        width: 24%;
+        text-align: right;
+      }
+      .budget-summary th:nth-child(3),
+      .budget-summary td:nth-child(3) {
+        width: 12%;
+        text-align: center;
+      }
+      .budget-summary th:nth-child(4),
+      .budget-summary td:nth-child(4) {
+        width: 26%;
+        text-align: right;
+      }
+      .budget-summary .currency-unit {
+        display: none !important;
+      }
+      .scope-section { padding: 16px 8px; }
+      .scope-table { table-layout: fixed; width: 100%; font-size: 10px; }
+      .scope-table th, .scope-table td { padding: 4px 2px; word-wrap: break-word; overflow-wrap: break-word; }
+      .scope-table th.col-item { width: 31%; }
+      .scope-table th.col-qty { width: 10%; }
+      .scope-table th.col-tqty { width: 10%; }
+      .scope-table th.col-unit { width: 14%; }
+      .scope-table th.col-amt { width: 15%; }
+      .scope-table.single-mode { font-size: 11px; }
+      .scope-table.single-mode th.col-item { width: 52%; }
+      .scope-table.single-mode th.col-tqty { width: 18%; }
+      .scope-table.single-mode th.col-amt { width: 30%; }
+      .scope-table td.col-qty,
+      .scope-table td.num,
+      .scope-table th.num { white-space: normal; }
+      .scope-table tfoot tr.scope-total-row td { font-size: 10px; }
+      .scope-table.single-mode tfoot tr.scope-total-row td { font-size: 11px; }
+      .scope-table .lbl-d { display: none; }
+      .scope-table .lbl-m { display: inline; }
+      .scope-table .sub-h { font-size: 8px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls { display: none; }
+      section, .hero { break-inside: avoid; border-color: #ddd; }
+    }
+    /* From Uiverse.io by iconicchandu - adapted to Warm Minimalist Champagne Gold */
+    .gold-glow-card {
+      --surface: #FFFDF9;
+      --bg-warm: #F7F4EF;
+      --text-dark: #5C4A3D;
+      --text-muted: #7A695B;
+      --line: rgba(200, 169, 126, 0.25);
+      --gold-light: #E8CFA6;
+      --gold-deep: #C8A97E;
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      background-color: var(--surface);
+      background-image:
+        radial-gradient(at 88% 40%, #FFFDF9 0px, transparent 85%),
+        radial-gradient(at 0% 64%, rgba(232, 207, 166, 0.28) 0px, transparent 80%),
+        radial-gradient(at 41% 94%, rgba(200, 169, 126, 0.22) 0px, transparent 85%),
+        radial-gradient(at 100% 99%, rgba(247, 244, 239, 0.9) 0px, transparent 85%);
+      box-shadow: 0 4px 20px rgba(92, 74, 61, 0.06), inset 0 -12px 24px rgba(232, 207, 166, 0.18);
+      z-index: 1;
+    }
+
+    .gold-glow-card .ggc__border {
+      overflow: hidden;
+      pointer-events: none;
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      background-image: linear-gradient(
+        0deg,
+        rgba(232, 207, 166, 0.5) -50%,
+        rgba(200, 169, 126, 0.2) 100%
+      );
+      border-radius: 1rem;
+    }
+
+    .gold-glow-card .ggc__border::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      transform-origin: center;
+      width: 220%;
+      height: 10rem;
+      background-image: linear-gradient(
+        0deg,
+        rgba(232, 207, 166, 0) 0%,
+        #FFFFFF 35%,
+        #E8CFA6 50%,
+        #C8A97E 65%,
+        rgba(200, 169, 126, 0) 100%
+      );
+      animation: ggcRotate 7s linear infinite;
+    }
+
+    @keyframes ggcRotate {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .gold-glow-card .ggc__title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .gold-glow-card .ggc__paragraph {
+      margin-top: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .gold-glow-card .ggc__line {
+      width: 100%;
+      height: 1px;
+      background-color: var(--line);
+      border: none;
+    }
+
+    .gold-glow-card .ggc__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .gold-glow-card .ggc__list_item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .gold-glow-card .ggc__check {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 1.1rem;
+      height: 1.1rem;
+      background: linear-gradient(135deg, #E8CFA6, #C8A97E);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .gold-glow-card .ggc__check_svg {
+      width: 0.7rem;
+      height: 0.7rem;
+      fill: #FFFDF9;
+    }
+
+    .gold-glow-card .ggc__list_text {
+      font-size: 0.82rem;
+      color: var(--text-dark);
+    }
+
+    .gold-glow-card .ggc__button {
+      cursor: pointer;
+      padding: 0.65rem 1rem;
+      width: 100%;
+      background-image: linear-gradient(135deg, #E8CFA6 0%, #C8A97E 100%);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5C4A3D;
+      border: 0;
+      border-radius: 9999px;
+      box-shadow: inset 0 -2px 16px -4px rgba(255, 255, 255, 0.7), 0 4px 12px rgba(200, 169, 126, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gold-glow-card .ggc__button:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 -2px 16px -4px rgba(255, 255, 255, 0.85), 0 6px 16px rgba(200, 169, 126, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797844664/Gemini_Generated_Image_9a3a25edc25cd57d.png" alt="WIN Estates Management Services Logo" />
+        <div>
+          <h1>WIN Estates Management Services</h1>
+          <p>with Mika Uvash Designs</p>
+        </div>
+      </div>
+      <div class="header-badge">Ras Al Khaimah</div>
+    </header>
+
+    <div class="hero">
+      <div class="badge">Commercial Proposal &bull; Smart Mix Package</div>
+      <h2>Bay Residence — Full Floor Turnkey Furnishing</h2>
+      <p class="sub">Complete turnkey furnishing proposal for 10 apartments in Bay Residence. Includes per-unit pricing and consolidated furniture quantities across all apartments.</p>
+
+      <div class="kpis">
+        <div class="kpi active" data-plan="all">
+          <div class="label">Total Apartments</div><div class="val">10 Units</div>
+        </div>
+        <div class="kpi" data-plan="studio">
+          <div class="label">Studio</div><div class="val">1 Unit</div>
+        </div>
+        <div class="kpi" data-plan="1br">
+          <div class="label">1 Bedroom</div><div class="val">5 Units</div>
+        </div>
+        <div class="kpi" data-plan="2br">
+          <div class="label">2 Bedroom</div><div class="val">4 Units</div>
+        </div>
+      </div>
+
+      <div class="plan-stage show-all" id="planStage">
+        <img class="plan-base" id="planAllImg" src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797850042/Gemini_Generated_Image_dcfd253978652bf5.jpg" alt="Bay Residence Full Floor Plan" />
+        <div class="floor-vignette" aria-hidden="true"></div>
+        <svg class="plan-svg" id="planAllSvg" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient class="floor-gold-grad" id="goldBeamAll" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+              <stop offset="0%" stop-color="rgba(232,207,166,0)" />
+              <stop offset="38%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#E8CFA6" />
+              <stop offset="62%" stop-color="#C8A97E" />
+              <stop offset="100%" stop-color="rgba(200,169,126,0)" />
+            </linearGradient>
+          </defs>
+          <polygon class="unit-glow-track" points="63,531 133,427 144,325 91,316 91,275 215,104 314,150 345,102 460,150 489,109 542,136 587,67 731,138 748,108 852,153 886,104 983,157 1015,108 1121,150 1155,106 1254,152 1285,109 1375,150 1409,113 1508,157 1547,106 1644,157 1674,111 1785,159 1810,109 1902,164 1826,325 1936,383 1838,577 1731,528 1692,588 1591,535 1557,590 1453,533 1421,586 1322,530 1271,590 1170,538 1139,588 1036,537 999,586 902,535 863,581 762,544 727,583 628,540 582,586 485,535 443,586 352,539 303,588 208,539 160,592" />
+          <polygon class="unit-glow-trail" points="63,531 133,427 144,325 91,316 91,275 215,104 314,150 345,102 460,150 489,109 542,136 587,67 731,138 748,108 852,153 886,104 983,157 1015,108 1121,150 1155,106 1254,152 1285,109 1375,150 1409,113 1508,157 1547,106 1644,157 1674,111 1785,159 1810,109 1902,164 1826,325 1936,383 1838,577 1731,528 1692,588 1591,535 1557,590 1453,533 1421,586 1322,530 1271,590 1170,538 1139,588 1036,537 999,586 902,535 863,581 762,544 727,583 628,540 582,586 485,535 443,586 352,539 303,588 208,539 160,592" />
+          <polygon class="unit-glow-core" points="63,531 133,427 144,325 91,316 91,275 215,104 314,150 345,102 460,150 489,109 542,136 587,67 731,138 748,108 852,153 886,104 983,157 1015,108 1121,150 1155,106 1254,152 1285,109 1375,150 1409,113 1508,157 1547,106 1644,157 1674,111 1785,159 1810,109 1902,164 1826,325 1936,383 1838,577 1731,528 1692,588 1591,535 1557,590 1453,533 1421,586 1322,530 1271,590 1170,538 1139,588 1036,537 999,586 902,535 863,581 762,544 727,583 628,540 582,586 485,535 443,586 352,539 303,588 208,539 160,592" />
+        </svg>
+        <img class="plan-overlay" id="planStudioImg" src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797856048/Gemini_Generated_Image-4.jpg" alt="Bay Residence Studio Highlight" />
+        <svg class="plan-svg" id="planStudioSvg" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient class="floor-gold-grad" id="goldBeamStudio" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+              <stop offset="0%" stop-color="rgba(232,207,166,0)" />
+              <stop offset="38%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#E8CFA6" />
+              <stop offset="62%" stop-color="#C8A97E" />
+              <stop offset="100%" stop-color="rgba(200,169,126,0)" />
+            </linearGradient>
+          </defs>
+          <polygon class="unit-glow-track" points="1474,515 1254,512 1254,427 1415,164 1570,246 1477,433" />
+          <polygon class="unit-glow-trail" points="1474,515 1254,512 1254,427 1415,164 1570,246 1477,433" />
+          <polygon class="unit-glow-core" points="1474,515 1254,512 1254,427 1415,164 1570,246 1477,433" />
+        </svg>
+        <img class="plan-overlay" id="plan1brImg" src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797852244/Gemini_Generated_Image-3.jpg" alt="Bay Residence 1 Bedroom Highlight" />
+        <svg class="plan-svg" id="plan1brSvg" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient class="floor-gold-grad" id="goldBeam1br" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+              <stop offset="0%" stop-color="rgba(232,207,166,0)" />
+              <stop offset="38%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#E8CFA6" />
+              <stop offset="62%" stop-color="#C8A97E" />
+              <stop offset="100%" stop-color="rgba(200,169,126,0)" />
+            </linearGradient>
+          </defs>
+          <polygon class="unit-glow-track" points="1358,588 1531,588 1539,707 1378,947 1225,877 1169,953 1002,868 1107,710 1110,588 1245,588" />
+          <polygon class="unit-glow-trail" points="1358,588 1531,588 1539,707 1378,947 1225,877 1169,953 1002,868 1107,710 1110,588 1245,588" />
+          <polygon class="unit-glow-core" points="1358,588 1531,588 1539,707 1378,947 1225,877 1169,953 1002,868 1107,710 1110,588 1245,588" />
+          <polygon class="unit-glow-track" points="923,594 1098,594 1098,690 951,930 787,882 736,953 558,871 663,701 660,591" />
+          <polygon class="unit-glow-trail" points="923,594 1098,594 1098,690 951,930 787,882 736,953 558,871 663,701 660,591" />
+          <polygon class="unit-glow-core" points="923,594 1098,594 1098,690 951,930 787,882 736,953 558,871 663,701 660,591" />
+          <polygon class="unit-glow-track" points="482,580 649,588 666,681 505,944 341,885 287,953 103,862 228,693 216,588" />
+          <polygon class="unit-glow-trail" points="482,580 649,588 666,681 505,944 341,885 287,953 103,862 228,693 216,588" />
+          <polygon class="unit-glow-core" points="482,580 649,588 666,681 505,944 341,885 287,953 103,862 228,693 216,588" />
+          <polygon class="unit-glow-track" points="358,523 148,517 148,444 349,158 485,235 536,175 725,240 609,407 609,520" />
+          <polygon class="unit-glow-trail" points="358,523 148,517 148,444 349,158 485,235 536,175 725,240 609,407 609,520" />
+          <polygon class="unit-glow-core" points="358,523 148,517 148,444 349,158 485,235 536,175 725,240 609,407 609,520" />
+          <polygon class="unit-glow-track" points="1443,517 1248,512 1245,438 1429,167 1579,235 1624,167 1788,252 1700,407 1698,517" />
+          <polygon class="unit-glow-trail" points="1443,517 1248,512 1245,438 1429,167 1579,235 1624,167 1788,252 1700,407 1698,517" />
+          <polygon class="unit-glow-core" points="1443,517 1248,512 1245,438 1429,167 1579,235 1624,167 1788,252 1700,407 1698,517" />
+        </svg>
+        <img class="plan-overlay" id="plan2brImg" src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797851188/Gemini_Generated_Image_b2527163e0ede140.jpg" alt="Bay Residence 2 Bedroom Highlight" />
+        <svg class="plan-svg" id="plan2brSvg" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient class="floor-gold-grad" id="goldBeam2br" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+              <stop offset="0%" stop-color="rgba(232,207,166,0)" />
+              <stop offset="38%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#E8CFA6" />
+              <stop offset="62%" stop-color="#C8A97E" />
+              <stop offset="100%" stop-color="rgba(200,169,126,0)" />
+            </linearGradient>
+          </defs>
+          <polygon class="unit-glow-track" points="1878,512 1700,512 1700,410 1839,178 2000,255 2051,184 2204,255 2266,175 2421,263 2336,416 2334,509 2141,512" />
+          <polygon class="unit-glow-trail" points="1878,512 1700,512 1700,410 1839,178 2000,255 2051,184 2204,255 2266,175 2421,263 2336,416 2334,509 2141,512" />
+          <polygon class="unit-glow-core" points="1878,512 1700,512 1700,410 1839,178 2000,255 2051,184 2204,255 2266,175 2421,263 2336,416 2334,509 2141,512" />
+          <polygon class="unit-glow-track" points="2772,512 2342,515 2336,416 2481,181 2642,255 2690,175 2845,257 2899,187 3049,260 2907,551" />
+          <polygon class="unit-glow-trail" points="2772,512 2342,515 2336,416 2481,181 2642,255 2690,175 2845,257 2899,187 3049,260 2907,551" />
+          <polygon class="unit-glow-core" points="2772,512 2342,515 2336,416 2481,181 2642,255 2690,175 2845,257 2899,187 3049,260 2907,551" />
+          <polygon class="unit-glow-track" points="2845,588 2888,534 2913,549 2922,529 3102,616 2947,944 2763,843 2724,930 2543,860 2481,947 2325,865 2401,715 2407,594" />
+          <polygon class="unit-glow-trail" points="2845,588 2888,534 2913,549 2922,529 3102,616 2947,944 2763,843 2724,930 2543,860 2481,947 2325,865 2401,715 2407,594" />
+          <polygon class="unit-glow-core" points="2845,588 2888,534 2913,549 2922,529 3102,616 2947,944 2763,843 2724,930 2543,860 2481,947 2325,865 2401,715 2407,594" />
+          <polygon class="unit-glow-track" points="2187,597 2189,701 2040,953 1878,854 1813,950 1666,871 1604,939 1446,860 1559,690 1545,597" />
+          <polygon class="unit-glow-trail" points="2187,597 2189,701 2040,953 1878,854 1813,950 1666,871 1604,939 1446,860 1559,690 1545,597" />
+          <polygon class="unit-glow-core" points="2187,597 2189,701 2040,953 1878,854 1813,950 1666,871 1604,939 1446,860 1559,690 1545,597" />
+        </svg>
+      </div>
+    </div>
+
+    <section>
+      <h3>Recommended Package: Smart Mix</h3>
+      <p class="lead">Strategic budget allocation designed for maximum first impression and strong rental appeal without overspending on secondary zones.</p>
+      <div class="grid-2">
+        <div class="concept-box">
+          <img src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797666475/Gemini_Generated_Image.jpg" alt="Living &amp; Dining Areas — Smart Mix" />
+          <h4>Living &amp; Dining Areas (Elevated Tier)</h4>
+          <p>The face of the apartment — first zone every guest or tenant sees. Upgraded furniture, wall panels, richer decor, and slightly upgraded appliances create an elevated, photo-ready impression.</p>
+        </div>
+        <div class="concept-box">
+          <img src="https://res.cloudinary.com/lyxf1nat/image/upload/v1797854015/Screenshot_2026-12-21_at_3.53.24_PM.png" alt="Bedrooms — Essential Economy Tier" />
+          <h4>Bedrooms (Essential Economy Tier)</h4>
+          <p>Clean, functional, and comfortable with essential pieces only from the Economy tier — keeping the total floor budget optimized while maintaining cohesive warm minimalist aesthetics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scope-section">
+      <h3>Consolidated Scope — Total Quantities &amp; Budget</h3>
+      <p class="lead">Filter by all 10 units combined or inspect exact Smart Mix quantities and pricing for a single apartment type.</p>
+      <div class="scope-controls-bar">
+        <div class="scope-tabs" role="tablist" aria-label="Scope apartment filter">
+          <button class="scope-tab active" data-scope="all">All 10 Units</button>
+          <button class="scope-tab" data-scope="studio">Studio (&times;1)</button>
+          <button class="scope-tab" data-scope="1br">1 Bedroom (&times;5)</button>
+          <button class="scope-tab" data-scope="2br">2 Bedroom (&times;4)</button>
+        </div>
+        <div class="controls">
+          <button class="cur-btn active" data-cur="AED">AED</button>
+          <button class="cur-btn" data-cur="USD">USD</button>
+          <button class="cur-btn" data-cur="EUR">EUR</button>
+        </div>
+      </div>
+      <table class="scope-table" id="scopeTable">
+        <thead></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+      <p class="note">*Smart Mix pricing converts automatically with the AED / USD / EUR toggle above.</p>
+    </section>
+
+    <section class="budget-summary">
+      <div class="section-head">
+        <div>
+          <h3>Budget Summary</h3>
+          <p class="lead">Exact investment per unit and total subtotal by apartment type.</p>
+        </div>
+        <div class="controls">
+          <button class="cur-btn active" data-cur="AED">AED</button>
+          <button class="cur-btn" data-cur="USD">USD</button>
+          <button class="cur-btn" data-cur="EUR">EUR</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Apartment Type</th>
+            <th class="num">Unit Price</th>
+            <th class="num">Quantity</th>
+            <th class="num">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Studio</strong> (Turnkey Smart Mix)</td>
+            <td class="num" data-aed="37000">37,000 AED</td>
+            <td class="num">1</td>
+            <td class="num" data-aed="37000">37,000 AED</td>
+          </tr>
+          <tr>
+            <td><strong>1 Bedroom</strong> (Turnkey Smart Mix)</td>
+            <td class="num" data-aed="57000">57,000 AED</td>
+            <td class="num">5</td>
+            <td class="num" data-aed="285000">285,000 AED</td>
+          </tr>
+          <tr>
+            <td><strong>2 Bedroom</strong> (Turnkey Smart Mix)</td>
+            <td class="num" data-aed="76000">76,000 AED</td>
+            <td class="num">4</td>
+            <td class="num" data-aed="304000">304,000 AED</td>
+          </tr>
+          <tr class="grand-total-row">
+            <td>GRAND TOTAL — FULL FLOOR (10 UNITS)</td>
+            <td class="num">—</td>
+            <td class="num">10</td>
+            <td class="num" data-aed="626000">626,000 AED</td>
+          </tr>
+          <tr class="discount-row">
+            <td>VOLUME DISCOUNT (20% OFF)</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num" data-aed="-125200">-125,200 AED</td>
+          </tr>
+          <tr class="total-row">
+            <td>FINAL TOTAL AFTER 20% DISCOUNT</td>
+            <td class="num">—</td>
+            <td class="num">10</td>
+            <td class="num" data-aed="500800">500,800 AED</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">Household items (bedlinens, towels, cookware, vacuum kit) are excluded from the Smart Mix tier per standard specification and can be added separately if needed.</p>
+    </section>
+
+    <footer>
+      WIN Estates Management Services &bull; Mika Uvash Designs &bull; Bay Residence Proposal &bull; Prices in AED (conversions are approximate).
+    </footer>
+  </div>
+
+  <script>
+    const rates = {
+      AED: { r: 1, sym: ' AED' },
+      USD: { r: 1 / 3.6725, sym: ' USD' },
+      EUR: { r: 1 / 4.0, sym: ' EUR' }
+    };
+    let currentCur = 'AED';
+    let currentScope = 'all';
+    const formatAmount = (aed) => {
+      const { r, sym } = rates[currentCur];
+      return `${Math.round(aed * r).toLocaleString('en-US')}<span class="currency-unit">${sym}</span>`;
+    };
+    const scopeData = [
+      {
+        zone: 'Entrance',
+        items: [
+          ['Shoe cabinet, bench', 'pcs.', [0, 0, 1, 600, 1, 600]],
+          ['Mirror, wall art', 'pcs.', [1, 525, 1, 400, 1, 450]]
+        ]
+      },
+      {
+        zone: 'Appliances',
+        items: [
+          ['Fridge', 'pcs.', [1, 2250, 1, 2250, 1, 2250]],
+          ['Cooker (gas / electric)', 'pcs.', [1, 1800, 1, 1800, 1, 1800]],
+          ['Dishwasher', 'pcs.', [1, 2250, 1, 2250, 1, 2250]],
+          ['Washing machine', 'pcs.', [1, 2250, 1, 2250, 1, 2250]],
+          ['Small appliances set', 'sets', [1, 1350, 1, 1350, 1, 1350]]
+        ]
+      },
+      {
+        zone: 'Dining Area',
+        items: [
+          ['Dining table & chairs', 'sets', [1, 2175, 1, 2700, 1, 3600]],
+          ['Wall panels / wallpapers (dining)', 'pcs.', [0, 0, 1, 1500, 1, 1500]],
+          ['Dining light source', 'pcs.', [1, 500, 1, 500, 1, 500]]
+        ]
+      },
+      {
+        zone: 'Living Area',
+        items: [
+          ['TV unit + Smart TV 55–65"', 'sets', [1, 3000, 1, 3000, 1, 3000]],
+          ['Wall panels / wallpapers (living)', 'pcs.', [1, 1500, 1, 1500, 1, 1500]],
+          ['Sofa 3–4 seater', 'pcs.', [0, 0, 1, 3750, 1, 3750]],
+          ['Sofa 2 seater / armchair (Studio)', 'pcs.', [1, 2000, 0, 0, 0, 0]],
+          ['Armchair (1BR & 2BR)', 'pcs.', [0, 0, 1, 1200, 1, 1200]],
+          ['Coffee table & side table', 'sets', [0, 0, 1, 1200, 1, 1200]],
+          ['Rug', 'pcs.', [1, 900, 1, 900, 1, 900]],
+          ['Wall art, mirror, decor', 'pcs.', [1, 450, 1, 450, 1, 450]],
+          ['Light source', 'pcs.', [1, 500, 1, 500, 1, 500]],
+          ['Floor lamp', 'pcs.', [1, 450, 1, 450, 1, 450]],
+          ['Curtains & sheers', 'sets', [1, 2400, 1, 2400, 1, 2400]],
+          ['Olive tree & pot', 'pcs.', [1, 750, 1, 750, 1, 750]],
+          ['Balcony chairs & table set', 'sets', [1, 1500, 1, 1500, 1, 1500]]
+        ]
+      },
+      {
+        zone: 'Bedrooms (Master + Guest)',
+        items: [
+          ['Bed with mattress (King/Queen/Guest)', 'pcs.', [1, 3000, 1, 3750, 2, 6750]],
+          ['Bed covers & pillows', 'sets', [1, 500, 1, 500, 2, 1000]],
+          ['Bedside tables & lamps', 'pcs.', [2, 1950, 2, 1950, 4, 3900]],
+          ['Dresser with mirror', 'pcs.', [0, 0, 1, 3000, 2, 6000]],
+          ['Dressing chair / pouf', 'pcs.', [0, 0, 0, 0, 2, 1200]],
+          ['Rugs (runners)', 'pcs.', [0, 0, 1, 600, 2, 1200]],
+          ['Curtains & sheers (guest bedroom)', 'sets', [0, 0, 0, 0, 1, 2400]],
+          ['Light source (bedrooms)', 'pcs.', [1, 500, 1, 500, 2, 1000]],
+          ['Chandelier (master bedroom)', 'pcs.', [0, 0, 1, 1050, 1, 1050]],
+          ['Wall artwork / mirror (bedrooms)', 'pcs.', [0, 0, 1, 750, 2, 1250]]
+        ]
+      },
+      {
+        zone: 'Laundry Room & Services',
+        items: [
+          ['Laundry shelves (2 pcs./unit)', 'pcs.', [2, 600, 2, 600, 2, 600]],
+          ['Design services & execution', 'units', [1, 7000, 1, 8500, 1, 12000]],
+          ['Contractors & handyman works', 'units', [1, 1500, 1, 1500, 1, 1100]],
+          ['Delivery & deep cleaning', 'units', [1, 1100, 1, 1100, 1, 1100]]
+        ]
+      }
+    ];
+    const unitLabel = (qty, unit) => qty === 1 && unit === 'pcs.' ? '1 pc.' : qty === 1 && unit === 'sets' ? '1 set' : qty === 1 && unit === 'units' ? '1 unit' : `${qty} ${unit}`;
+    const scopeTable = document.getElementById('scopeTable');
+    const renderScopeTable = () => {
+      const thead = scopeTable.querySelector('thead');
+      const tbody = scopeTable.querySelector('tbody');
+      const tfoot = scopeTable.querySelector('tfoot');
+      const isAll = currentScope === 'all';
+      scopeTable.classList.toggle('single-mode', !isAll);
+      let grandAed = 0;
+      let rowsHtml = '';
+      if (isAll) {
+        thead.innerHTML = '<tr>' +
+          '<th class="col-item">Item</th>' +
+          '<th class="col-qty"><span class="lbl-d">Studio</span><span class="lbl-m">St.</span><span class="sub-h">1 unit</span></th>' +
+          '<th class="col-qty">1BR<span class="sub-h">5 units</span></th>' +
+          '<th class="col-qty">2BR<span class="sub-h">4 units</span></th>' +
+          '<th class="num col-tqty"><span class="lbl-d">Total Qty</span><span class="lbl-m">Tot.</span></th>' +
+          '<th class="num col-unit" title="Average price per 1 item"><span class="lbl-d">Unit Price</span><span class="lbl-m">Unit</span><span class="sub-h">avg / pc.</span></th>' +
+          '<th class="num col-amt"><span class="lbl-d">Amount</span><span class="lbl-m">Total</span></th>' +
+          '</tr>';
+        scopeData.forEach(group => {
+          rowsHtml += `<tr class="zone-row"><td colspan="7">${group.zone}</td></tr>`;
+          group.items.forEach(([name, unit, d]) => {
+            const [sQ, sA, b1Q, b1A, b2Q, b2A] = d;
+            const tQ = 1 * sQ + 5 * b1Q + 4 * b2Q;
+            const rowAed = 1 * sA + 5 * b1A + 4 * b2A;
+            const unitPriceAed = tQ > 0 ? Math.round(rowAed / tQ) : 0;
+            grandAed += rowAed;
+            rowsHtml += `<tr>` +
+              `<td>${name}</td>` +
+              `<td class="col-qty">${1 * sQ}</td>` +
+              `<td class="col-qty">${5 * b1Q}</td>` +
+              `<td class="col-qty">${4 * b2Q}</td>` +
+              `<td class="num"><strong>${unitLabel(tQ, unit)}</strong></td>` +
+              `<td class="num" data-aed="${unitPriceAed}">${formatAmount(unitPriceAed)}</td>` +
+              `<td class="num" data-aed="${rowAed}">${formatAmount(rowAed)}</td>` +
+              `</tr>`;
+          });
+        });
+        tfoot.innerHTML = `<tr class="scope-total-row">` +
+          `<td colspan="5">TOTAL — ALL 10 UNITS</td>` +
+          `<td class="num">—</td>` +
+          `<td class="num" data-aed="${grandAed}">${formatAmount(grandAed)}</td>` +
+          `</tr>`;
+      } else {
+        const idx = currentScope === 'studio' ? 0 : currentScope === '1br' ? 2 : 4;
+        const label = currentScope === 'studio' ? 'Studio (1 unit)' : currentScope === '1br' ? '1 Bedroom (1 unit)' : '2 Bedroom (1 unit)';
+        thead.innerHTML = '<tr>' +
+          '<th class="col-item">Item</th>' +
+          '<th class="col-tqty">Qty<span class="sub-h">1 unit</span></th>' +
+          '<th class="num col-amt">Amount<span class="sub-h">1 unit</span></th>' +
+          '</tr>';
+        scopeData.forEach(group => {
+          const filtered = group.items.filter(([, , d]) => d[idx] > 0);
+          if (!filtered.length) return;
+          rowsHtml += `<tr class="zone-row"><td colspan="3">${group.zone}</td></tr>`;
+          filtered.forEach(([name, unit, d]) => {
+            const qty = d[idx];
+            const amt = d[idx + 1];
+            grandAed += amt;
+            rowsHtml += `<tr>` +
+              `<td>${name}</td>` +
+              `<td class="col-tqty"><strong>${unitLabel(qty, unit)}</strong></td>` +
+              `<td class="num" data-aed="${amt}">${formatAmount(amt)}</td>` +
+              `</tr>`;
+          });
+        });
+        tfoot.innerHTML = `<tr class="scope-total-row">` +
+          `<td colspan="2">TOTAL — ${label.toUpperCase()}</td>` +
+          `<td class="num" data-aed="${grandAed}">${formatAmount(grandAed)}</td>` +
+          `</tr>`;
+      }
+      tbody.innerHTML = rowsHtml;
+    };
+    const scopeTabs = document.querySelectorAll('.scope-tab');
+    scopeTabs.forEach(tab => tab.addEventListener('click', () => {
+      scopeTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentScope = tab.dataset.scope;
+      renderScopeTable();
+    }));
+    renderScopeTable();
+
+    const btns = document.querySelectorAll('.cur-btn');
+    const setCurrency = (curr) => {
+      if (!rates[curr]) return;
+      currentCur = curr;
+      btns.forEach(x => x.classList.toggle('active', x.dataset.cur === curr));
+      renderScopeTable();
+      document.querySelectorAll('[data-aed]').forEach(el => {
+        el.innerHTML = formatAmount(Number(el.dataset.aed));
+      });
+    };
+    document.querySelectorAll('[data-aed]').forEach(el => {
+      el.innerHTML = formatAmount(Number(el.dataset.aed));
+    });
+    btns.forEach(b => b.addEventListener('click', () => setCurrency(b.dataset.cur)));
+    const planStage = document.getElementById('planStage');
+    const bindViewBox = (imgId, svgId) => {
+      const img = document.getElementById(imgId);
+      const svg = document.getElementById(svgId);
+      const sync = () => {
+        if (img.naturalWidth && img.naturalHeight) {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+          const grad = svg.querySelector('.floor-gold-grad');
+          if (grad) {
+            grad.dataset.cx = w / 2;
+            grad.dataset.cy = h / 2;
+            grad.setAttribute('gradientUnits', 'userSpaceOnUse');
+            grad.setAttribute('x1', 0);
+            grad.setAttribute('y1', 0);
+            grad.setAttribute('x2', w);
+            grad.setAttribute('y2', 0);
+          }
+        }
+      };
+      if (img.complete) {
+        sync();
+      } else {
+        img.addEventListener('load', sync);
+      }
+    };
+    bindViewBox('planAllImg', 'planAllSvg');
+    bindViewBox('planStudioImg', 'planStudioSvg');
+    bindViewBox('plan1brImg', 'plan1brSvg');
+    bindViewBox('plan2brImg', 'plan2brSvg');
+    (function animateFloorGoldBeam() {
+      const SPEED_DEG_PER_SEC = 80; // 360 / 4.5s — exact match to .kpi.active (4.5s)
+      let angle = 0;
+      let lastTime = performance.now();
+
+      function tick(now) {
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+        angle = (angle + SPEED_DEG_PER_SEC * dt) % 360;
+
+        document.querySelectorAll('.floor-gold-grad').forEach(grad => {
+          const cx = parseFloat(grad.dataset.cx) || 0;
+          const cy = parseFloat(grad.dataset.cy) || 0;
+          grad.setAttribute('gradientTransform', `rotate(${angle} ${cx} ${cy})`);
+        });
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+    const planCards = document.querySelectorAll('.kpi[data-plan]');
+    planCards.forEach(card => card.addEventListener('click', () => {
+      planCards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      const plan = card.dataset.plan;
+      planStage.classList.toggle('show-all', plan === 'all');
+      planStage.classList.toggle('show-studio', plan === 'studio');
+      planStage.classList.toggle('show-1br', plan === '1br');
+      planStage.classList.toggle('show-2br', plan === '2br');
+    }));
+  </script>
+</body>
+</html>
