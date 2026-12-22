@@ -559,6 +559,93 @@
       transform: translateY(-1px);
       box-shadow: inset 0 -2px 16px -4px rgba(255, 255, 255, 0.85), 0 6px 16px rgba(200, 169, 126, 0.35);
     }
+
+    /* Execution Timeline */
+    .timeline-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 16.66%;
+      right: 16.66%;
+      height: 2px;
+      background: linear-gradient(90deg, #E8CFA6 0%, #C8A97E 50%, #5C4A3D 100%);
+      z-index: 0;
+    }
+    .timeline-card {
+      position: relative;
+      z-index: 1;
+      background: #FFFDF9;
+      border: 1px solid #E8CFA6;
+      border-radius: 12px;
+      padding: 18px 16px 16px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #C8A97E;
+      border: 3px solid #FFFDF9;
+      box-shadow: 0 0 0 1.5px #C8A97E;
+    }
+    .timeline-card .tl-stage {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5C4A3D;
+      margin-bottom: 6px;
+    }
+    .timeline-card .tl-count {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .timeline-card .tl-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .timeline-note {
+      margin-top: 18px;
+      background: #FFFDF9;
+      border: 1px solid #E8CFA6;
+      border-left: 3px solid #C8A97E;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #5C4A3D;
+    }
+    @media (max-width: 640px) {
+      .timeline-track {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .timeline-track::before {
+        display: none;
+      }
+      .timeline-card {
+        margin-top: 0;
+        text-align: left;
+        padding: 14px 16px;
+      }
+      .timeline-card::before {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -784,6 +871,29 @@
       <p class="note">Household items (bedlinens, towels, cookware, vacuum kit) are excluded from the Smart Mix tier per standard specification and can be added separately if needed.</p>
     </section>
 
+    <section class="timeline-section">
+      <h3>Execution Timeline</h3>
+      <p class="lead">2.5–3 months total delivery for all 10 apartments — handed over in 3 phased batches</p>
+      <div class="timeline-track">
+        <div class="timeline-card">
+          <div class="tl-stage">Stage 1 — Day 45 (Week 6)</div>
+          <div class="tl-count">3 Apartments</div>
+          <div class="tl-label">First handover batch</div>
+        </div>
+        <div class="timeline-card">
+          <div class="tl-stage">Stage 2 — Day 65 (Week 9)</div>
+          <div class="tl-count">3 Apartments</div>
+          <div class="tl-label">Second handover batch</div>
+        </div>
+        <div class="timeline-card">
+          <div class="tl-stage">Stage 3 — Days 80–90 (Month 3)</div>
+          <div class="tl-count">4 Apartments</div>
+          <div class="tl-label">Final handover batch (all 10 complete)</div>
+        </div>
+      </div>
+      <div class="timeline-note">Subject to confirmation before January 2027 — expected execution window: February – April 2027. Timelines begin upon receipt of deposit and unit access / building NOC.</div>
+    </section>
+
     <footer>
       WIN Estates Management Services &bull; Mika Uvash Designs &bull; Bayviews North Building Proposal &bull; Prices in AED (conversions are approximate).
     </footer>
@@ -806,7 +916,7 @@
         zone: 'Entrance',
         items: [
           ['Shoe cabinet, bench', 'pcs.', [0, 0, 1, 600, 1, 600]],
-          ['Mirror, wall art', 'pcs.', [1, 525, 1, 400, 1, 450]]
+          ['Mirror, wall art', 'pcs.', [1, 275, 1, 400, 1, 450]]
         ]
       },
       {
@@ -822,7 +932,7 @@
       {
         zone: 'Dining Area',
         items: [
-          ['Dining table & chairs', 'sets', [1, 2175, 1, 2700, 1, 3600]],
+          ['Dining table & chairs', 'sets', [1, 1575, 1, 2700, 1, 3600]],
           ['Wall panels / wallpapers (dining)', 'pcs.', [0, 0, 1, 1500, 1, 1500]],
           ['Dining light source', 'pcs.', [1, 500, 1, 500, 1, 500]]
         ]
@@ -831,18 +941,18 @@
         zone: 'Living Area',
         items: [
           ['TV unit + Smart TV 55–65"', 'sets', [1, 3000, 1, 3000, 1, 3000]],
-          ['Wall panels / wallpapers (living)', 'pcs.', [1, 1500, 1, 1500, 1, 1500]],
+          ['Wall panels / wallpapers (living)', 'pcs.', [1, 500, 1, 1500, 1, 1500]],
           ['Sofa 3–4 seater', 'pcs.', [0, 0, 1, 3750, 1, 3750]],
           ['Sofa 2 seater / armchair (Studio)', 'pcs.', [1, 2000, 0, 0, 0, 0]],
           ['Armchair (1BR & 2BR)', 'pcs.', [0, 0, 1, 1200, 1, 1200]],
           ['Coffee table & side table', 'sets', [0, 0, 1, 1200, 1, 1200]],
-          ['Rug', 'pcs.', [1, 900, 1, 900, 1, 900]],
-          ['Wall art, mirror, decor', 'pcs.', [1, 450, 1, 450, 1, 450]],
+          ['Rug', 'pcs.', [1, 500, 1, 900, 1, 900]],
+          ['Wall art, mirror, decor', 'pcs.', [1, 200, 1, 450, 1, 450]],
           ['Light source', 'pcs.', [1, 500, 1, 500, 1, 500]],
-          ['Floor lamp', 'pcs.', [1, 450, 1, 450, 1, 450]],
-          ['Curtains & sheers', 'sets', [1, 2400, 1, 2400, 1, 2400]],
-          ['Olive tree & pot', 'pcs.', [1, 750, 1, 750, 1, 750]],
-          ['Balcony chairs & table set', 'sets', [1, 1500, 1, 1500, 1, 1500]]
+          ['Floor lamp', 'pcs.', [1, 250, 1, 450, 1, 450]],
+          ['Curtains & sheers', 'sets', [1, 1400, 1, 2400, 1, 2400]],
+          ['Olive tree & pot', 'pcs.', [1, 350, 1, 750, 1, 750]],
+          ['Balcony chairs & table set', 'sets', [1, 800, 1, 1500, 1, 1500]]
         ]
       },
       {
@@ -854,9 +964,9 @@
           ['Dresser with mirror', 'pcs.', [0, 0, 1, 3000, 2, 6000]],
           ['Dressing chair / pouf', 'pcs.', [0, 0, 0, 0, 2, 1200]],
           ['Rugs (runners)', 'pcs.', [0, 0, 1, 600, 2, 1200]],
+          ['Curtains & sheers (master bedroom)', 'sets', [0, 0, 1, 2400, 1, 2400]],
           ['Curtains & sheers (guest bedroom)', 'sets', [0, 0, 0, 0, 1, 2400]],
-          ['Light source (bedrooms)', 'pcs.', [1, 500, 1, 500, 2, 1000]],
-          ['Chandelier (master bedroom)', 'pcs.', [0, 0, 1, 1050, 1, 1050]],
+          ['Ceiling light source (bedrooms)', 'pcs.', [1, 500, 1, 500, 2, 1000]],
           ['Wall artwork / mirror (bedrooms)', 'pcs.', [0, 0, 1, 750, 2, 1250]]
         ]
       },
@@ -864,9 +974,9 @@
         zone: 'Laundry Room & Services',
         items: [
           ['Laundry shelves (2 pcs./unit)', 'pcs.', [2, 600, 2, 600, 2, 600]],
-          ['Design services & execution', 'units', [1, 1800, 1, 8500, 1, 12500]],
+          ['Design services & execution', 'units', [1, 7000, 1, 7150, 1, 11150]],
           ['Contractors & handyman works', 'units', [1, 1000, 1, 1500, 1, 1900]],
-          ['Delivery & deep cleaning', 'units', [1, 1100, 1, 1100, 1, 1100]]
+          ['Delivery & deep cleaning', 'units', [1, 700, 1, 1100, 1, 1100]]
         ]
       }
     ];
