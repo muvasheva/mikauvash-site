@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Site Directory — Mika Uvash Designs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFDF9;
+      --border: #E8CFA6;
+      --accent: #C8A97E;
+      --accent-soft: rgba(200, 169, 126, 0.14);
+      --text: #3E3127;
+      --text-muted: #6E5F52;
+      --shadow-sm: 0 2px 10px -2px rgba(62, 49, 39, 0.06);
+      --shadow-md: 0 10px 24px -8px rgba(62, 49, 39, 0.12);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(200, 169, 126, 0.28);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 680px) {
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .title {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .search-wrap {
+        width: 300px;
+        flex-shrink: 0;
+      }
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.22);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Grid: 1 col mobile, 2 col tablet, 3 col desktop */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card:focus-within {
+      border-color: var(--accent);
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      outline: none;
+    }
+
+    /* Stretched link makes the whole card clickable without nesting the Copy button inside <a> */
+    .card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      z-index: 1;
+    }
+
+    .card-link:focus-visible::after {
+      box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.35);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--text);
+    }
+
+    .external-icon {
+      flex-shrink: 0;
+      width: 15px;
+      height: 15px;
+      margin-top: 4px;
+      color: var(--accent);
+      opacity: 0.7;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .card:hover .external-icon {
+      opacity: 1;
+      transform: translate(1px, -1px);
+    }
+
+    .card-path {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid rgba(232, 207, 166, 0.7);
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 12px;
+      border-top: 1px solid rgba(232, 207, 166, 0.5);
+    }
+
+    .copy-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .copy-btn.copied {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+
+    .copy-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(232, 207, 166, 0.65);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--surface);
+      background: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Mika Uvash Designs · Admin</p>
+        <h1 class="title">Site Directory</h1>
+        <p class="subtitle" id="pageSummary">Loading pages…</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="filterInput"
+          class="search-input"
+          placeholder="Filter pages..."
+          aria-label="Filter pages"
+          autocomplete="off"
+        />
+        <button type="button" id="clearBtn" class="clear-btn" aria-label="Clear filter" title="Clear">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="directory" aria-live="polite"></main>
+
+    <div id="emptyState" class="empty-state">
+      <p>No pages match your filter.</p>
+    </div>
+
+    <footer class="footer">
+      <span>Internal directory · Not indexed by search engines</span>
+      <span>mikauvash.com</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * SITE DIRECTORY CONFIGURATION
+     * Base URL used for the "Copy Link" button.
+     * To add a new page, append an object to the PAGES array below:
+     *   { title: "Page Name", path: "/slug", category: "Category Name" }
+     * =========================================================================
+     */
+    const BASE_URL = "https://mikauvash.com";
+
+    const CATEGORY_ORDER = [
+      "Proposals & Client Pages",
+      "Apartments & Packages",
+      "Portfolio & Admin Tools"
+    ];
+
+    const PAGES = [
+      // Proposals & Client Pages
+      {
+        title: "Main Turnkey Furnishing Hub",
+        path: "/",
+        category: "Proposals & Client Pages"
+      },
+      {
+        title: "Bayviews North Building — Full Floor Proposal",
+        path: "/bayresidencefloor",
+        category: "Proposals & Client Pages"
+      },
+      {
+        title: "Turnkey Furnishing Packages List",
+        path: "/list",
+        category: "Proposals & Client Pages"
+      },
+      {
+        title: "Turnkey Furnishing & Pricing",
+        path: "/pricing",
+        category: "Proposals & Client Pages"
+      },
+      {
+        title: "A5 Promotional Flyer",
+        path: "/flyer",
+        category: "Proposals & Client Pages"
+      },
+
+      // Apartments & Packages
+      {
+        title: "Studio Turnkey Furnishing",
+        path: "/studio",
+        category: "Apartments & Packages"
+      },
+      {
+        title: "1 Bedroom Turnkey Furnishing",
+        path: "/1bdr",
+        category: "Apartments & Packages"
+      },
+      {
+        title: "1 Bedroom Turnkey Furnishing (Copy)",
+        path: "/1bdr_copy",
+        category: "Apartments & Packages"
+      },
+      {
+        title: "2 Bedroom Turnkey Furnishing",
+        path: "/2bdr",
+        category: "Apartments & Packages"
+      },
+      {
+        title: "3 Bedroom + Maid's Turnkey Furnishing",
+        path: "/3bdr",
+        category: "Apartments & Packages"
+      },
+
+      // Portfolio & Admin Tools
+      {
+        title: "Portfolio Gallery",
+        path: "/portfolio",
+        category: "Portfolio & Admin Tools"
+      },
+      {
+        title: "Site Directory (Admin)",
+        path: "/admin",
+        category: "Portfolio & Admin Tools"
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+     * Rendering & Interactions
+     * ---------------------------------------------------------------------- */
+    const directoryEl = document.getElementById("directory");
+    const filterInput = document.getElementById("filterInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const emptyState = document.getElementById("emptyState");
+    const pageSummary = document.getElementById("pageSummary");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+
+    const COPY_ICON = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+      </svg>`;
+
+    const CHECK_ICON = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>`;
+
+    const EXTERNAL_ICON = `
+      <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7"></path>
+        <path d="M7 7h10v10"></path>
+      </svg>`;
+
+    function buildFullUrl(path) {
+      if (path === "/") return BASE_URL + "/";
+      const normalized = path.startsWith("/") ? path : "/" + path;
+      return BASE_URL + normalized;
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("visible");
+      }, 2000);
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // Fall through to legacy copy
+        }
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (_) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    function createCard(page) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const fullUrl = buildFullUrl(page.path);
+
+      const link = document.createElement("a");
+      link.className = "card-link";
+      link.href = page.path;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "card-title-row";
+
+      const title = document.createElement("h3");
+      title.className = "card-title";
+      title.textContent = page.title;
+
+      titleRow.appendChild(title);
+      titleRow.insertAdjacentHTML("beforeend", EXTERNAL_ICON);
+
+      const pathBadge = document.createElement("span");
+      pathBadge.className = "card-path";
+      pathBadge.textContent = page.path;
+
+      link.appendChild(titleRow);
+      link.appendChild(pathBadge);
+
+      const footer = document.createElement("div");
+      footer.className = "card-footer";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "copy-btn";
+      copyBtn.setAttribute("aria-label", `Copy link for ${page.title}`);
+      copyBtn.innerHTML = `${COPY_ICON}<span>Copy Link</span>`;
+
+      let resetTimer = null;
+      copyBtn.addEventListener("click", async (event) => {
+        event.stopPropagation();
+        const ok = await copyToClipboard(fullUrl);
+        if (ok) {
+          copyBtn.classList.add("copied");
+          copyBtn.innerHTML = `${CHECK_ICON}<span>Copied!</span>`;
+          showToast(`Copied! ${fullUrl}`);
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.innerHTML = `${COPY_ICON}<span>Copy Link</span>`;
+          }, 1600);
+        } else {
+          showToast("Could not copy link");
+        }
+      });
+
+      footer.appendChild(copyBtn);
+      card.appendChild(link);
+      card.appendChild(footer);
+
+      return card;
+    }
+
+    function render(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = PAGES.filter((page) => {
+        if (!q) return true;
+        return (
+          page.title.toLowerCase().includes(q) ||
+          page.path.toLowerCase().includes(q) ||
+          page.category.toLowerCase().includes(q)
+        );
+      });
+
+      directoryEl.innerHTML = "";
+
+      const groups = new Map();
+      for (const page of filtered) {
+        if (!groups.has(page.category)) {
+          groups.set(page.category, []);
+        }
+        groups.get(page.category).push(page);
+      }
+
+      // Respect CATEGORY_ORDER first, then append any new categories added later
+      const orderedCategories = [
+        ...CATEGORY_ORDER.filter((cat) => groups.has(cat)),
+        ...[...groups.keys()].filter((cat) => !CATEGORY_ORDER.includes(cat))
+      ];
+
+      for (const category of orderedCategories) {
+        const items = groups.get(category);
+        const section = document.createElement("section");
+        section.className = "section";
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+
+        const heading = document.createElement("h2");
+        heading.className = "section-title";
+        heading.textContent = category;
+
+        const count = document.createElement("span");
+        count.className = "section-count";
+        count.textContent = `${items.length} ${items.length === 1 ? "page" : "pages"}`;
+
+        header.appendChild(heading);
+        header.appendChild(count);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        for (const page of items) {
+          grid.appendChild(createCard(page));
+        }
+
+        section.appendChild(header);
+        section.appendChild(grid);
+        directoryEl.appendChild(section);
+      }
+
+      const total = PAGES.length;
+      if (q) {
+        pageSummary.textContent = `Showing ${filtered.length} of ${total} ${total === 1 ? "page" : "pages"}`;
+      } else {
+        pageSummary.textContent = `${total} ${total === 1 ? "page" : "pages"} across ${orderedCategories.length} categories`;
+      }
+
+      emptyState.classList.toggle("visible", filtered.length === 0);
+      clearBtn.classList.toggle("visible", q.length > 0);
+    }
+
+    filterInput.addEventListener("input", (event) => {
+      render(event.target.value);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      filterInput.value = "";
+      render("");
+      filterInput.focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>
