@@ -124,7 +124,7 @@
     role="dialog"
     aria-modal="true"
   >
-    <div class="modal-animate relative w-full max-w-4xl bg-white border border-[#E6DDD1] rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+    <div class="modal-animate relative flex flex-col w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden">
       <button
         type="button"
         onclick="closeLightbox()"
@@ -134,46 +134,15 @@
         ✕
       </button>
 
-      <div id="lightboxMediaWrap" class="md:col-span-7 bg-[#EFE6DA] flex items-center justify-center max-h-[75vh] overflow-hidden"></div>
+      <div id="lightboxMediaWrap" class="w-full bg-[#FAF6F1] flex items-center justify-center max-h-[78vh] overflow-hidden"></div>
 
-      <div class="md:col-span-5 p-5 sm:p-6 flex flex-col justify-between bg-[#FAF6F1]">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span id="lightboxTierPill" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#C48332] text-white">
-              Smart Mix
-            </span>
-            <span id="lightboxLayoutPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EFE6DA] text-[#2C1E16]">
-              1 Bedroom
-            </span>
-          </div>
-
-          <h3 id="lightboxProject" class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16] leading-snug">
-            Dubai Creek Harbour
-          </h3>
-          <p id="lightboxLayoutSub" class="text-xs font-semibold uppercase tracking-wider text-[#8C6D5D] mt-1">
-            1 Bedroom
-          </p>
-
-          <div id="lightboxTags" class="mt-4 flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-[#E6DDD1] space-y-2.5">
-          <a
-            id="lightboxWhatsappBtn"
-            href="https://wa.me/971585273427"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs"
-          >
-            <span>Request Similar Look via WhatsApp</span>
-          </a>
-          <a
-            href="/pricing"
-            class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#EFE6DA] text-[#2C1E16] border border-[#D5C5B3] font-bold text-xs transition-all flex items-center justify-center"
-          >
-            View Full Package Pricing
-          </a>
-        </div>
+      <div class="px-4 py-3 text-center sm:text-left bg-white">
+        <h3 id="lightboxProject" class="font-serif text-base sm:text-lg font-bold text-[#2C1E16] leading-snug">
+          Dubai Creek Harbour
+        </h3>
+        <p id="lightboxLayoutSub" class="text-xs font-semibold uppercase tracking-wider text-[#8C6D5D] mt-0.5">
+          1 Bedroom
+        </p>
       </div>
     </div>
   </div>
@@ -464,7 +433,7 @@
             class="pin-item group relative border-0 rounded-xl overflow-hidden bg-neutral-100 cursor-pointer"
           >
             ${mediaHtml}
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-2.5 text-white">
+            <div class="pointer-events-none hidden sm:block absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-2.5 text-white">
               <p class="font-serif text-xs sm:text-sm font-bold leading-tight truncate">${item.project}</p>
               <p class="text-[10px] font-medium text-white/85 mt-0.5">${layoutLabel}</p>
             </div>
@@ -503,7 +472,7 @@
               loop
               playsinline
               controls
-              class="w-full h-full max-h-[75vh] object-contain bg-[#2C1E16]"
+              class="w-full h-full max-h-[78vh] object-contain bg-[#FAF6F1]"
             ></video>
           `;
         } else {
@@ -512,38 +481,16 @@
               src="${item.rawUrl}"
               alt="${item.project}"
               referrerpolicy="no-referrer"
-              class="w-full h-full max-h-[75vh] object-contain bg-[#EFE6DA]"
+              class="w-full h-full max-h-[78vh] object-contain bg-[#FAF6F1]"
             />
           `;
         }
       }
 
-      const tierPill = document.getElementById('lightboxTierPill');
-      if (tierPill) {
-        tierPill.textContent = tierLabel;
-        tierPill.className = `px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${getTierPillClasses(item.tierKey)}`;
-      }
-
-      const layoutPill = document.getElementById('lightboxLayoutPill');
-      if (layoutPill) layoutPill.textContent = layoutLabel;
-
       const projectEl = document.getElementById('lightboxProject');
       const subEl = document.getElementById('lightboxLayoutSub');
       if (projectEl) projectEl.textContent = item.project;
       if (subEl) subEl.textContent = `${layoutLabel} • ${tierLabel}`;
-
-      const tagsEl = document.getElementById('lightboxTags');
-      if (tagsEl) {
-        tagsEl.innerHTML = (item.tags || []).map(tag =>
-          `<span class="px-2.5 py-1 rounded-full bg-white border border-[#E6DDD1] text-[11px] font-semibold text-[#6E5041]">${tag}</span>`
-        ).join('');
-      }
-
-      const waBtn = document.getElementById('lightboxWhatsappBtn');
-      if (waBtn) {
-        const waText = `Hello Mika Uvash Designs! I loved "${item.project}" (${layoutLabel}, ${tierLabel} tier) from your portfolio and would like a similar turnkey setup.`;
-        waBtn.href = `https://wa.me/971585273427?text=${encodeURIComponent(waText)}`;
-      }
 
       const modal = document.getElementById('pinLightbox');
       if (modal) {
