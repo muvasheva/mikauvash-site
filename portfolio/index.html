@@ -61,24 +61,27 @@
     }
 
     .pinterest-masonry {
-      column-count: 1;
-      column-gap: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: start;
     }
-    @media (min-width: 640px) {
-      .pinterest-masonry { column-count: 2; }
-    }
-    @media (min-width: 1024px) {
-      .pinterest-masonry { column-count: 3; }
+    @media (min-width: 768px) {
+      .pinterest-masonry {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
     }
     @media (min-width: 1280px) {
-      .pinterest-masonry { column-count: 4; }
+      .pinterest-masonry {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
     }
 
     .pin-item {
-      break-inside: avoid;
-      page-break-inside: avoid;
-      margin-bottom: 1.25rem;
-      display: inline-block;
+      display: block;
+      margin-bottom: 0;
       width: 100%;
     }
 
@@ -525,8 +528,8 @@
             class="pin-item group rounded-2xl bg-white border border-[#E6DDD1] hover:border-[#C48332] hover:shadow-soft overflow-hidden cursor-pointer transition-all duration-200"
           >
             ${mediaHtml}
-            <div class="px-3.5 py-3 bg-white flex items-center justify-between gap-2">
-              <h3 class="font-serif text-sm sm:text-[15px] font-bold text-[#2C1E16] truncate group-hover:text-[#9E631B] transition-colors">
+            <div class="px-2.5 py-2 sm:px-3.5 sm:py-3 bg-white flex items-center justify-between gap-2">
+              <h3 class="font-serif text-xs sm:text-[15px] font-bold text-[#2C1E16] truncate group-hover:text-[#9E631B] transition-colors">
                 ${item.project}
               </h3>
               <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-[#FAF6F1] border border-[#E6DDD1] text-[10px] font-bold uppercase tracking-wider text-[#4A3124]">
