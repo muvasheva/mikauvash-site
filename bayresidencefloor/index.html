@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WIN Estates Management Services" />
   <meta property="og:title" content="Bayviews North Building — Full Floor Furnishing Proposal" />
-  <meta property="og:description" content="Turnkey furnishing proposal for 10 units (1 Studio, 5x 1BR, 4x 2BR) in Ras Al Khaimah. Smart Mix package with 20% volume discount." />
+  <meta property="og:description" content="Turnkey furnishing proposal for 10 units (1 Studio, 5x 1BR, 4x 2BR) in Ras Al Khaimah. Smart Mix package with 20% discount on management fee." />
   <meta property="og:image" content="https://res.cloudinary.com/lyxf1nat/image/upload/w_1200,h_630,c_pad,b_rgb:F7F4EF,f_jpg,q_auto/v1797850042/Gemini_Generated_Image_dcfd253978652bf5.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -798,6 +798,7 @@
           <button class="cur-btn active" data-cur="AED">AED</button>
           <button class="cur-btn" data-cur="USD">USD</button>
           <button class="cur-btn" data-cur="EUR">EUR</button>
+          <button class="cur-btn" data-cur="CAD">CAD</button>
         </div>
       </div>
       <table class="scope-table" id="scopeTable">
@@ -805,7 +806,7 @@
         <tbody></tbody>
         <tfoot></tfoot>
       </table>
-      <p class="note">*Smart Mix pricing converts automatically with the AED / USD / EUR toggle above.</p>
+      <p class="note">*Smart Mix pricing converts automatically with the AED / USD / EUR / CAD toggle above.</p>
     </section>
 
     <section class="budget-summary">
@@ -818,6 +819,7 @@
           <button class="cur-btn active" data-cur="AED">AED</button>
           <button class="cur-btn" data-cur="USD">USD</button>
           <button class="cur-btn" data-cur="EUR">EUR</button>
+          <button class="cur-btn" data-cur="CAD">CAD</button>
         </div>
       </div>
       <table>
@@ -848,27 +850,53 @@
             <td class="num">4</td>
             <td class="num" data-aed="304000">304,000 AED</td>
           </tr>
-          <tr class="grand-total-row">
-            <td>GRAND TOTAL — FULL FLOOR (10 UNITS)</td>
+          <tr>
+            <td>Furniture &amp; Furnishings Subtotal (no discount)</td>
             <td class="num">—</td>
             <td class="num">10</td>
-            <td class="num" data-aed="626000">626,000 AED</td>
+            <td class="num" data-aed="526000">526,000<span class="currency-unit"> AED</span></td>
+          </tr>
+          <tr>
+            <td>Design &amp; Project Management Fee (before discount)</td>
+            <td class="num">—</td>
+            <td class="num">10</td>
+            <td class="num" data-aed="100000">100,000<span class="currency-unit"> AED</span></td>
+          </tr>
+          <tr class="grand-total-row">
+            <td>Base Subtotal (excl. VAT)</td>
+            <td class="num">—</td>
+            <td class="num">10</td>
+            <td class="num" data-aed="626000">626,000<span class="currency-unit"> AED</span></td>
           </tr>
           <tr class="discount-row">
-            <td>VOLUME DISCOUNT (20% OFF)</td>
+            <td>Volume Discount (20% on Design &amp; Management Fee)</td>
             <td class="num">—</td>
             <td class="num">—</td>
-            <td class="num" data-aed="-125200">-125,200 AED</td>
+            <td class="num" data-aed="-20000">-20,000<span class="currency-unit"> AED</span></td>
           </tr>
-          <tr class="total-row">
-            <td>FINAL TOTAL AFTER 20% DISCOUNT</td>
+          <tr class="grand-total-row">
+            <td>Net Total (excl. VAT)</td>
             <td class="num">—</td>
             <td class="num">10</td>
-            <td class="num" data-aed="500800">500,800 AED</td>
+            <td class="num" data-aed="606000">606,000<span class="currency-unit"> AED</span></td>
+          </tr>
+          <tr class="discount-row">
+            <td>VAT (5%)</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num" data-aed="30300">30,300<span class="currency-unit"> AED</span></td>
+          </tr>
+          <tr class="total-row">
+            <td>Final Total (incl. 5% VAT)</td>
+            <td class="num">—</td>
+            <td class="num">10</td>
+            <td class="num" data-aed="636300">636,300<span class="currency-unit"> AED</span></td>
           </tr>
         </tbody>
       </table>
+      <p class="note">Discount applies strictly to Design &amp; Project Management services. Furniture &amp; furnishings are sourced at direct cost.</p>
       <p class="note">Household items (bedlinens, towels, cookware, vacuum kit) are excluded from the Smart Mix tier per standard specification and can be added separately if needed.</p>
+      <p class="note">*AED is the base billing currency. USD, EUR, and CAD conversions are indicative only.</p>
     </section>
 
     <section class="timeline-section">
@@ -900,10 +928,12 @@
   </div>
 
   <script>
+    const CAD_PER_AED = 0.38; // Indicative rate: 1 AED ≈ 0.38 CAD
     const rates = {
       AED: { r: 1, sym: ' AED' },
       USD: { r: 1 / 3.6725, sym: ' USD' },
-      EUR: { r: 1 / 4.0, sym: ' EUR' }
+      EUR: { r: 1 / 4.0, sym: ' EUR' },
+      CAD: { r: CAD_PER_AED, sym: ' CAD' }
     };
     let currentCur = 'AED';
     let currentScope = 'all';
@@ -916,7 +946,7 @@
         zone: 'Entrance',
         items: [
           ['Shoe cabinet, bench', 'pcs.', [0, 0, 1, 600, 1, 600]],
-          ['Mirror, wall art', 'pcs.', [1, 275, 1, 400, 1, 450]]
+          ['Mirror, wall art', 'pcs.', [1, 300, 1, 400, 1, 500]]
         ]
       },
       {
@@ -932,8 +962,8 @@
       {
         zone: 'Dining Area',
         items: [
-          ['Dining table & chairs', 'sets', [1, 1575, 1, 2700, 1, 3600]],
-          ['Wall panels / wallpapers (dining)', 'pcs.', [0, 0, 1, 1500, 1, 1500]],
+          ['Dining table & chairs', 'sets', [1, 1550, 1, 2700, 1, 3600]],
+          ['Wall panels / wallpapers (dining)', 'pcs.', [0, 0, 1, 1100, 1, 1500]],
           ['Dining light source', 'pcs.', [1, 500, 1, 500, 1, 500]]
         ]
       },
@@ -941,7 +971,7 @@
         zone: 'Living Area',
         items: [
           ['TV unit + Smart TV 55–65"', 'sets', [1, 3000, 1, 3000, 1, 3000]],
-          ['Wall panels / wallpapers (living)', 'pcs.', [1, 500, 1, 1500, 1, 1500]],
+          ['Wall panels / wallpapers (living)', 'pcs.', [1, 500, 1, 1100, 1, 1500]],
           ['Sofa 3–4 seater', 'pcs.', [0, 0, 1, 3750, 1, 3750]],
           ['Sofa 2 seater / armchair (Studio)', 'pcs.', [1, 2000, 0, 0, 0, 0]],
           ['Armchair (1BR & 2BR)', 'pcs.', [0, 0, 1, 1200, 1, 1200]],
@@ -950,7 +980,7 @@
           ['Wall art, mirror, decor', 'pcs.', [1, 200, 1, 450, 1, 450]],
           ['Light source', 'pcs.', [1, 500, 1, 500, 1, 500]],
           ['Floor lamp', 'pcs.', [1, 250, 1, 450, 1, 450]],
-          ['Curtains & sheers', 'sets', [1, 1400, 1, 2400, 1, 2400]],
+          ['Curtains & sheers', 'sets', [1, 1400, 1, 2100, 1, 2100]],
           ['Olive tree & pot', 'pcs.', [1, 350, 1, 750, 1, 750]],
           ['Balcony chairs & table set', 'sets', [1, 800, 1, 1500, 1, 1500]]
         ]
@@ -964,18 +994,18 @@
           ['Dresser with mirror', 'pcs.', [0, 0, 1, 3000, 2, 6000]],
           ['Dressing chair / pouf', 'pcs.', [0, 0, 0, 0, 2, 1200]],
           ['Rugs (runners)', 'pcs.', [0, 0, 1, 600, 2, 1200]],
-          ['Curtains & sheers (master bedroom)', 'sets', [0, 0, 1, 2400, 1, 2400]],
-          ['Curtains & sheers (guest bedroom)', 'sets', [0, 0, 0, 0, 1, 2400]],
+          ['Curtains & sheers (master bedroom)', 'sets', [0, 0, 1, 2100, 1, 2100]],
+          ['Curtains & sheers (guest bedroom)', 'sets', [0, 0, 0, 0, 1, 2100]],
           ['Ceiling light source (bedrooms)', 'pcs.', [1, 500, 1, 500, 2, 1000]],
-          ['Wall artwork / mirror (bedrooms)', 'pcs.', [0, 0, 1, 750, 2, 1250]]
+          ['Wall artwork / mirror (bedrooms)', 'pcs.', [0, 0, 1, 550, 2, 1250]]
         ]
       },
       {
         zone: 'Laundry Room & Services',
         items: [
           ['Laundry shelves (2 pcs./unit)', 'pcs.', [2, 600, 2, 600, 2, 600]],
-          ['Design services & execution', 'units', [1, 7000, 1, 7150, 1, 11150]],
-          ['Contractors & handyman works', 'units', [1, 1000, 1, 1500, 1, 1900]],
+          ['Design services & execution', 'units', [1, 7000, 1, 9000, 1, 12000]],
+          ['Contractors & handyman works', 'units', [1, 1000, 1, 1250, 1, 1900]],
           ['Delivery & deep cleaning', 'units', [1, 700, 1, 1100, 1, 1100]]
         ]
       }
@@ -1009,7 +1039,7 @@
             const [sQ, sA, b1Q, b1A, b2Q, b2A] = d;
             const tQ = 1 * sQ + 5 * b1Q + 4 * b2Q;
             const rowAed = 1 * sA + 5 * b1A + 4 * b2A;
-            const unitPriceAed = tQ > 0 ? Math.round(rowAed / tQ) : 0;
+            const unitPriceAed = tQ > 0 ? Math.round((rowAed / tQ) / 50) * 50 : 0;
             grandAed += rowAed;
             rowsHtml += `<tr>` +
               `<td class="col-item">${name}</td>` +
