@@ -93,13 +93,18 @@
 </head>
 <body class="font-sans min-h-screen selection:bg-[#C48332]/20 selection:text-[#2C1E16]">
   <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-2 sm:py-6">
-    <!-- Minimal Header: Title, Subtitle, Filter Tabs -->
+    <!-- Minimal Header: Title + Pill, Subtitle, Filter Tabs -->
     <header class="bg-white pt-1 pb-2">
-      <a href="/portfolio" class="inline-block group">
-        <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#2C1E16] leading-tight group-hover:text-[#9E631B] transition-colors">
-          MIKA UVASH DESIGNS
-        </h1>
-      </a>
+      <div class="flex items-center justify-between gap-2">
+        <a href="/portfolio" class="inline-block group min-w-0">
+          <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#2C1E16] leading-tight group-hover:text-[#9E631B] transition-colors truncate">
+            MIKA UVASH DESIGNS
+          </h1>
+        </a>
+        <span class="px-3 py-1 rounded-full bg-[#2C1E16] text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider shrink-0">
+          Portfolio
+        </span>
+      </div>
       <p class="text-xs text-[#6E5041] mt-0.5">
         Real Executed Projects Photos
       </p>
@@ -110,7 +115,7 @@
 
     <!-- PINTEREST-STYLE MASONRY FEED -->
     <main>
-      <div id="masonryGrid" class="flex items-start gap-2.5 md:gap-4">
+      <div id="masonryGrid" class="flex flex-col gap-2.5 md:gap-4">
         <!-- Masonry pins injected cleanly by JS -->
       </div>
     </main>
@@ -262,14 +267,16 @@
       return rows
         .filter(r => r && r.url && r.url.startsWith('http'))
         .map((entry, idx) => {
-          const tierKey = ['eco', 'smart', 'lux'].includes((entry.tier || '').toLowerCase())
-            ? entry.tier.toLowerCase()
+          const rawTier = (entry.tier || '').trim().toLowerCase();
+          const tierKey = ['eco', 'smart', 'lux'].includes(rawTier)
+            ? rawTier
             : 'smart';
-          const mediaType = (entry.mediaType || '').toLowerCase() === 'video' ? 'video' : 'photo';
-          const layoutKey = ['studio', 'br1', 'br2', 'br3'].includes((entry.layout || '').toLowerCase())
-            ? entry.layout.toLowerCase()
+          const mediaType = (entry.mediaType || entry.mediatype || '').trim().toLowerCase() === 'video' ? 'video' : 'photo';
+          const rawLayout = (entry.layout || '').trim().toLowerCase();
+          const layoutKey = ['studio', 'br1', 'br2', 'br3'].includes(rawLayout)
+            ? rawLayout
             : 'br1';
-          const category = (entry.category || 'living').toLowerCase();
+          const category = (entry.category || 'living').trim().toLowerCase();
 
           return {
             id: `pin-${idx + 1}`,
@@ -277,6 +284,7 @@
             category: category,
             tierKey: tierKey,
             layoutKey: layoutKey,
+            rawLayout: rawLayout,
             imageUrl: mediaType === 'photo' ? optimizeCloudinaryUrl(entry.url) : '',
             rawUrl: entry.url,
             videoUrl: mediaType === 'video' ? entry.url : '',
@@ -290,7 +298,7 @@
       const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
       if (lines.length < 2) return [];
 
-      const headers = parseCsvLine(lines[0]).map(h => h.trim());
+      const headers = parseCsvLine(lines[0]).map(h => h.trim().toLowerCase());
       const rows = [];
 
       for (let i = 1; i < lines.length; i++) {
@@ -336,15 +344,11 @@
     };
 
     function getTierPillClasses(tierKey) {
-      if (tierKey === 'eco') return 'bg-[#E5D7C3] text-[#8C7254]';
-      if (tierKey === 'lux') return 'bg-[#4A3124] text-white';
-      return 'bg-[#C48332] text-white';
+      return 'bg-black/25 text-white/90 backdrop-blur-[3px] border border-white/15';
     }
 
     function getCardTierBadgeClasses(tierKey) {
-      if (tierKey === 'eco') return 'bg-[#E5D7C3]/80 text-[#2C1E16]';
-      if (tierKey === 'lux') return 'bg-[#2C1E16]/65 text-white';
-      return 'bg-[#C48332]/75 text-white';
+      return 'bg-black/25 text-white/90 backdrop-blur-[3px] border border-white/15';
     }
 
     function renderFilterBar() {
@@ -367,6 +371,87 @@
 
     let lastColCount = getColumnCount();
 
+    const landscapeMap = {};
+
+    function isLandscapeVideo(item) {
+      if (item.mediaType !== 'video') return false;
+      if (item.isLandscape === true) return true;
+      if (Object.prototype.hasOwnProperty.call(landscapeMap, item.videoUrl)) {
+        return landscapeMap[item.videoUrl];
+      }
+      return true;
+    }
+
+    function handleVideoMetadata(videoEl, videoUrl) {
+      if (!videoEl || !videoUrl || !videoEl.videoWidth || !videoEl.videoHeight) return;
+      const isLandscape = videoEl.videoWidth > videoEl.videoHeight;
+      const prev = Object.prototype.hasOwnProperty.call(landscapeMap, videoUrl)
+        ? landscapeMap[videoUrl]
+        : true;
+      landscapeMap[videoUrl] = isLandscape;
+      if (prev !== isLandscape) {
+        renderMasonryGrid();
+      }
+    }
+
+    function buildPinCardHtml(item, isFullWidth) {
+      const layoutLabel = LAYOUT_LABELS[item.layoutKey] || '1 Bedroom';
+      const tierLabel = TIER_NAMES[item.tierKey] || 'Smart Mix';
+      const tierPillCls = getCardTierBadgeClasses(item.tierKey);
+
+      const mediaHtml = item.mediaType === 'video'
+        ? `
+          <video
+            src="${item.videoUrl}"
+            data-video-url="${item.videoUrl}"
+            onloadedmetadata="handleVideoMetadata(this, this.dataset.videoUrl)"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+          ></video>
+          <div class="absolute top-2 left-2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-black/50 backdrop-blur-sm text-white text-[8px] sm:text-[9px] font-semibold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#25D366] reel-dot"></span>
+            <span>Reel</span>
+          </div>
+          <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 text-[8px] font-medium tracking-wider rounded-full uppercase ${tierPillCls}">
+            ${tierLabel}
+          </span>
+        `
+        : `
+          <img
+            src="${item.imageUrl}"
+            alt="${item.project}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='${item.rawUrl}';}"
+            class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 text-[8px] font-medium tracking-wider rounded-full uppercase ${tierPillCls}">
+            ${tierLabel}
+          </span>
+        `;
+
+      const widthCls = isFullWidth ? ' w-full' : '';
+      return `
+        <article
+          onclick="openLightbox('${item.id}')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${item.id}');}"
+          class="pin-item${widthCls} group relative border-0 rounded-xl overflow-hidden bg-neutral-100 cursor-pointer"
+        >
+          ${mediaHtml}
+          <div class="pointer-events-none hidden sm:block absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-2.5 text-white">
+            <p class="font-serif text-xs sm:text-sm font-bold leading-tight truncate">${item.project}</p>
+            <p class="text-[10px] font-medium text-white/85 mt-0.5">${layoutLabel}</p>
+          </div>
+        </article>
+      `;
+    }
+
     function renderMasonryGrid() {
       const grid = document.getElementById('masonryGrid');
       const counterEl = document.getElementById('visiblePinsCounter');
@@ -374,8 +459,12 @@
 
       const filtered = PORTFOLIO_ITEMS.filter(item => {
         if (state.filter === 'all') return true;
-        if (state.filter === 'living-dining') return ['living', 'dining', 'living-dining'].includes(item.category);
-        return item.category === state.filter;
+        const cat = (item.category || '').trim().toLowerCase();
+        const rawLayout = (item.rawLayout || '').trim().toLowerCase();
+        if (state.filter === 'living-dining') return cat.includes('living') || cat.includes('dining');
+        if (state.filter === 'bedroom') return cat.includes('bedroom');
+        if (state.filter === 'studio') return cat.includes('studio') || item.layoutKey === 'studio' || rawLayout.includes('studio');
+        return cat === state.filter;
       });
 
       if (counterEl) {
@@ -384,68 +473,37 @@
 
       const colCount = getColumnCount();
       lastColCount = colCount;
-      const columns = Array.from({ length: colCount }, () => []);
 
-      filtered.forEach((item, idx) => {
-        const layoutLabel = LAYOUT_LABELS[item.layoutKey] || '1 Bedroom';
-        const tierLabel = TIER_NAMES[item.tierKey] || 'Smart Mix';
-        const tierPillCls = getCardTierBadgeClasses(item.tierKey);
+      const segments = [];
+      let masonryRun = [];
 
-        const mediaHtml = item.mediaType === 'video'
-          ? `
-            <video
-              src="${item.videoUrl}"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              class="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            ></video>
-            <div class="absolute top-2 left-2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-black/50 backdrop-blur-sm text-white text-[8px] sm:text-[9px] font-semibold uppercase tracking-wider">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#25D366] reel-dot"></span>
-              <span>Reel</span>
-            </div>
-            <span class="absolute top-2 right-2 px-1.5 py-0.5 text-[8px] sm:text-[9px] font-semibold tracking-wider rounded-full backdrop-blur-sm uppercase ${tierPillCls}">
-              ${tierLabel}
-            </span>
-          `
-          : `
-            <img
-              src="${item.imageUrl}"
-              alt="${item.project}"
-              loading="lazy"
-              referrerpolicy="no-referrer"
-              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='${item.rawUrl}';}"
-              class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <span class="absolute top-2 right-2 px-1.5 py-0.5 text-[8px] sm:text-[9px] font-semibold tracking-wider rounded-full backdrop-blur-sm uppercase ${tierPillCls}">
-              ${tierLabel}
-            </span>
-          `;
+      const flushMasonryRun = () => {
+        if (masonryRun.length === 0) return;
+        const columns = Array.from({ length: colCount }, () => []);
+        masonryRun.forEach((item, idx) => {
+          columns[idx % colCount].push(buildPinCardHtml(item, false));
+        });
+        segments.push(
+          `<div class="flex gap-2.5 md:gap-4 items-start">${
+            columns.map(colCards =>
+              `<div class="flex flex-col gap-2.5 md:gap-4 flex-1 min-w-0">${colCards.join('')}</div>`
+            ).join('')
+          }</div>`
+        );
+        masonryRun = [];
+      };
 
-        const cardHtml = `
-          <article
-            onclick="openLightbox('${item.id}')"
-            role="button"
-            tabindex="0"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${item.id}');}"
-            class="pin-item group relative border-0 rounded-xl overflow-hidden bg-neutral-100 cursor-pointer"
-          >
-            ${mediaHtml}
-            <div class="pointer-events-none hidden sm:block absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-2.5 text-white">
-              <p class="font-serif text-xs sm:text-sm font-bold leading-tight truncate">${item.project}</p>
-              <p class="text-[10px] font-medium text-white/85 mt-0.5">${layoutLabel}</p>
-            </div>
-          </article>
-        `;
-
-        columns[idx % colCount].push(cardHtml);
+      filtered.forEach(item => {
+        if (isLandscapeVideo(item)) {
+          flushMasonryRun();
+          segments.push(buildPinCardHtml(item, true));
+        } else {
+          masonryRun.push(item);
+        }
       });
+      flushMasonryRun();
 
-      grid.innerHTML = columns.map(colCards =>
-        `<div class="flex flex-col gap-2.5 md:gap-4 flex-1 min-w-0">${colCards.join('')}</div>`
-      ).join('');
+      grid.innerHTML = segments.join('');
     }
 
     function setFilter(filterId) {
