@@ -124,12 +124,6 @@
             <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#2C1E16] text-white shadow-xs">
               Portfolio
             </span>
-            <a
-              href="/pricing"
-              class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide text-[#6E5041] hover:text-[#2C1E16] transition-colors"
-            >
-              Pricing &amp; Packages
-            </a>
           </nav>
         </div>
       </div>
@@ -139,10 +133,10 @@
     <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="flex items-baseline gap-3">
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E16]">
-          Portfolio with real photos
+          Photos of completed projects
         </h2>
         <span id="visiblePinsCounter" class="text-xs font-semibold text-[#8C6D5D]">
-          69 pins
+          69 photos
         </span>
       </div>
 
@@ -286,14 +280,9 @@
 
     const FILTER_CATEGORIES = [
       { id: 'all', label: 'All' },
-      { id: 'eco', label: 'Economy' },
-      { id: 'smart', label: 'Smart Mix' },
-      { id: 'lux', label: 'Luxury' },
-      { id: 'living', label: 'Living' },
-      { id: 'dining', label: 'Dining' },
+      { id: 'living-dining', label: 'Living & Dining' },
       { id: 'bedroom', label: 'Bedrooms' },
-      { id: 'studio', label: 'Studio' },
-      { id: 'details', label: 'Details' }
+      { id: 'studio', label: 'Studio' }
     ];
 
     // Fallback dataset in case Google Sheets is temporarily offline
@@ -473,13 +462,12 @@
 
       const filtered = PORTFOLIO_ITEMS.filter(item => {
         if (state.filter === 'all') return true;
-        if (['eco', 'smart', 'lux'].includes(state.filter)) return item.tierKey === state.filter;
-        if (state.filter === 'video') return item.mediaType === 'video';
+        if (state.filter === 'living-dining') return ['living', 'dining', 'living-dining'].includes(item.category);
         return item.category === state.filter;
       });
 
       if (counterEl) {
-        counterEl.textContent = `${filtered.length} pins`;
+        counterEl.textContent = `${filtered.length} photos`;
       }
 
       grid.innerHTML = filtered.map(item => {
