@@ -60,29 +60,10 @@
       font-variant-numeric: lining-nums;
     }
 
-    .pinterest-masonry {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-      align-items: start;
-    }
-    @media (min-width: 768px) {
-      .pinterest-masonry {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-    }
-    @media (min-width: 1280px) {
-      .pinterest-masonry {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-    }
-
     .pin-item {
       display: block;
-      margin-bottom: 0;
       width: 100%;
+      margin: 0;
     }
 
     @keyframes pulseDot {
@@ -150,7 +131,7 @@
 
     <!-- PINTEREST-STYLE MASONRY FEED -->
     <main class="mt-4">
-      <div id="masonryGrid" class="pinterest-masonry">
+      <div id="masonryGrid" class="flex items-start gap-3 md:gap-5">
         <!-- Masonry pins injected cleanly by JS -->
       </div>
     </main>
@@ -458,6 +439,12 @@
       }).join('');
     }
 
+    function getColumnCount() {
+      return window.innerWidth >= 1280 ? 4 : window.innerWidth >= 768 ? 3 : 2;
+    }
+
+    let lastColCount = getColumnCount();
+
     function renderMasonryGrid() {
       const grid = document.getElementById('masonryGrid');
       const counterEl = document.getElementById('visiblePinsCounter');
@@ -473,7 +460,11 @@
         counterEl.textContent = `${filtered.length} photos`;
       }
 
-      grid.innerHTML = filtered.map(item => {
+      const colCount = getColumnCount();
+      lastColCount = colCount;
+      const columns = Array.from({ length: colCount }, () => []);
+
+      filtered.forEach((item, idx) => {
         const layoutLabel = LAYOUT_LABELS[item.layoutKey] || '1 Bedroom';
         const tierLabel = TIER_NAMES[item.tierKey] || 'Smart Mix';
         const tierPillCls = getTierPillClasses(item.tierKey);
@@ -519,7 +510,7 @@
             </div>
           `;
 
-        return `
+        const cardHtml = `
           <article
             onclick="openLightbox('${item.id}')"
             role="button"
@@ -538,7 +529,13 @@
             </div>
           </article>
         `;
-      }).join('');
+
+        columns[idx % colCount].push(cardHtml);
+      });
+
+      grid.innerHTML = columns.map(colCards =>
+        `<div class="flex flex-col gap-3 md:gap-5 flex-1 min-w-0">${colCards.join('')}</div>`
+      ).join('');
     }
 
     function setFilter(filterId) {
@@ -637,6 +634,16 @@
         console.warn('Using bundled fallback portfolio data:', err);
       }
     }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (getColumnCount() !== lastColCount) {
+          renderMasonryGrid();
+        }
+      }, 150);
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
